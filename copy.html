@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVING. — DL Flyers v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:  #FF3B1F;
+      --ink:  #0a0a0a;
+      --oat:  #FAF8F2;
+      --oat-mid: #F0EDE6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #ccc8c0;
+      min-height: 100vh;
+      padding: 56px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 56px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .v-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .v-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(10,10,10,0.45);
+    }
+
+    /* DL = 99mm × 210mm — at 96dpi ≈ 374 × 794px */
+    .flyer {
+      width: 374px;
+      height: 794px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       V1 — Loss Aversion / "The Weekend"
+       Ink bg · Oat text · Red CTA bar
+    ───────────────────────────────────────── */
+    .v1 {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .v1__spacer { height: 72px; flex-shrink: 0; }
+
+    .v1__body {
+      flex: 1;
+      padding: 0 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .v1__hl {
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--oat);
+    }
+
+    .v1__sub {
+      margin-top: 22px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(250,248,242,0.45);
+    }
+
+    .v1__cta {
+      flex-shrink: 0;
+      background: var(--red);
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .v1__cta-url {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--oat);
+      letter-spacing: 0.01em;
+    }
+
+    .v1__cta-arrow {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--oat);
+    }
+
+    /* ─────────────────────────────────────────
+       V2 — Contrarian / Identity
+       Oat bg · Large ink type · Tilted CTA
+    ───────────────────────────────────────── */
+    .v2 {
+      background: var(--oat);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .v2__spacer { height: 60px; flex-shrink: 0; }
+
+    .v2__body {
+      flex: 1;
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .v2__hl {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .v2__rule {
+      width: 52px;
+      height: 4px;
+      background: var(--red);
+      margin: 22px 0;
+      flex-shrink: 0;
+    }
+
+    .v2__sub {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .v2__cta-wrap {
+      margin-top: 36px;
+    }
+
+    .v2__cta {
+      display: inline-block;
+      background: var(--red);
+      color: var(--oat);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      transform: rotate(-1.8deg);
+    }
+
+    .v2__foot {
+      flex-shrink: 0;
+      padding: 18px 28px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(10,10,10,0.25);
+    }
+
+    /* ─────────────────────────────────────────
+       V3 — Social Proof / Peer Trust
+       Red bg · Big number · Asterisk footnote
+    ───────────────────────────────────────── */
+    .v3 {
+      background: var(--red);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .v3__spacer { height: 60px; flex-shrink: 0; }
+
+    .v3__body {
+      flex: 1;
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .v3__num {
+      font-size: 104px;
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+    }
+
+    .v3__hl {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .v3__note {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+      color: rgba(10,10,10,0.6);
+    }
+
+    .v3__divider {
+      height: 2px;
+      background: var(--ink);
+      opacity: 0.15;
+      margin: 22px 0;
+    }
+
+    .v3__sub {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .v3__cta {
+      flex-shrink: 0;
+      background: var(--ink);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .v3__cta-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--oat);
+    }
+
+    .v3__cta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       V4 — Scarcity / Urgency
+       Oat top · Red bottom · Split layout
+    ───────────────────────────────────────── */
+    .v4 {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .v4__top {
+      background: var(--oat);
+      flex: 1;
+      padding: 60px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .v4__tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(10,10,10,0.35);
+      margin-bottom: 18px;
+    }
+
+    .v4__hl {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .v4__bottom {
+      background: var(--red);
+      flex-shrink: 0;
+      padding: 30px 28px 36px;
+    }
+
+    .v4__cta-main {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--oat);
+    }
+
+    .v4__cta-url {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(250,248,242,0.55);
+    }
+
+    /* ─────────────────────────────────────────
+       V5 — Direct / Honest
+       Oat bg · Giant "look." in red · Cascade
+    ───────────────────────────────────────── */
+    .v5 {
+      background: var(--oat);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .v5__spacer { height: 52px; flex-shrink: 0; }
+
+    .v5__body {
+      flex: 1;
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .v5__look {
+      font-size: 100px;
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--red);
+    }
+
+    .v5__rest {
+      margin-top: 14px;
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .v5__aside {
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(10,10,10,0.45);
+    }
+
+    .v5__cta {
+      margin-top: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--oat);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 13px 20px;
+      align-self: flex-start;
+    }
+
+    .v5__cta-arr { color: var(--red); }
+
+    .v5__foot {
+      flex-shrink: 0;
+      padding: 16px 28px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(10,10,10,0.22);
+    }
+
+    /* ─────────────────────────────────────────
+       Print — each variation on its own page
+       at true DL: 99mm × 210mm
+    ───────────────────────────────────────── */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .v-label { display: none; }
+      .v-wrap {
+        display: block;
+        page-break-after: always;
+      }
+      .flyer {
+        width: 99mm;
+        height: 210mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── V1: Loss Aversion ─────────────────────────── -->
+  <div class="v-wrap">
+    <div class="v-label">V1 — loss aversion</div>
+    <div class="flyer v1">
+      <div class="v1__spacer"></div>
+      <div class="v1__body">
+        <div class="v1__hl">you only get so many rotterdam weekends.</div>
+        <div class="v1__sub">don't spend one moving boxes.</div>
+      </div>
+      <div class="v1__cta">
+        <span class="v1__cta-url">movingrotterdam.nl</span>
+        <span class="v1__cta-arrow">→</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── V2: Contrarian ─────────────────────────────── -->
+  <div class="v-wrap">
+    <div class="v-label">V2 — contrarian</div>
+    <div class="flyer v2">
+      <div class="v2__spacer"></div>
+      <div class="v2__body">
+        <div class="v2__hl">moving yourself is not a personality trait.</div>
+        <div class="v2__rule"></div>
+        <div class="v2__sub">we handle it.<br>you enjoy the city.</div>
+        <div class="v2__cta-wrap">
+          <span class="v2__cta">→ book your spot</span>
+        </div>
+      </div>
+      <div class="v2__foot">movingrotterdam.nl · student-run · rotterdam</div>
+    </div>
+  </div>
+
+  <!-- ── V3: Social Proof ───────────────────────────── -->
+  <div class="v-wrap">
+    <div class="v-label">V3 — social proof</div>
+    <div class="flyer v3">
+      <div class="v3__spacer"></div>
+      <div class="v3__body">
+        <div class="v3__num">47</div>
+        <div class="v3__hl">students moved this semester.*</div>
+        <div class="v3__note">*zero breakages. one very relieved mom. 🫡</div>
+        <div class="v3__divider"></div>
+        <div class="v3__sub">student-run. rotterdam-based.<br>we know your building.</div>
+      </div>
+      <div class="v3__cta">
+        <span class="v3__cta-text">→ book early · movingrotterdam.nl</span>
+        <span class="v3__cta-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── V4: Scarcity ───────────────────────────────── -->
+  <div class="v-wrap">
+    <div class="v-label">V4 — scarcity</div>
+    <div class="flyer v4">
+      <div class="v4__top">
+        <div class="v4__tag">⚡ heads up</div>
+        <div class="v4__hl">everyone moves the same weekend.</div>
+      </div>
+      <div class="v4__bottom">
+        <div class="v4__cta-main">book before your neighbours do.</div>
+        <div class="v4__cta-url">movingrotterdam.nl</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── V5: Direct / Honest ────────────────────────── -->
+  <div class="v-wrap">
+    <div class="v-label">V5 — direct</div>
+    <div class="flyer v5">
+      <div class="v5__spacer"></div>
+      <div class="v5__body">
+        <div class="v5__look">look.</div>
+        <div class="v5__rest">moving is annoying. we do it for you.</div>
+        <div class="v5__aside">storage too. local moves. same-week slots.<br>that's literally it.</div>
+        <div class="v5__cta">
+          <span class="v5__cta-arr">→</span>
+          movingrotterdam.nl
+        </div>
+      </div>
+      <div class="v5__foot">✱ student-run · rotterdam · est'26 ✱</div>
+    </div>
+  </div>
+
+</body>
+</html>

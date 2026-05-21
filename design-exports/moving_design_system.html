@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVING — Brand Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400;1,9..40,500;1,9..40,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+============================================================ */
+:root {
+  --red:        #FF3B1F;
+  --red-dark:   #CC2E17;
+  --red-light:  #FF6B55;
+  --red-pale:   rgba(255,59,31,0.08);
+  --ink:        #0a0a0a;
+  --ink-60:     rgba(10,10,10,0.6);
+  --ink-30:     rgba(10,10,10,0.3);
+  --ink-10:     rgba(10,10,10,0.1);
+  --oat:        #FAF8F2;
+  --oat-mid:    #F0EDE6;
+  --white:      #ffffff;
+
+  --font:       'DM Sans', sans-serif;
+
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  24px;
+  --sp-6:  32px;
+  --sp-7:  48px;
+  --sp-8:  64px;
+
+  --radius-sm:  2px;
+  --radius-md:  4px;
+  --radius-lg:  8px;
+
+  --border:     1.5px solid var(--ink);
+  --border-dim: 0.5px dashed var(--ink-30);
+}
+
+/* ============================================================
+   RESET + PAGE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--oat-mid);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+============================================================ */
+.page { max-width: 980px; margin: 0 auto; padding: 64px 32px; }
+.section { margin-bottom: 96px; }
+.section + .section { border-top: 0.5px solid var(--ink-10); padding-top: 80px; }
+
+.row   { display: flex; gap: 16px; flex-wrap: wrap; }
+.col   { flex: 1; min-width: 180px; }
+.col-2 { flex: 2; min-width: 240px; }
+
+/* ============================================================
+   SECTION HEADERS
+============================================================ */
+.sys-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--ink-30);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.sys-title {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin-bottom: 32px;
+}
+.sys-title em { font-style: italic; color: var(--red); }
+.sys-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-60);
+  margin-bottom: 32px;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   COVER / MASTHEAD
+============================================================ */
+.cover {
+  background: var(--ink);
+  color: var(--oat);
+  padding: 72px 48px 56px;
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--red);
+}
+.cover-watermark {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-size: 180px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.06em;
+  color: rgba(255,59,31,0.07);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cover-meta {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: rgba(255,59,31,0.5);
+  margin-bottom: 20px;
+}
+.cover-brand {
+  font-size: 88px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  margin-bottom: 24px;
+}
+.cover-brand em { font-style: italic; color: var(--red); }
+.cover-desc {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(250,248,242,0.55);
+  max-width: 440px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.cover-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.cover-pill {
+  border: 1px solid rgba(255,59,31,0.3);
+  color: rgba(255,59,31,0.7);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  padding: 4px 10px;
+}
+.cover-ver {
+  position: absolute;
+  bottom: 32px;
+  right: 48px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(250,248,242,0.2);
+}
+
+/* ============================================================
+   COLOR SWATCHES
+============================================================ */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.swatch {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-dim);
+}
+.swatch-color { height: 80px; width: 100%; }
+.swatch-info { padding: 10px 12px; background: var(--oat); }
+.swatch-name { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 2px; }
+.swatch-hex  { font-size: 10px; font-weight: 500; color: var(--ink-60); font-family: monospace; }
+.swatch-role { font-size: 9px; color: var(--ink-30); margin-top: 3px; letter-spacing: 0.04em; }
+
+/* ============================================================
+   TYPOGRAPHY SPECIMENS
+============================================================ */
+.type-specimen {
+  padding: 28px 32px;
+  background: var(--oat);
+  border: var(--border-dim);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.type-sample { flex: 1; }
+.type-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+.type-meta-name  { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: var(--red); }
+.type-meta-spec  { font-size: 9px; font-weight: 500; color: var(--ink-30); margin-top: 2px; }
+
+.t-display  { font-size: 56px; font-weight: 700; letter-spacing: -0.055em; line-height: 0.82; }
+.t-display em { font-style: italic; }
+.t-hero     { font-size: 38px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.88; }
+.t-hero em  { font-style: italic; }
+.t-title    { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+.t-label    { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+.t-body     { font-size: 14px; font-weight: 400; line-height: 1.6; }
+.t-caption  { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; color: var(--ink-60); }
+.t-micro    { font-size: 8px;  font-weight: 500; letter-spacing: 0.18em; color: var(--ink-30); }
+
+/* ============================================================
+   SPACING SCALE
+============================================================ */
+.space-row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.space-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.space-bar  { background: var(--red); width: 28px; border-radius: 1px; }
+.space-tag  { font-size: 9px; font-weight: 500; letter-spacing: 0.1em; color: var(--ink-60); }
+.space-val  { font-size: 9px; font-weight: 700; color: var(--ink); }
+
+/* ============================================================
+   COMPONENTS
+============================================================ */
+.comp-box {
+  padding: 32px;
+  background: var(--oat);
+  border: var(--border-dim);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+}
+.comp-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--ink-30);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+  outline: none;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+}
+.btn-primary:hover { background: var(--red); color: var(--oat); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 9px 19px;
+  border-radius: var(--radius-sm);
+  border: var(--border);
+}
+.btn-secondary:hover { background: var(--ink); color: var(--oat); }
+
+.btn-danger {
+  background: var(--red);
+  color: var(--oat);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+}
+.btn-danger:hover { background: var(--red-dark); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--red);
+}
+.btn-ghost:hover { background: var(--red); color: var(--oat); }
+
+.btn-sm { font-size: 9px; padding: 6px 12px; }
+.btn-lg { font-size: 13px; padding: 14px 28px; }
+
+/* Tags / Badges */
+.badge {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+.badge-filled  { background: var(--ink); color: var(--red); }
+.badge-outline { border: 1.5px solid var(--ink); color: var(--ink); }
+.badge-red     { background: var(--red); color: var(--oat); }
+.badge-pale    { background: var(--red-pale); color: var(--red); border: 1px solid rgba(255,59,31,0.2); }
+
+/* Tilt badges (flyer style) */
+.badge-tilt-l { transform: rotate(-2deg); display: inline-block; }
+.badge-tilt-r { transform: rotate(1.5deg); display: inline-block; }
+
+/* Deal box */
+.deal-box {
+  padding: 12px 16px;
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--red-pale);
+}
+.deal-box-title {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--ink-30);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.deal-box-line {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.deal-box-line::before { content: '→ '; color: var(--red); }
+
+/* Cards */
+.card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-dim);
+}
+.card-header {
+  padding: 16px 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-body { padding: 20px; }
+.card-footer {
+  padding: 12px 20px;
+  border-top: var(--border-dim);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-30);
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-ink   { background: var(--ink); color: var(--oat); }
+.card-red   { background: var(--red); color: var(--oat); }
+.card-oat   { background: var(--oat); color: var(--ink); }
+
+/* Form inputs */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 9px; font-weight: 500; letter-spacing: 0.18em; color: var(--ink-60); text-transform: uppercase; }
+.field-input {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--oat);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field-input:focus { border-color: var(--red); }
+.field-input::placeholder { color: var(--ink-30); font-weight: 400; }
+
+/* Dividers */
+.divider-solid  { height: 2px; background: var(--ink); margin: 24px 0; }
+.divider-dashed { height: 0; border-top: 0.5px dashed var(--ink-30); margin: 24px 0; }
+.divider-red    { height: 2px; background: var(--red); margin: 24px 0; }
+
+/* Alert / announcement strip */
+.strip {
+  padding: 10px 20px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.strip-ink { background: var(--ink); color: var(--red); }
+.strip-red { background: var(--red); color: var(--oat); }
+
+/* ============================================================
+   MOTION / ANIMATION TOKENS
+============================================================ */
+.motion-box {
+  padding: 20px 24px;
+  background: var(--oat);
+  border: var(--border-dim);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.motion-label { font-size: 11px; font-weight: 500; }
+.motion-val   { font-size: 10px; font-weight: 500; font-family: monospace; color: var(--red); }
+.motion-desc  { font-size: 10px; color: var(--ink-30); }
+
+/* ============================================================
+   LOGO USAGE
+============================================================ */
+.logo-box {
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: var(--border-dim);
+}
+.logo-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.logo-wordmark {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+.logo-wordmark em { font-style: italic; }
+.logo-sub {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   VOICE / COPY SAMPLES
+============================================================ */
+.voice-card {
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  border: var(--border-dim);
+  background: var(--oat);
+  margin-bottom: 10px;
+}
+.voice-tag {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.voice-tag::before { content: ''; display: block; width: 16px; height: 1.5px; background: var(--red); }
+.voice-text { font-size: 13px; font-weight: 500; line-height: 1.6; color: var(--ink); }
+.voice-not {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-30);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: var(--border-dim);
+  font-style: italic;
+}
+.voice-not::before { content: '✕ not: '; font-weight: 500; color: var(--ink-30); font-style: normal; }
+
+/* ============================================================
+   DO / DON'T
+============================================================ */
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.do-box, .dont-box {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.do-box   { background: var(--red-pale); border: 1.5px solid rgba(255,59,31,0.25); }
+.dont-box { background: var(--ink-10); border: 1.5px solid var(--ink-10); }
+.do-label   { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: var(--red); margin-bottom: 8px; }
+.dont-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink-30); margin-bottom: 8px; }
+
+/* ============================================================
+   ICON STYLE GUIDE
+============================================================ */
+.icon-set { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.icon-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.icon-glyph { font-size: 24px; }
+.icon-name  { font-size: 9px; font-weight: 500; color: var(--ink-30); letter-spacing: 0.1em; }
+
+/* ============================================================
+   PAGE SHELL PREVIEW
+============================================================ */
+.shell-preview {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-dim);
+  font-size: 11px;
+}
+.shell-nav {
+  background: var(--ink);
+  color: var(--oat);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shell-nav-brand { font-size: 18px; font-weight: 700; letter-spacing: -0.04em; font-style: italic; color: var(--red); }
+.shell-nav-links { display: flex; gap: 20px; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; color: rgba(250,248,242,0.45); }
+.shell-hero {
+  background: var(--red);
+  padding: 48px 32px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.shell-hero-wm {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-size: 110px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.06em;
+  color: rgba(10,10,10,0.06);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.shell-hero-tag { font-size: 8px; font-weight: 500; letter-spacing: 0.22em; color: rgba(10,10,10,0.45); margin-bottom: 8px; }
+.shell-hero-h   { font-size: 48px; font-weight: 700; letter-spacing: -0.055em; line-height: 0.82; color: var(--ink); margin-bottom: 16px; }
+.shell-hero-h em { font-style: italic; }
+.shell-hero-p   { font-size: 11px; font-weight: 500; color: rgba(10,10,10,0.6); max-width: 320px; line-height: 1.6; margin-bottom: 20px; }
+.shell-body {
+  background: var(--oat);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.shell-card {
+  background: var(--white);
+  border: var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.shell-card-icon { font-size: 18px; margin-bottom: 8px; }
+.shell-card-title { font-size: 11px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+.shell-card-body  { font-size: 9.5px; font-weight: 400; color: var(--ink-60); line-height: 1.5; }
+.shell-footer {
+  background: var(--ink);
+  color: rgba(250,248,242,0.35);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   UTILITY
+============================================================ */
+.mt-4  { margin-top: 16px; }
+.mt-6  { margin-top: 24px; }
+.mt-8  { margin-top: 32px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.mono  { font-family: monospace; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     COVER
+============================================================ -->
+<div class="cover">
+  <div class="cover-watermark">MOVING.</div>
+  <div class="cover-meta">✱ BRAND DESIGN SYSTEM — V1.0 — RTM ✱</div>
+  <div class="cover-brand"><em>MOV</em><br>ING.</div>
+  <div class="cover-desc">Student moving & storage in Rotterdam. Built by Erasmus students, for Erasmus students. This document defines how the brand looks, sounds, and feels — across every surface.</div>
+  <div class="cover-pills">
+    <span class="cover-pill">COLORS</span>
+    <span class="cover-pill">TYPOGRAPHY</span>
+    <span class="cover-pill">COMPONENTS</span>
+    <span class="cover-pill">VOICE & TONE</span>
+    <span class="cover-pill">MOTION</span>
+    <span class="cover-pill">LOGO</span>
+  </div>
+  <div class="cover-ver">EST'26 / @mvng.rtm</div>
+</div>
+
+<div class="page">
+
+<!-- ============================================================
+     01 — LOGO
+============================================================ -->
+<div class="section">
+  <div class="sys-label">01</div>
+  <div class="sys-title"><em>Logo</em> &<br>Wordmark</div>
+  <div class="sys-subtitle">The wordmark is always set in DM Sans. The italic leading syllable is the brand's signature move — it creates forward momentum. Never stretch, recolor, or rotate it.</div>
+
+  <div class="row gap-4">
+    <!-- On ink -->
+    <div class="col">
+      <div class="logo-box" style="background:var(--ink);">
+        <div class="logo-mark">
+          <div class="logo-wordmark" style="color:var(--oat);"><em>MOV</em>ING.</div>
+          <div class="logo-sub" style="color:rgba(255,59,31,0.6);">ROTTERDAM — EST. 2026</div>
+        </div>
+      </div>
+      <div class="t-caption mt-4" style="color:var(--ink-30);">On Ink — primary</div>
+    </div>
+    <!-- On red -->
+    <div class="col">
+      <div class="logo-box" style="background:var(--red);">
+        <div class="logo-mark">
+          <div class="logo-wordmark" style="color:var(--oat);"><em>MOV</em>ING.</div>
+          <div class="logo-sub" style="color:rgba(10,10,10,0.45);">ROTTERDAM — EST. 2026</div>
+        </div>
+      </div>
+      <div class="t-caption mt-4" style="color:var(--ink-30);">On Red</div>
+    </div>
+    <!-- On oat -->
+    <div class="col">
+      <div class="logo-box" style="background:var(--oat); border:1.5px solid var(--ink-10);">
+        <div class="logo-mark">
+          <div class="logo-wordmark" style="color:var(--ink);"><em>MOV</em>ING.</div>
+          <div class="logo-sub" style="color:var(--ink-30);">ROTTERDAM — EST. 2026</div>
+        </div>
+      </div>
+      <div class="t-caption mt-4" style="color:var(--ink-30);">On Oat</div>
+    </div>
+  </div>
+
+  <div class="mt-8">
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">✓ DO</div>
+        Use italic on the first syllable (MOV) only. Keep "ING." upright. Always include the period. Wordmark + tagline is the preferred full lockup.
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">✕ DON'T</div>
+        Don't use in a color not in the brand palette. Don't remove the period. Don't condense or expand the tracking. Don't place on patterned or photographic backgrounds without sufficient contrast.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     02 — COLOR
+============================================================ -->
+<div class="section">
+  <div class="sys-label">02</div>
+  <div class="sys-title">Color<br><em>System</em></div>
+  <div class="sys-subtitle">Three colors. That's it. Red is the brand. Ink grounds it. Oat gives it air. Accidental palette expansion is how brands become forgettable.</div>
+
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FF3B1F;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Brand Red</div>
+        <div class="swatch-hex">#FF3B1F</div>
+        <div class="swatch-role">Primary — dominance, urgency, identity</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#CC2E17;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Red Dark</div>
+        <div class="swatch-hex">#CC2E17</div>
+        <div class="swatch-role">Hover / active states on red</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FF6B55;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Red Light</div>
+        <div class="swatch-hex">#FF6B55</div>
+        <div class="swatch-role">Tints, disabled red elements</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:rgba(255,59,31,0.08); border-bottom: 0.5px solid #eee;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Red Pale</div>
+        <div class="swatch-hex">rgba(255,59,31,0.08)</div>
+        <div class="swatch-role">Backgrounds, deal boxes, highlights</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0a0a0a;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink</div>
+        <div class="swatch-hex">#0a0a0a</div>
+        <div class="swatch-role">Text, borders, dark backgrounds</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:rgba(10,10,10,0.6); border-bottom: 0.5px solid #ddd;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink 60</div>
+        <div class="swatch-hex">rgba(10,10,10,0.6)</div>
+        <div class="swatch-role">Secondary text, captions</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:rgba(10,10,10,0.3); border-bottom: 0.5px solid #ddd;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink 30</div>
+        <div class="swatch-hex">rgba(10,10,10,0.3)</div>
+        <div class="swatch-role">Placeholders, muted labels</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FAF8F2; border-bottom: 0.5px solid #ddd;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Oat</div>
+        <div class="swatch-hex">#FAF8F2</div>
+        <div class="swatch-role">Light backgrounds, reversed text</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F0EDE6; border-bottom: 0.5px solid #ddd;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Oat Mid</div>
+        <div class="swatch-hex">#F0EDE6</div>
+        <div class="swatch-role">Page backgrounds, secondary surfaces</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color combos -->
+  <div class="mt-8">
+    <div class="sys-label" style="margin-bottom:16px;">Approved Combinations</div>
+    <div class="row gap-3">
+      <div style="flex:1;min-width:130px;padding:20px;background:var(--red);border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;">Aa</div>
+        <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:rgba(10,10,10,0.45);">INK ON RED</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:20px;background:var(--red);border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:18px;font-weight:700;color:var(--oat);letter-spacing:-0.03em;">Aa</div>
+        <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:rgba(250,248,242,0.45);">OAT ON RED</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:20px;background:var(--ink);border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:18px;font-weight:700;color:var(--red);letter-spacing:-0.03em;">Aa</div>
+        <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:rgba(255,59,31,0.4);">RED ON INK</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:20px;background:var(--ink);border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:18px;font-weight:700;color:var(--oat);letter-spacing:-0.03em;">Aa</div>
+        <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:rgba(250,248,242,0.3);">OAT ON INK</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:20px;background:var(--oat);border:var(--border-dim);border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;">Aa</div>
+        <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:var(--ink-30);">INK ON OAT</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:20px;background:var(--oat);border:var(--border-dim);border-radius:var(--radius-md);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:18px;font-weight:700;color:var(--red);letter-spacing:-0.03em;">Aa</div>
+        <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:var(--ink-30);">RED ON OAT</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     03 — TYPOGRAPHY
+============================================================ -->
+<div class="section">
+  <div class="sys-label">03</div>
+  <div class="sys-title">Typog<em>raphy</em></div>
+  <div class="sys-subtitle">One typeface: DM Sans. Its optical size axis means it stays readable small and punchy large. Weight and italics do all the heavy lifting — no secondary font needed.</div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-display"><em>MOVING</em><br>OUT.</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">DISPLAY</div>
+      <div class="type-meta-spec">56px / 700 / -0.055em<br>Leading: 0.82</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-hero"><em>We move you.</em><br>You pass the exam.</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">HERO</div>
+      <div class="type-meta-spec">38px / 700 / -0.04em<br>Leading: 0.88</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-title">Student moving & storage — Rotterdam</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">TITLE</div>
+      <div class="type-meta-spec">24px / 500 / -0.025em<br>Leading: 1.1</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-label">⚠ ATTN. ERASMUS STUDENTS ⚠</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">LABEL</div>
+      <div class="type-meta-spec">11px / 500 / 0.22em<br>All caps</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-body">look. it's exam season. you've got 4 deadlines, your mom is calling and now you have to move? absolutely not.</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">BODY</div>
+      <div class="type-meta-spec">14px / 400<br>Leading: 1.6</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-caption">made with ☕ + 😭 by 2 erasmus students</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">CAPTION</div>
+      <div class="type-meta-spec">10px / 500 / 0.1em</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-sample">
+      <div class="t-micro">✱ NO. 001 / RTM — EST'26 ✱</div>
+    </div>
+    <div class="type-meta">
+      <div class="type-meta-name">MICRO</div>
+      <div class="type-meta-spec">8px / 500 / 0.18em</div>
+    </div>
+  </div>
+
+  <!-- Type rules -->
+  <div class="mt-8">
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">✓ ITALIC RULES</div>
+        Italic is used for emphasis and energy — leading syllables in headlines, select words mid-sentence. It signals speed. Use it intentionally.
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">✕ AVOID</div>
+        Don't italicise entire paragraphs. Don't use weight below 400 in UI. Don't mix letter-spacing values freely — stick to the defined scale.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     04 — SPACING
+============================================================ -->
+<div class="section">
+  <div class="sys-label">04</div>
+  <div class="sys-title"><em>Spacing</em><br>Scale</div>
+  <div class="sys-subtitle">Base unit: 4px. All spacing is a multiple of 4. The scale runs from 4px tight metadata to 64px section breathing room.</div>
+
+  <div class="comp-box">
+    <div class="space-row">
+      <div class="space-item">
+        <div class="space-bar" style="height:4px;"></div>
+        <div class="space-val">4</div>
+        <div class="space-tag">--sp-1</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:8px;"></div>
+        <div class="space-val">8</div>
+        <div class="space-tag">--sp-2</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:12px;"></div>
+        <div class="space-val">12</div>
+        <div class="space-tag">--sp-3</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:16px;"></div>
+        <div class="space-val">16</div>
+        <div class="space-tag">--sp-4</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:24px;"></div>
+        <div class="space-val">24</div>
+        <div class="space-tag">--sp-5</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:32px;"></div>
+        <div class="space-val">32</div>
+        <div class="space-tag">--sp-6</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:48px;"></div>
+        <div class="space-val">48</div>
+        <div class="space-tag">--sp-7</div>
+      </div>
+      <div class="space-item">
+        <div class="space-bar" style="height:64px;"></div>
+        <div class="space-val">64</div>
+        <div class="space-tag">--sp-8</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row gap-4 mt-4">
+    <div class="comp-box col" style="margin-bottom:0;">
+      <div class="comp-label">Border Radius</div>
+      <div class="row gap-4" style="align-items:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:40px;height:40px;background:var(--red);border-radius:2px;"></div>
+          <div class="space-tag">sm / 2px</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:40px;height:40px;background:var(--red);border-radius:4px;"></div>
+          <div class="space-tag">md / 4px</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:40px;height:40px;background:var(--red);border-radius:8px;"></div>
+          <div class="space-tag">lg / 8px</div>
+        </div>
+      </div>
+    </div>
+    <div class="comp-box col" style="margin-bottom:0;">
+      <div class="comp-label">Border Styles</div>
+      <div style="display:flex;flex-direction:column;gap:14px;padding-top:4px;">
+        <div>
+          <div style="height:2px;background:var(--ink);"></div>
+          <div class="space-tag" style="margin-top:6px;">2px solid — hard rule</div>
+        </div>
+        <div>
+          <div style="height:1.5px;background:var(--ink);"></div>
+          <div class="space-tag" style="margin-top:6px;">1.5px solid — component border</div>
+        </div>
+        <div>
+          <div style="border-top:0.5px dashed rgba(10,10,10,0.3);"></div>
+          <div class="space-tag" style="margin-top:6px;">0.5px dashed — dividers</div>
+        </div>
+        <div>
+          <div style="border-top:1.5px dashed var(--ink);"></div>
+          <div class="space-tag" style="margin-top:6px;">1.5px dashed — deal boxes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     05 — COMPONENTS
+============================================================ -->
+<div class="section">
+  <div class="sys-label">05</div>
+  <div class="sys-title">Compo<em>nents</em></div>
+
+  <!-- Buttons -->
+  <div class="comp-box">
+    <div class="comp-label">Buttons</div>
+    <div class="row gap-3" style="align-items:center;flex-wrap:wrap;">
+      <button class="btn btn-primary">→ BOOK NOW</button>
+      <button class="btn btn-secondary">→ LEARN MORE</button>
+      <button class="btn btn-danger">⚡ CLAIM OFFER</button>
+      <button class="btn btn-ghost">→ GET A QUOTE</button>
+    </div>
+    <div class="divider-dashed"></div>
+    <div class="comp-label">Sizes</div>
+    <div class="row gap-3" style="align-items:center;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm">→ SM BUTTON</button>
+      <button class="btn btn-primary">→ DEFAULT</button>
+      <button class="btn btn-primary btn-lg">→ LARGE BUTTON</button>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <div class="comp-box">
+    <div class="comp-label">Badges & Tags</div>
+    <div class="row gap-2" style="align-items:center;flex-wrap:wrap;">
+      <span class="badge badge-filled">XIOR APPROVED*</span>
+      <span class="badge badge-outline">HATTA TESTED</span>
+      <span class="badge badge-red">MOM-CERTIFIED</span>
+      <span class="badge badge-pale">FIRST 50 ONLY</span>
+    </div>
+    <div class="divider-dashed"></div>
+    <div class="comp-label">Tilt Variants (flyer style)</div>
+    <div class="row gap-3" style="align-items:center;flex-wrap:wrap;padding:8px 0;">
+      <span class="badge badge-filled badge-tilt-l">XIOR APPROVED*</span>
+      <span class="badge badge-outline badge-tilt-r">HATTA TESTED</span>
+      <span class="badge badge-red badge-tilt-l">MOM-CERTIFIED</span>
+    </div>
+    <div style="font-size:9px;font-style:italic;color:var(--ink-30);margin-top:4px;">*not really but we're working on it</div>
+  </div>
+
+  <!-- Deal box -->
+  <div class="comp-box">
+    <div class="comp-label">Deal Box</div>
+    <div class="deal-box" style="max-width:320px;">
+      <div class="deal-box-title">★ THE DEAL ★</div>
+      <div class="deal-box-line">free boxes + van + muscles</div>
+      <div class="deal-box-line">anywhere in RTM</div>
+      <div class="deal-box-line">going on exchange? we babysit it 🫡</div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="comp-box">
+    <div class="comp-label">Cards</div>
+    <div class="row gap-3">
+      <div class="card card-oat col" style="min-width:180px;">
+        <div class="card-header" style="border-bottom:var(--border-dim);">
+          <span>MOVE REQUEST</span>
+          <span class="badge badge-red" style="font-size:7px;padding:2px 5px;">NEW</span>
+        </div>
+        <div class="card-body">
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Xior → Hatta</div>
+          <div style="font-size:10px;color:var(--ink-60);">Sat 14 Jun · 09:00–12:00<br>2 rooms, storage needed</div>
+        </div>
+        <div class="card-footer">
+          <span>@mvng.rtm</span><span style="color:var(--red);">→ VIEW</span>
+        </div>
+      </div>
+      <div class="card card-ink col" style="min-width:180px;">
+        <div class="card-header" style="border-bottom:0.5px solid rgba(250,248,242,0.1);color:var(--oat);">
+          <span>STORAGE</span>
+          <span class="badge" style="background:var(--red);color:var(--oat);font-size:7px;padding:2px 5px;">ACTIVE</span>
+        </div>
+        <div class="card-body">
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px;color:var(--oat);">Unit #07 — 4m²</div>
+          <div style="font-size:10px;color:rgba(250,248,242,0.5);">Exchange until Jan 2027<br>Climate controlled</div>
+        </div>
+        <div class="card-footer" style="border-top:0.5px solid rgba(250,248,242,0.1);color:rgba(250,248,242,0.3);">
+          <span>EST'26</span><span style="color:var(--red);">→ MANAGE</span>
+        </div>
+      </div>
+      <div class="card card-red col" style="min-width:180px;">
+        <div class="card-header" style="border-bottom:0.5px solid rgba(10,10,10,0.12);color:var(--ink);">
+          <span>DISCOUNT</span>
+          <span class="badge" style="background:var(--ink);color:var(--red);font-size:7px;padding:2px 5px;">⚡ LIMITED</span>
+        </div>
+        <div class="card-body">
+          <div style="font-size:32px;font-weight:700;font-style:italic;letter-spacing:-0.04em;color:var(--ink);line-height:1;">20%<br>OFF.</div>
+        </div>
+        <div class="card-footer" style="border-top:0.5px solid rgba(10,10,10,0.12);color:rgba(10,10,10,0.4);">
+          <span>FIRST 50 ONLY</span><span>↘ SCAN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form inputs -->
+  <div class="comp-box">
+    <div class="comp-label">Form Inputs</div>
+    <div class="row gap-4">
+      <div class="col field">
+        <label class="field-label">Move date</label>
+        <input class="field-input" type="text" placeholder="DD / MM / YYYY" />
+      </div>
+      <div class="col field">
+        <label class="field-label">From address</label>
+        <input class="field-input" type="text" placeholder="Xior Schiekade, Rotterdam" />
+      </div>
+      <div class="col field">
+        <label class="field-label">Phone number</label>
+        <input class="field-input" type="text" placeholder="+31 6 ..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- Strips -->
+  <div class="comp-box">
+    <div class="comp-label">Announcement Strips</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="strip strip-ink">
+        <span>⚡ FIRST 50 BOOKINGS GET 20% OFF</span>
+        <span style="margin-left:auto;letter-spacing:0.1em;">→ CLAIM NOW</span>
+      </div>
+      <div class="strip strip-red">
+        <span>⚠ ERASMUS MOVE-OUT SEASON — BOOK EARLY</span>
+        <span style="margin-left:auto;letter-spacing:0.1em;">→ GET A SLOT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dividers -->
+  <div class="comp-box">
+    <div class="comp-label">Dividers</div>
+    <div class="divider-solid"></div>
+    <div class="divider-red"></div>
+    <div class="divider-dashed"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     06 — MOTION
+============================================================ -->
+<div class="section">
+  <div class="sys-label">06</div>
+  <div class="sys-title"><em>Motion</em><br>Tokens</div>
+  <div class="sys-subtitle">Motion is purposeful, not decorative. Transitions are fast — the brand doesn't linger. Entrances have energy; exits are instant.</div>
+
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Duration — Instant</div>
+      <div class="motion-desc">Icon swaps, state toggles</div>
+    </div>
+    <div class="motion-val">80ms</div>
+  </div>
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Duration — Fast</div>
+      <div class="motion-desc">Button hover, badge tilt, border colour</div>
+    </div>
+    <div class="motion-val">150ms</div>
+  </div>
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Duration — Default</div>
+      <div class="motion-desc">Card reveals, panel slides, modal open</div>
+    </div>
+    <div class="motion-val">240ms</div>
+  </div>
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Duration — Slow</div>
+      <div class="motion-desc">Page transitions, staggered list entry</div>
+    </div>
+    <div class="motion-val">400ms</div>
+  </div>
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Easing — Default</div>
+      <div class="motion-desc">Most UI transitions</div>
+    </div>
+    <div class="motion-val">ease</div>
+  </div>
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Easing — Snap</div>
+      <div class="motion-desc">Entrances, badge reveals</div>
+    </div>
+    <div class="motion-val">cubic-bezier(0.16, 1, 0.3, 1)</div>
+  </div>
+  <div class="motion-box">
+    <div>
+      <div class="motion-label">Stagger delay (lists)</div>
+      <div class="motion-desc">Each list item offset from previous</div>
+    </div>
+    <div class="motion-val">40ms per item</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     07 — VOICE & TONE
+============================================================ -->
+<div class="section">
+  <div class="sys-label">07</div>
+  <div class="sys-title">Voice<br>&amp; <em>Tone</em></div>
+  <div class="sys-subtitle">MOVING sounds like a friend who knows logistics — not a corporation that's read a startup playbook. Lowercase preferred. Punctuation for rhythm, not grammar theatre. The period at the end of a headline is intentional attitude.</div>
+
+  <div class="voice-card">
+    <div class="voice-tag">HOOK / ATTENTION</div>
+    <div class="voice-text">moving out sucks.</div>
+    <div class="voice-not">It's that stressful time when you need to relocate your belongings.</div>
+  </div>
+
+  <div class="voice-card">
+    <div class="voice-tag">BODY / EXPLANATION</div>
+    <div class="voice-text">look. it's exam season. you've got 4 deadlines, your mom is calling and now you have to move? absolutely not.</div>
+    <div class="voice-not">We understand that moving can be a challenging experience, particularly during academic periods.</div>
+  </div>
+
+  <div class="voice-card">
+    <div class="voice-tag">CTA / ACTION</div>
+    <div class="voice-text">scan. book. chill.</div>
+    <div class="voice-not">Please scan the QR code to proceed with your booking.</div>
+  </div>
+
+  <div class="voice-card">
+    <div class="voice-tag">SOCIAL / CASUAL</div>
+    <div class="voice-text">we moved 12 students this week. zero breakages. one very relieved mom. 🫡</div>
+    <div class="voice-not">Customer satisfaction is our top priority at MOVING Rotterdam.</div>
+  </div>
+
+  <div class="voice-card">
+    <div class="voice-tag">ERROR / EDGE CASE</div>
+    <div class="voice-text">that slot's gone. pick another — plenty left.</div>
+    <div class="voice-not">The selected time slot is no longer available. Please choose an alternative.</div>
+  </div>
+
+  <div class="mt-8">
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">✓ PRINCIPLES</div>
+        Lowercase unless it's a proper noun or intentional shout. Short sentences. Rhetorical questions are fine. Emojis sparingly — 1 per post max. Self-awareness is on-brand. The asterisk footnote (*not really) is a signature move.
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">✕ NEVER</div>
+        Don't use corporate filler ("solutions", "seamless", "leverage"). Don't be sarcastic in a way that could read as dismissive. Don't use exclamation marks unironically. Don't write more than 2 sentences where 1 will do.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     08 — ICONS & MARKS
+============================================================ -->
+<div class="section">
+  <div class="sys-label">08</div>
+  <div class="sys-title"><em>Icons</em><br>& Marks</div>
+  <div class="sys-subtitle">No icon library. The brand uses a small set of typographic marks and emoji with specific roles. Consistency beats variety here.</div>
+
+  <div class="comp-box">
+    <div class="comp-label">Typographic Marks</div>
+    <div class="icon-set">
+      <div class="icon-item">
+        <div class="icon-glyph" style="color:var(--red);">✱</div>
+        <div class="icon-name">ASTERISM<br>serial / cert marks</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph">→</div>
+        <div class="icon-name">ARROW<br>lists, CTAs</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph">↘</div>
+        <div class="icon-name">DIAG ARROW<br>scan prompts</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph" style="color:var(--red);">⚠</div>
+        <div class="icon-name">WARNING<br>attention labels</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph" style="color:var(--red);">★</div>
+        <div class="icon-name">STAR<br>section heads</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph" style="color:var(--red);">⚡</div>
+        <div class="icon-name">BOLT<br>urgency / promo</div>
+      </div>
+    </div>
+    <div class="divider-dashed"></div>
+    <div class="comp-label">Emoji — Approved Set</div>
+    <div class="icon-set">
+      <div class="icon-item">
+        <div class="icon-glyph">🫡</div>
+        <div class="icon-name">SALUTE<br>we got you</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph">☕</div>
+        <div class="icon-name">COFFEE<br>made with love</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph">😭</div>
+        <div class="icon-name">CRYING<br>self-aware hustle</div>
+      </div>
+      <div class="icon-item">
+        <div class="icon-glyph">📦</div>
+        <div class="icon-name">BOX<br>product reference</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     09 — PAGE SHELL PREVIEW
+============================================================ -->
+<div class="section">
+  <div class="sys-label">09</div>
+  <div class="sys-title">Page<br><em>Shell</em></div>
+  <div class="sys-subtitle">A reference layout for how the brand tokens apply to a web context — nav, hero, cards, footer in a single coherent shell.</div>
+
+  <div class="shell-preview">
+    <div class="shell-nav">
+      <div class="shell-nav-brand"><em>MOV</em>ING.</div>
+      <div class="shell-nav-links">
+        <span>BOOK</span>
+        <span>STORAGE</span>
+        <span>HOW IT WORKS</span>
+        <span style="color:var(--red);">→ GET A QUOTE</span>
+      </div>
+    </div>
+
+    <div class="shell-hero">
+      <div class="shell-hero-wm">MOVING.</div>
+      <div class="shell-hero-tag">⚠ ERASMUS STUDENT SPECIAL — ROTTERDAM ⚠</div>
+      <div class="shell-hero-h"><em>MOVING</em><br>OUT<br><em>SUCKS</em>.</div>
+      <div class="shell-hero-p">look. it's exam season. you've got 4 deadlines, your mom is calling and now you have to move? absolutely not.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary">→ BOOK A MOVE</button>
+        <button class="btn btn-secondary" style="border-color:var(--ink);">→ HOW IT WORKS</button>
+      </div>
+    </div>
+
+    <div class="shell-body">
+      <div class="shell-card">
+        <div class="shell-card-icon">📦</div>
+        <div class="shell-card-title">Free Boxes & Packing</div>
+        <div class="shell-card-body">We bring everything. You just point at things.</div>
+      </div>
+      <div class="shell-card">
+        <div class="shell-card-icon">🚐</div>
+        <div class="shell-card-title">Van + Driver Included</div>
+        <div class="shell-card-body">Anywhere in Rotterdam. Same-day slots available.</div>
+      </div>
+      <div class="shell-card">
+        <div class="shell-card-icon">🫡</div>
+        <div class="shell-card-title">Storage While Abroad</div>
+        <div class="shell-card-body">Going on exchange? We babysit your stuff.</div>
+      </div>
+    </div>
+
+    <div class="shell-footer">
+      <span>made with ☕ + 😭 by 2 erasmus students</span>
+      <span>@mvng.rtm</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<div style="border-top:0.5px solid var(--ink-10);padding-top:48px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+  <div>
+    <div style="font-size:28px;font-weight:700;letter-spacing:-0.05em;color:var(--ink);"><em>MOV</em>ING.</div>
+    <div style="font-size:9px;font-weight:500;letter-spacing:0.2em;color:var(--ink-30);margin-top:4px;">BRAND DESIGN SYSTEM — V1.0</div>
+  </div>
+  <div style="text-align:right;">
+    <div style="font-size:9px;font-weight:500;letter-spacing:0.15em;color:var(--ink-30);">✱ RTM — EST'26 ✱</div>
+    <div style="font-size:9px;font-weight:500;letter-spacing:0.1em;color:var(--red);margin-top:3px;">@mvng.rtm</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
