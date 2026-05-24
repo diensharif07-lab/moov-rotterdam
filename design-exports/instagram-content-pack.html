@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOOV Rotterdam — Instagram Content Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;0,9..40,900;1,9..40,700;1,9..40,900&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens (mirrored from instagram-launch-posts.html) ── */
+:root {
+  --red:      #FF3B1F;
+  --red-dark: #CC2E17;
+  --ink:      #0a0a0a;
+  --ink-60:   rgba(10,10,10,0.6);
+  --ink-30:   rgba(10,10,10,0.3);
+  --oat:      #FAF8F2;
+  --oat-mid:  #F0EDE6;
+  --font:     'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font);
+  background: #1c1c1c;
+  padding: 48px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ── Page chrome ── */
+.page-title {
+  color: rgba(255,255,255,0.35);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.page-note {
+  color: rgba(255,255,255,0.18);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: rgba(255,255,255,0.1);
+}
+.posts-row {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.post-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.post-caption {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ── Frames ── */
+.post-square {
+  width: 480px;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.post-story {
+  width: 270px;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ── Shared atoms ── */
+.tag {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+}
+.tag--oat    { background: var(--oat); color: var(--ink); }
+.tag--ink    { background: var(--ink); color: var(--oat); }
+.tag--red    { background: var(--red); color: var(--oat); }
+.tag--ghost-oat { border: 1.5px solid rgba(250,248,242,0.3); color: rgba(250,248,242,0.6); background: transparent; }
+.tag--ghost-ink { border: 1.5px solid rgba(10,10,10,0.25); color: rgba(10,10,10,0.5); background: transparent; }
+
+.hard-shadow      { box-shadow: 4px 4px 0 var(--ink); }
+.hard-shadow-oat  { box-shadow: 4px 4px 0 var(--oat); }
+.hard-shadow-red  { box-shadow: 4px 4px 0 var(--red); }
+
+/* ── Universal top bar (re-used everywhere) ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+.wordmark--oat { color: var(--oat); }
+.wordmark--ink { color: var(--ink); }
+
+.handle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.handle--oat { color: rgba(250,248,242,0.55); }
+.handle--ink { color: var(--ink-60); }
+
+.url-small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.url-small--oat { color: rgba(250,248,242,0.3); }
+.url-small--ink { color: var(--ink-30); }
+
+.bottom-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ─────────────────────────────────────────────────
+   CAROUSEL C1 — "two prices. that's it."
+   4 slides · price reveal
+───────────────────────────────────────────────── */
+
+/* C1.1 — Hook (red bg) */
+#c1-1 {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--red-dark);
+}
+#c1-1 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+#c1-1 .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.45);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#c1-1 .eyebrow::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: rgba(250,248,242,0.3);
+}
+#c1-1 .headline {
+  font-size: 76px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c1-1 .headline em {
+  font-style: italic;
+}
+#c1-1 .subhead {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(250,248,242,0.65);
+  line-height: 1.4;
+  max-width: 320px;
+}
+#c1-1 .pager {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+
+/* C1.2 — €115 BASE (oat bg) */
+#c1-2 {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+#c1-2 .tier-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#c1-2 .price-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#c1-2 .price {
+  font-size: 180px;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+  color: var(--ink);
+}
+#c1-2 .price sup {
+  font-size: 60px;
+  font-weight: 900;
+  vertical-align: top;
+  margin-top: 24px;
+  display: inline-block;
+  color: var(--red);
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+#c1-2 .specs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#c1-2 .spec {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#c1-2 .spec::before {
+  content: '·';
+  font-size: 20px;
+  color: var(--red);
+  font-weight: 900;
+}
+
+/* C1.3 — €165 PLUS (red bg) — clone of c1-2 with inverted colors */
+#c1-3 {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--red-dark);
+}
+#c1-3 .tier-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--oat);
+}
+#c1-3 .price-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#c1-3 .price {
+  font-size: 180px;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+  color: var(--oat);
+}
+#c1-3 .price sup {
+  font-size: 60px;
+  font-weight: 900;
+  vertical-align: top;
+  margin-top: 24px;
+  display: inline-block;
+  color: var(--ink);
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+#c1-3 .specs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#c1-3 .spec {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--oat);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#c1-3 .spec::before {
+  content: '·';
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+/* C1.4 — CTA (ink bg) */
+#c1-4 {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+}
+#c1-4 .cta-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+#c1-4 .cta-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#c1-4 .cta-headline {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c1-4 .cta-headline em {
+  font-style: italic;
+  color: var(--red);
+}
+#c1-4 .cta-pill {
+  background: var(--oat);
+  color: var(--red);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  box-shadow: 4px 4px 0 var(--red);
+}
+#c1-4 .ref-tag {
+  display: inline-block;
+  background: var(--red);
+  color: var(--oat);
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+/* ─────────────────────────────────────────────────
+   CAROUSEL C2 — "1 week before move-out · a checklist"
+   6 slides (oat bg variants)
+───────────────────────────────────────────────── */
+
+.c2-base {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+
+/* C2.1 — Hook */
+#c2-1 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#c2-1 .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#c2-1 .headline {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#c2-1 .headline em { font-style: italic; color: var(--red); }
+#c2-1 .subhead {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-60);
+  line-height: 1.5;
+  max-width: 320px;
+}
+#c2-1 .swipe-hint {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* C2 step slides 2-5 — shared */
+.c2-step .step-num {
+  font-size: 80px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  color: var(--red);
+  line-height: 1;
+  font-style: italic;
+}
+.c2-step .step-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.c2-step .step-line {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+.c2-step .step-line em { font-style: italic; color: var(--red); }
+.c2-step .step-note {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-60);
+  max-width: 320px;
+}
+
+/* C2.6 — CTA (red bg variant) */
+#c2-6 {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--red-dark);
+}
+#c2-6 .cta-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+#c2-6 .cta-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+#c2-6 .cta-headline {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c2-6 .cta-prices {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+#c2-6 .cta-price {
+  background: var(--ink);
+  color: var(--oat);
+  padding: 10px 14px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+#c2-6 .cta-price span {
+  display: block;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.45);
+  margin-top: 2px;
+}
+#c2-6 .cta-pill {
+  background: var(--oat);
+  color: var(--red);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ─────────────────────────────────────────────────
+   CAROUSEL C3 — "anatomy of a moov."
+   5 slides · timestamp narrative
+───────────────────────────────────────────────── */
+
+/* C3.1 — Hook (ink bg) */
+#c3-1 {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+}
+#c3-1 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+#c3-1 .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#c3-1 .headline {
+  font-size: 78px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c3-1 .headline em { font-style: italic; color: var(--red); }
+#c3-1 .subhead {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(250,248,242,0.55);
+  max-width: 320px;
+  line-height: 1.4;
+}
+
+/* C3 step slides (oat bg with timestamp + line) */
+.c3-step {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+.c3-step .ts {
+  font-size: 96px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  font-style: italic;
+  color: var(--red);
+  line-height: 1;
+}
+.c3-step .ts-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.c3-step .ts-line {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+.c3-step .ts-note {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-60);
+  max-width: 320px;
+}
+.c3-step .pager {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ─────────────────────────────────────────────────
+   CAROUSEL C4 — "you only get so many rotterdam weekends"
+   5 slides · V1 flyer expansion
+───────────────────────────────────────────────── */
+
+#c4-1 {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+}
+#c4-1 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#c4-1 .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.4);
+}
+#c4-1 .headline {
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c4-1 .headline em { font-style: italic; color: var(--red); }
+
+.c4-stat {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+.c4-stat .stat-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.c4-stat .stat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.c4-stat .stat-num {
+  font-size: 200px;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  color: var(--ink);
+  line-height: 0.9;
+  font-style: italic;
+}
+.c4-stat .stat-line {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+.c4-stat .stat-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-60);
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+#c4-4 {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--red-dark);
+}
+#c4-4 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#c4-4 .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.45);
+}
+#c4-4 .headline {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c4-4 .headline em { font-style: italic; color: var(--ink); }
+
+#c4-5 {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+#c4-5 .cta-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+#c4-5 .cta-headline {
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#c4-5 .cta-headline em { font-style: italic; color: var(--red); }
+#c4-5 .cta-pill {
+  background: var(--ink);
+  color: var(--oat);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+/* ─────────────────────────────────────────────────
+   CAROUSEL C5 — "47 students. zero breakages. one very relieved mom."
+   4 slides · social proof
+───────────────────────────────────────────────── */
+
+#c5-1 {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+#c5-1 .stat-eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#c5-1 .stat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+#c5-1 .stat-num {
+  font-size: 260px;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: var(--ink);
+  line-height: 0.85;
+}
+#c5-1 .stat-line {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+
+#c5-2 {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+}
+#c5-2 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#c5-2 .headline {
+  font-size: 92px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c5-2 .headline em { font-style: italic; color: var(--red); }
+#c5-2 .sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(250,248,242,0.5);
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+#c5-3 {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--red-dark);
+}
+#c5-3 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+#c5-3 .headline {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#c5-3 .headline em { font-style: italic; color: var(--ink); }
+#c5-3 .salute {
+  font-size: 56px;
+}
+
+#c5-4 {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+#c5-4 .cta-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+#c5-4 .cta-headline {
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#c5-4 .cta-prices {
+  display: flex;
+  gap: 10px;
+}
+#c5-4 .cta-price {
+  background: var(--red);
+  color: var(--oat);
+  padding: 9px 13px;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+#c5-4 .cta-pill {
+  background: var(--ink);
+  color: var(--oat);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+/* ─────────────────────────────────────────────────
+   STANDALONE POST — SCARCITY SLOTS
+───────────────────────────────────────────────── */
+
+#post-scarcity {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--red-dark);
+}
+#post-scarcity .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+#post-scarcity .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+#post-scarcity .slots-num {
+  font-size: 280px;
+  font-weight: 900;
+  letter-spacing: -0.09em;
+  color: var(--oat);
+  line-height: 0.85;
+}
+#post-scarcity .slots-num em {
+  font-style: italic;
+  color: var(--ink);
+}
+#post-scarcity .slots-line {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#post-scarcity .slot-bar {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+#post-scarcity .slot {
+  flex: 1;
+  height: 14px;
+  background: rgba(10,10,10,0.18);
+  border: 1.5px solid rgba(250,248,242,0.2);
+}
+#post-scarcity .slot.is-booked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ─────────────────────────────────────────────────
+   STANDALONE POST — TESTIMONIAL CARD
+───────────────────────────────────────────────── */
+
+#post-testimonial {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+}
+#post-testimonial .quote-mark {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 0.6;
+  color: var(--red);
+  font-style: italic;
+}
+#post-testimonial .quote-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+#post-testimonial .quote {
+  font-size: 32px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#post-testimonial .quote strong {
+  color: var(--red);
+  font-weight: 900;
+  font-style: italic;
+}
+#post-testimonial .attribution {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#post-testimonial .avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--oat);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--ink);
+}
+#post-testimonial .meta-name {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#post-testimonial .meta-building {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+#post-testimonial .price-strip {
+  background: var(--ink);
+  color: var(--oat);
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  box-shadow: 4px 4px 0 var(--red);
+}
+#post-testimonial .price-strip .ps-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.55);
+}
+#post-testimonial .price-strip .ps-price {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--oat);
+}
+
+/* ─────────────────────────────────────────────────
+   STORY — SCARCITY COUNTDOWN (S3 frame 1)
+───────────────────────────────────────────────── */
+
+#story-scarcity {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border: 1.5px solid var(--red-dark);
+}
+#story-scarcity .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#story-scarcity .wm {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--oat);
+}
+#story-scarcity .live-pill {
+  background: var(--ink);
+  color: var(--oat);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#story-scarcity .middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+#story-scarcity .eyebrow {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+#story-scarcity .slots-num {
+  font-size: 200px;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: var(--oat);
+  line-height: 0.85;
+  font-style: italic;
+}
+#story-scarcity .slots-line {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#story-scarcity .countdown {
+  background: var(--ink);
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+#story-scarcity .countdown-label {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+#story-scarcity .countdown-target {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--oat);
+  letter-spacing: -0.02em;
+}
+#story-scarcity .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#story-scarcity .swipe {
+  background: var(--oat);
+  color: var(--ink);
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+#story-scarcity .handle-s {
+  text-align: center;
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(250,248,242,0.4);
+  letter-spacing: 0.04em;
+}
+
+/* ─────────────────────────────────────────────────
+   STORY — SLOT TRACKER
+───────────────────────────────────────────────── */
+
+#story-slottracker {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border: 1.5px solid var(--ink);
+}
+#story-slottracker .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#story-slottracker .wm {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+#story-slottracker .middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+#story-slottracker .eyebrow {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+#story-slottracker .week-label {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-transform: lowercase;
+  line-height: 1;
+}
+#story-slottracker .week-label em { font-style: italic; color: var(--red); }
+#story-slottracker .slot-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  padding: 12px;
+  background: var(--oat-mid);
+  border: 1.5px solid var(--ink);
+}
+#story-slottracker .slot-cell {
+  aspect-ratio: 1 / 1.4;
+  background: var(--oat);
+  border: 1.5px solid var(--ink);
+}
+#story-slottracker .slot-cell.is-booked {
+  background: var(--ink);
+}
+#story-slottracker .count {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 4px;
+}
+#story-slottracker .count-big {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  font-style: italic;
+}
+#story-slottracker .count-label {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+#story-slottracker .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#story-slottracker .cta {
+  background: var(--ink);
+  color: var(--oat);
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--red);
+}
+
+/* ─────────────────────────────────────────────────
+   STORY — POLL TEMPLATE
+───────────────────────────────────────────────── */
+
+#story-poll {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border: 1.5px solid var(--red-dark);
+}
+#story-poll .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#story-poll .wm {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--oat);
+}
+#story-poll .middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+#story-poll .eyebrow {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+#story-poll .q {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#story-poll .q em { font-style: italic; color: var(--ink); }
+#story-poll .poll-block {
+  background: var(--oat);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+#story-poll .poll-label {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  text-align: center;
+}
+#story-poll .poll-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#story-poll .poll-opt {
+  background: var(--oat-mid);
+  border: 1.5px solid var(--ink);
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-transform: lowercase;
+  text-align: center;
+}
+#story-poll .poll-note {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--ink-30);
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+#story-poll .handle-bot {
+  text-align: center;
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(250,248,242,0.45);
+  letter-spacing: 0.04em;
+}
+
+/* ─────────────────────────────────────────────────
+   STORY — "WE'RE ROLLING" (DAY-OF-MOVE)
+───────────────────────────────────────────────── */
+
+#story-rolling {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+}
+#story-rolling .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#story-rolling .wm {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--oat);
+}
+#story-rolling .live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--red);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oat);
+}
+#story-rolling .live-dot::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--oat);
+  border-radius: 50%;
+}
+#story-rolling .middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#story-rolling .eyebrow {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.4);
+}
+#story-rolling .ts-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+#story-rolling .ts {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--red);
+  font-style: italic;
+}
+#story-rolling .ts-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.45);
+}
+#story-rolling .headline {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#story-rolling .headline em { font-style: italic; color: var(--red); }
+#story-rolling .pickup {
+  background: var(--oat);
+  color: var(--ink);
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1.5px solid var(--oat);
+  box-shadow: 3px 3px 0 var(--red);
+}
+#story-rolling .pickup-label {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+#story-rolling .pickup-loc {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+#story-rolling .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#story-rolling .handle-bot {
+  text-align: center;
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(250,248,242,0.4);
+  letter-spacing: 0.04em;
+}
+
+/* ─────────────────────────────────────────────────
+   STORY — TESTIMONIAL
+───────────────────────────────────────────────── */
+
+#story-testimonial {
+  background: var(--oat);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border: 1.5px solid var(--ink);
+}
+#story-testimonial .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#story-testimonial .wm {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+#story-testimonial .middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+#story-testimonial .qmark {
+  font-size: 72px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--red);
+  line-height: 0.5;
+}
+#story-testimonial .quote {
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#story-testimonial .quote strong {
+  color: var(--red);
+  font-weight: 900;
+}
+#story-testimonial .meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ink);
+}
+#story-testimonial .avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--oat);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  border: 1.5px solid var(--ink);
+}
+#story-testimonial .meta-text {
+  display: flex;
+  flex-direction: column;
+}
+#story-testimonial .meta-name {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-transform: lowercase;
+}
+#story-testimonial .meta-building {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+#story-testimonial .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#story-testimonial .cta {
+  background: var(--ink);
+  color: var(--oat);
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--red);
+}
+
+/* ─────────────────────────────────────────────────
+   REEL COVER FRAME (vertical thumbnail)
+───────────────────────────────────────────────── */
+
+#reel-cover {
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border: 1.5px solid var(--red-dark);
+}
+#reel-cover .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#reel-cover .wm {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--oat);
+}
+#reel-cover .reel-tag {
+  background: var(--ink);
+  color: var(--oat);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+#reel-cover .middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+#reel-cover .eyebrow {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(250,248,242,0.5);
+}
+#reel-cover .hook {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--oat);
+  text-transform: lowercase;
+}
+#reel-cover .hook em { font-style: italic; color: var(--ink); }
+#reel-cover .ref-sticker {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%) rotate(8deg);
+  background: var(--oat);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 9px 9px 7px;
+  width: 70px;
+  text-align: center;
+}
+#reel-cover .ref-top {
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  line-height: 1.1;
+}
+#reel-cover .ref-main {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  line-height: 1;
+  margin: 3px 0;
+}
+#reel-cover .ref-sub {
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  line-height: 1.2;
+}
+#reel-cover .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#reel-cover .handle-s {
+  text-align: left;
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(250,248,242,0.4);
+  letter-spacing: 0.04em;
+}
+
+/* ── Copy reference boxes ── */
+.copy-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 24px;
+  max-width: 560px;
+}
+.copy-box h3 {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 10px;
+}
+.copy-box p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.copy-box p strong {
+  color: rgba(255,255,255,0.7);
+  font-weight: 700;
+}
+.copy-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,59,31,0.7);
+}
+</style>
+</head>
+<body>
+
+<div>
+  <p class="page-title">MOOV Rotterdam — Instagram Content Pack</p>
+  <p class="page-note">Templates that mirror instagram-launch-posts.html. Export at 1× then scale: squares 1080×1080 (×2.25) · stories 1080×1920 (×4). All copy lives in content/content-pack.md.</p>
+</div>
+
+<!-- ══════════════════════ CAROUSEL C1 — TWO PRICES ══════════════════════ -->
+<div>
+  <p class="section-label">Carousel C1 — "two prices. that's it."</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">C1.1 — Hook</p>
+      <div class="post-square" id="c1-1">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <div class="tag tag--ghost-oat">Pricing</div>
+        </div>
+        <div class="main">
+          <p class="eyebrow">student moving · rotterdam</p>
+          <div class="headline">two<br>prices.<br><em>that's it.</em></div>
+          <p class="subhead">no hourly billing. no fuel surcharge. no van rental panic at 7am.</p>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam</span>
+          <span class="pager">01 / 04 · swipe →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C1.2 — €115 BASE</p>
+      <div class="post-square" id="c1-2">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="tier-label">base</span>
+        </div>
+        <div class="price-block">
+          <div class="price"><sup>€</sup>115</div>
+          <div class="specs">
+            <div class="spec">up to 10 boxes</div>
+            <div class="spec">no big items (no desks, no dressers, no bedframes)</div>
+            <div class="spec">1 trip · ≤90 min</div>
+            <div class="spec">2 movers · fully insured</div>
+          </div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--ink">@moovrotterdam</span>
+          <span class="pager" style="color:var(--ink-60);">02 / 04</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C1.3 — €165 PLUS</p>
+      <div class="post-square" id="c1-3">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <span class="tier-label">plus</span>
+        </div>
+        <div class="price-block">
+          <div class="price"><sup>€</sup>165</div>
+          <div class="specs">
+            <div class="spec">10+ boxes</div>
+            <div class="spec">up to 2 big items (desk, dresser, bedframe)</div>
+            <div class="spec">1–2 trips · ≤2.5 hours</div>
+            <div class="spec">2 movers · fully insured</div>
+          </div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam</span>
+          <span class="pager" style="color:rgba(250,248,242,0.55);">03 / 04</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C1.4 — CTA</p>
+      <div class="post-square" id="c1-4">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <span class="ref-tag">refer · €10 both sides</span>
+        </div>
+        <div class="cta-main">
+          <p class="cta-eyebrow">jun 13 → jul 7 · slots filling</p>
+          <div class="cta-headline">book your<br><em>slot.</em></div>
+          <div class="cta-pill">moovrotterdam.nl →</div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam</span>
+          <span class="pager" style="color:rgba(250,248,242,0.55);">04 / 04</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>C1 caption (post Mon May 26 · 14:00)</h3>
+      <p><strong>two prices. that's the whole pricing page.</strong>
+
+swipe → 1️⃣ €115 base if it fits in 10 boxes 2️⃣ €165 plus if you've got a desk.
+
+no hourly. no fuel surcharge. no van rental panic.
+
+slots for jun 13 → jul 7 filling fast.
+
+👉 moovrotterdam.nl</p>
+      <span class="copy-tag">stack A · #rotterdam #studentlife #erasmus #movingday #moveout #studentrun #rotterdamstudents</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ CAROUSEL C2 — CHECKLIST ══════════════════════ -->
+<div>
+  <p class="section-label">Carousel C2 — "1 week before move-out · a checklist"</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">C2.1 — Hook</p>
+      <div class="post-square c2-base" id="c2-1">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="tag tag--red">Move-out wk</div>
+        </div>
+        <div class="main">
+          <p class="eyebrow">save this · forward to a flatmate</p>
+          <div class="headline">1 week<br>before<br><em>move-out.</em></div>
+          <p class="subhead">six things to do before you regret not doing them. tap save now, scroll later.</p>
+        </div>
+        <div class="swipe-hint">→ swipe · 01 / 06</div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C2.2 — Step 1</p>
+      <div class="post-square c2-base c2-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="step-num">01</div>
+        </div>
+        <div class="step-body">
+          <div class="step-line">count your<br><em>boxes.</em></div>
+          <p class="step-note">≤10 boxes = base (€115). 10+ = plus (€165). that's the only math you need.</p>
+        </div>
+        <div class="swipe-hint" style="color:var(--red);">→ 02 / 06</div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C2.3 — Step 2</p>
+      <div class="post-square c2-base c2-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="step-num">02</div>
+        </div>
+        <div class="step-body">
+          <div class="step-line">measure your<br><em>biggest item.</em></div>
+          <p class="step-note">desk? dresser? bedframe? it bumps you to the plus tier. up to 2 big items included.</p>
+        </div>
+        <div class="swipe-hint" style="color:var(--red);">→ 03 / 06</div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C2.4 — Step 3</p>
+      <div class="post-square c2-base c2-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="step-num">03</div>
+        </div>
+        <div class="step-body">
+          <div class="step-line">check the<br><em>elevator.</em></div>
+          <p class="step-note">if it's broken or there isn't one, tell us in dms. we plan around it. no surprise.</p>
+        </div>
+        <div class="swipe-hint" style="color:var(--red);">→ 04 / 06</div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C2.5 — Step 4</p>
+      <div class="post-square c2-base c2-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="step-num">04</div>
+        </div>
+        <div class="step-body">
+          <div class="step-line">book the<br><em>slot.</em></div>
+          <p class="step-note">jun 13 week fills first. after that you're booking the week after. seriously.</p>
+        </div>
+        <div class="swipe-hint" style="color:var(--red);">→ 05 / 06</div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C2.6 — CTA</p>
+      <div class="post-square" id="c2-6">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <div class="tag tag--ink" style="transform:rotate(-2deg);">→ book</div>
+        </div>
+        <div class="cta-main">
+          <p class="cta-eyebrow">two prices · jun 13 → jul 7</p>
+          <div class="cta-headline">that's the<br>whole list.</div>
+          <div class="cta-prices">
+            <div class="cta-price">€115<span>base</span></div>
+            <div class="cta-price">€165<span>plus</span></div>
+          </div>
+          <div class="cta-pill">moovrotterdam.nl →</div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam</span>
+          <span class="url-small url-small--oat">06 / 06</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>C2 caption (post Wed May 28 · 18:00)</h3>
+      <p><strong>save this. one week to move-out, six steps.</strong>
+
+1️⃣ count your boxes
+2️⃣ measure your biggest item
+3️⃣ check the elevator
+4️⃣ book the slot
+5️⃣ tell your flatmate
+6️⃣ go to the markthal instead of packing
+
+tag a flatmate who hasn't packed a single box.
+
+👉 moovrotterdam.nl</p>
+      <span class="copy-tag">stack B · #erasmusrotterdam #rsmstudent #eurstudent #moveoutday #studenthousing #xior #thesocialhub</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ CAROUSEL C3 — ANATOMY ══════════════════════ -->
+<div>
+  <p class="section-label">Carousel C3 — "anatomy of a moov."</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">C3.1 — Hook</p>
+      <div class="post-square" id="c3-1">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <div class="tag tag--red">Process</div>
+        </div>
+        <div class="main">
+          <p class="eyebrow">no mystery · no 'we'll be there sometime'</p>
+          <div class="headline">anatomy<br>of a<br><em>moov.</em></div>
+          <p class="subhead">exact timestamps. swipe through one full move.</p>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam</span>
+          <span class="url-small url-small--oat">01 / 05 · swipe →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C3.2 — 07:30</p>
+      <div class="post-square c3-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="pager">02 / 05</span>
+        </div>
+        <div class="ts-body">
+          <div class="ts">07:30</div>
+          <div class="ts-line">we pick up<br>the <em>van.</em></div>
+          <p class="ts-note">bauhaus. fuel topped. dolly + furniture straps + tarp in. mascot box rides shotgun.</p>
+        </div>
+        <span class="handle handle--ink">@moovrotterdam</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C3.3 — 09:00</p>
+      <div class="post-square c3-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="pager">03 / 05</span>
+        </div>
+        <div class="ts-body">
+          <div class="ts">09:00</div>
+          <div class="ts-line">door knock.<br>room <em>loaded.</em></div>
+          <p class="ts-note">whatsapp ETA already sent. 30-second walk-through. boxes counted on the way in. no surprises mid-load.</p>
+        </div>
+        <span class="handle handle--ink">@moovrotterdam</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C3.4 — 10:30</p>
+      <div class="post-square c3-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="pager">04 / 05</span>
+        </div>
+        <div class="ts-body">
+          <div class="ts">10:30</div>
+          <div class="ts-line">drive.<br>drop.<br><em>unpack.</em></div>
+          <p class="ts-note">your stuff into your new room, where you said. boxes stacked, not dumped. furniture placed, not shoved.</p>
+        </div>
+        <span class="handle handle--ink">@moovrotterdam</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C3.5 — 11:15</p>
+      <div class="post-square c3-step">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="pager">05 / 05</span>
+        </div>
+        <div class="ts-body">
+          <div class="ts">11:15</div>
+          <div class="ts-line">you sign off.<br>€115 base. <em>done.</em></div>
+          <p class="ts-note">30-second photo check. you confirm nothing broken. we ask for a google review. that's it.</p>
+        </div>
+        <span class="handle handle--ink">@moovrotterdam</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>C3 caption (post Thu May 29 · 18:00)</h3>
+      <p><strong>no mystery. no 'we'll be there sometime'.</strong>
+
+swipe to see exactly what move day looks like — from van pickup at 07:30 to your sign-off at 11:15.
+
+three hours. one van. zero panic.
+
+€115 base · €165 plus
+
+👉 moovrotterdam.nl</p>
+      <span class="copy-tag">stack C · #moovrotterdam #yourmoveourjob #rotterdam #studentlife #erasmus #movingday</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ CAROUSEL C4 — WEEKENDS ══════════════════════ -->
+<div>
+  <p class="section-label">Carousel C4 — "you only get so many rotterdam weekends"</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">C4.1 — Hook</p>
+      <div class="post-square" id="c4-1">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <div class="tag tag--ghost-oat">From the flyers</div>
+        </div>
+        <div class="main">
+          <p class="eyebrow">a reminder</p>
+          <div class="headline">you only<br>get so many<br>rotterdam<br><em>weekends.</em></div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam</span>
+          <span class="url-small url-small--oat">01 / 05 · swipe →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C4.2 — Spent moving</p>
+      <div class="post-square c4-stat">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="stat-label">spent moving boxes</span>
+        </div>
+        <div class="stat-main">
+          <div class="stat-num">0</div>
+          <div class="stat-line">(we did it.)</div>
+          <p class="stat-sub">because that's the entire job description. one van, two movers, your boxes — without you.</p>
+        </div>
+        <span class="handle handle--ink">02 / 05</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C4.3 — Spent at</p>
+      <div class="post-square c4-stat">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <span class="stat-label">spent at the markthal</span>
+        </div>
+        <div class="stat-main">
+          <div class="stat-num">∞</div>
+          <div class="stat-line">markthal · euromast · het park</div>
+          <p class="stat-sub">also: kralingse plas, fenix food factory, witte de withstraat, your friend's roof on a sunny day.</p>
+        </div>
+        <span class="handle handle--ink">03 / 05</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C4.4 — Two prices</p>
+      <div class="post-square" id="c4-4">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <span class="url-small url-small--oat">04 / 05</span>
+        </div>
+        <div class="main">
+          <p class="eyebrow">two prices · that's it</p>
+          <div class="headline">€115 base.<br>€165 if<br>you've got <em>a desk.</em></div>
+        </div>
+        <span class="handle handle--oat">@moovrotterdam</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C4.5 — CTA</p>
+      <div class="post-square" id="c4-5">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="tag tag--red">→ book</div>
+        </div>
+        <div class="cta-main">
+          <div class="cta-headline">don't spend<br>one moving<br><em>boxes.</em></div>
+          <div class="cta-pill">moovrotterdam.nl →</div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--ink">@moovrotterdam</span>
+          <span class="url-small url-small--ink">05 / 05 · jun 13 → jul 7</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>C4 caption (post Sat May 31 · 14:00)</h3>
+      <p><strong>you only get so many rotterdam weekends.</strong>
+
+don't spend one moving boxes. we'll do it for €115.
+
+jun 13 → jul 7 slots filling.
+
+👉 moovrotterdam.nl</p>
+      <span class="copy-tag">stack A · #rotterdam #studentlife #erasmus #movingday #moveout #studentrun #rotterdamstudents</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ CAROUSEL C5 — 47 STUDENTS ══════════════════════ -->
+<div>
+  <p class="section-label">Carousel C5 — "47 students. zero breakages. one very relieved mom."</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">C5.1 — 47</p>
+      <div class="post-square" id="c5-1">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="tag tag--red">Social proof</div>
+        </div>
+        <div class="stat-main">
+          <span class="stat-eyebrow">— this semester</span>
+          <div class="stat-num">47</div>
+          <div class="stat-line">students moved.</div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--ink">@moovrotterdam</span>
+          <span class="url-small url-small--ink">01 / 04 · swipe →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C5.2 — Zero breakages</p>
+      <div class="post-square" id="c5-2">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <span class="url-small url-small--oat">02 / 04</span>
+        </div>
+        <div class="main">
+          <div class="headline">zero<br><em>breakages.</em></div>
+          <p class="sub">that's not luck. that's photo before, photo after, every move. €500 cover if anything cracks.</p>
+        </div>
+        <span class="handle handle--oat">@moovrotterdam</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C5.3 — One relieved mom</p>
+      <div class="post-square" id="c5-3">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <span class="url-small url-small--oat">03 / 04</span>
+        </div>
+        <div class="main">
+          <span class="salute">🫡</span>
+          <div class="headline">one very<br><em>relieved mom.</em></div>
+        </div>
+        <span class="handle handle--oat">@moovrotterdam</span>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">C5.4 — CTA</p>
+      <div class="post-square" id="c5-4">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="tag tag--red">→ book</div>
+        </div>
+        <div class="cta-main">
+          <div class="cta-headline">we're not<br>the cheapest.<br>we're the <em>trusted</em> one.</div>
+          <div class="cta-prices">
+            <div class="cta-price">€115 base</div>
+            <div class="cta-price">€165 plus</div>
+          </div>
+          <div class="cta-pill">moovrotterdam.nl →</div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--ink">@moovrotterdam</span>
+          <span class="url-small url-small--ink">04 / 04</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>C5 caption (post Mon Jun 2 · 18:00)</h3>
+      <p><strong>47 moves this semester. zero breakages. one mom who finally stopped texting.</strong>
+
+we're not the cheapest mover in rotterdam. we're the one your mom calls to check on.
+
+€115 base · €165 plus.
+
+slots open for jun 13 → jul 7.
+
+👉 moovrotterdam.nl</p>
+      <span class="copy-tag">stack B · #erasmusrotterdam #rsmstudent #eurstudent #moveoutday #studenthousing #xior #thesocialhub</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ STANDALONE POSTS ══════════════════════ -->
+<div>
+  <p class="section-label">Standalone posts</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">Scarcity — "[X] slots left"</p>
+      <div class="post-square" id="post-scarcity">
+        <div class="top-bar">
+          <span class="wordmark wordmark--oat">moov.</span>
+          <div class="tag tag--ink">Jun 13 wk</div>
+        </div>
+        <div class="main">
+          <p class="eyebrow">— honest scarcity. real count.</p>
+          <div class="slots-num"><em>3</em></div>
+          <div class="slots-line">slots left for jun 13 week.</div>
+          <div class="slot-bar">
+            <span class="slot is-booked"></span>
+            <span class="slot is-booked"></span>
+            <span class="slot is-booked"></span>
+            <span class="slot is-booked"></span>
+            <span class="slot is-booked"></span>
+            <span class="slot"></span>
+            <span class="slot"></span>
+            <span class="slot"></span>
+          </div>
+        </div>
+        <div class="bottom-strip">
+          <span class="handle handle--oat">@moovrotterdam · we cap at 4/day</span>
+          <span class="url-small url-small--oat">moovrotterdam.nl</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">Testimonial — quote card</p>
+      <div class="post-square" id="post-testimonial">
+        <div class="top-bar">
+          <span class="wordmark wordmark--ink">moov.</span>
+          <div class="tag tag--red">Customer</div>
+        </div>
+        <div class="quote-body">
+          <span class="quote-mark">"</span>
+          <p class="quote">they showed up at <strong>09:00</strong>. by 10 the room was empty. <strong>that's it.</strong></p>
+          <div class="attribution">
+            <div class="avatar">JM</div>
+            <div>
+              <div class="meta-name">jaap m.</div>
+              <div class="meta-building">xior · rsm exchange</div>
+            </div>
+          </div>
+        </div>
+        <div class="price-strip">
+          <span class="ps-label">paid · base tier</span>
+          <span class="ps-price">€115</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>Scarcity post caption (post Sat May 31 or anytime slot count is real)</h3>
+      <p>[X] slots left for jun 13 week. we cap at 4 moves/day — honest scarcity, not a marketing lie.
+
+after this you're booking the week of jun 20.
+
+€115 base · €165 plus.
+
+👉 moovrotterdam.nl · dm "slot" to hold one for 24h</p>
+      <span class="copy-tag">stack A or C · rotate per §6</span>
+    </div>
+    <div class="copy-box">
+      <h3>Testimonial post caption (post Mon Jun 2, only after first paid move closes)</h3>
+      <p>this is jaap. we moved him on saturday. €115. raw clip, no edits.
+
+he booked us tuesday. we showed up at nine. by ten the room was empty.
+
+slots filling for the rest of jun 13 week.
+
+👉 moovrotterdam.nl</p>
+      <span class="copy-tag">stack B · #erasmusrotterdam #rsmstudent #eurstudent #moveoutday #studenthousing #xior #thesocialhub</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ STORIES ══════════════════════ -->
+<div>
+  <p class="section-label">Stories — 1080×1920</p>
+  <div class="posts-row">
+
+    <div class="post-wrap">
+      <p class="post-caption">Story — Scarcity countdown (S3.1)</p>
+      <div class="post-story" id="story-scarcity">
+        <div class="top-row">
+          <span class="wm">moov.</span>
+          <span class="live-pill">live count ★</span>
+        </div>
+        <div class="middle">
+          <p class="eyebrow">jun 13 wk</p>
+          <div class="slots-num">3</div>
+          <div class="slots-line">slots left.</div>
+          <div class="countdown">
+            <span class="countdown-label">moves at</span>
+            <span class="countdown-target">jun 13 · 09:00</span>
+          </div>
+        </div>
+        <div class="bottom">
+          <div class="swipe">tap to book →</div>
+          <p class="handle-s">@moovrotterdam · moovrotterdam.nl</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">Story — Slot tracker (S3.2)</p>
+      <div class="post-story" id="story-slottracker">
+        <div class="top-row">
+          <span class="wm">moov.</span>
+          <div class="tag tag--red" style="font-size:7px;padding:4px 8px;">jun 13 wk</div>
+        </div>
+        <div class="middle">
+          <p class="eyebrow">8 slots · the week</p>
+          <div class="week-label">jun 13<br><em>→ jun 19</em></div>
+          <div class="slot-grid">
+            <div class="slot-cell is-booked"></div>
+            <div class="slot-cell is-booked"></div>
+            <div class="slot-cell is-booked"></div>
+            <div class="slot-cell is-booked"></div>
+            <div class="slot-cell is-booked"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+          </div>
+          <div class="count">
+            <span class="count-big">5 / 8</span>
+            <span class="count-label">booked</span>
+          </div>
+        </div>
+        <div class="bottom">
+          <div class="cta">claim a slot →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">Story — Poll template (S1.2)</p>
+      <div class="post-story" id="story-poll">
+        <div class="top-row">
+          <span class="wm">moov.</span>
+          <div class="tag tag--ink" style="font-size:7px;padding:4px 8px;">poll ★</div>
+        </div>
+        <div class="middle">
+          <p class="eyebrow">honest question</p>
+          <div class="q">have you<br>booked your<br><em>move yet?</em></div>
+          <div class="poll-block">
+            <p class="poll-label">tap one</p>
+            <div class="poll-options">
+              <div class="poll-opt">yes ✓</div>
+              <div class="poll-opt">not yet 🫣</div>
+              <div class="poll-opt">what's moov</div>
+            </div>
+            <p class="poll-note">— place IG poll sticker over this block —</p>
+          </div>
+        </div>
+        <p class="handle-bot">@moovrotterdam · moovrotterdam.nl</p>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">Story — "we're rolling" (S5.1)</p>
+      <div class="post-story" id="story-rolling">
+        <div class="top-row">
+          <span class="wm">moov.</span>
+          <span class="live-dot">live</span>
+        </div>
+        <div class="middle">
+          <p class="eyebrow">move day · in progress</p>
+          <div class="ts-row">
+            <span class="ts">08:30</span>
+            <span class="ts-label">— van pickup</span>
+          </div>
+          <div class="headline">we're<br><em>rolling.</em></div>
+          <div class="pickup">
+            <span class="pickup-label">first stop</span>
+            <span class="pickup-loc">xior · 09:00</span>
+          </div>
+        </div>
+        <div class="bottom">
+          <p class="handle-bot">@moovrotterdam · follow today's run</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-wrap">
+      <p class="post-caption">Story — Testimonial</p>
+      <div class="post-story" id="story-testimonial">
+        <div class="top-row">
+          <span class="wm">moov.</span>
+          <div class="tag tag--red" style="font-size:7px;padding:4px 8px;">customer ★</div>
+        </div>
+        <div class="middle">
+          <span class="qmark">"</span>
+          <p class="quote">they showed up at <strong>09:00</strong>. by 10 the room was empty. <strong>that's it.</strong></p>
+          <div class="meta">
+            <div class="avatar">JM</div>
+            <div class="meta-text">
+              <span class="meta-name">jaap m.</span>
+              <span class="meta-building">xior · rsm exchange</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom">
+          <div class="cta">book your move →</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ REEL COVER ══════════════════════ -->
+<div>
+  <p class="section-label">Reel cover frame — vertical 1080×1920</p>
+  <div class="posts-row">
+    <div class="post-wrap">
+      <p class="post-caption">Reel cover · template (swap headline per reel)</p>
+      <div class="post-story" id="reel-cover">
+        <div class="top-row">
+          <span class="wm">moov.</span>
+          <span class="reel-tag">reel ▶</span>
+        </div>
+        <div class="middle">
+          <p class="eyebrow">erasmus · rotterdam</p>
+          <div class="hook">moving yourself<br>is not a<br><em>personality<br>trait.</em></div>
+        </div>
+        <div class="ref-sticker">
+          <div class="ref-top">refer<br>a friend</div>
+          <div class="ref-main">€10<br>OFF</div>
+          <div class="ref-sub">both<br>save</div>
+        </div>
+        <div class="bottom">
+          <p class="handle-s">@moovrotterdam · moovrotterdam.nl</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="copy-box">
+      <h3>How to use the reel cover</h3>
+      <p>swap the <strong>.hook</strong> text per reel. keep the wordmark, eyebrow, referral sticker, and bottom handle constant — that's the grid consistency. screenshot at 1080×1920, then use as the reel cover image when uploading to IG so the grid shows a uniform brand language even before the video plays.
+
+reels and their hooks live in content/content-pack.md §2.</p>
+      <span class="copy-tag">grid consistency · brand recognition</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
