@@ -1,0 +1,94 @@
+rules_version = '2';
+
+// MOOV Firestore rules
+// Deploy via `firebase deploy --only firestore:rules` after `firebase init firestore`.
+// Or paste into Firebase console → Firestore → Rules.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The ops account (admin.html) — full read access + booking management.
+    // Gated on the signed-in token's email, so only this account qualifies.
+    function isAdmin() {
+      return request.auth != null
+             && request.auth.token.email == 'bookings@moovrotterdam.nl';
+    }
+
+    // Users: own doc only — except the admin may read everyone (for the ops dashboard).
+    match /users/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow update, delete: if request.auth != null && request.auth.uid == uid;
+      // Allow create on signup. Must write own uid + the required fields.
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.email is string
+                    && request.resource.data.referralCode is string
+                    && request.resource.data.referralCode.size() == 6;
+    }
+
+    // Bookings: own bookings only — except the admin may read all and update status.
+    match /bookings/{id} {
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.date is string
+                    && request.resource.data.status == 'confirmed'
+                    // Refuse blocked dates server-side too.
+                    && request.resource.data.date > '2026-06-12';
+      // No client-side deletion — operators manage cancellation via console.
+      allow delete: if false;
+    }
+
+    // Referral codes: public code → owner mapping + a redeemed counter.
+    // Holds only { uid, redeemed } (no PII), so it's safe to expose for code
+    // resolution at signup and for the referrer's "redeemed" stat.
+    match /referralCodes/{code} {
+      allow read: if request.auth != null;
+
+      // Owner claims their own code (at signup, or lazy backfill on first terminal load).
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.redeemed == 0;
+
+      // Two allowed bumps, both +1 and never touching the owner uid:
+      //  • redeemed       — the referred user, at signup
+      //  • bookedRedeemed — the referred user, on their first booking (drives referrer credit)
+      // Each branch must leave the other counter unchanged. `.get(_, 0)` tolerates
+      // legacy docs created before bookedRedeemed existed.
+      allow update: if request.auth != null
+                    && request.resource.data.uid == resource.data.uid
+                    && (
+                      (request.resource.data.redeemed == resource.data.redeemed + 1
+                       && request.resource.data.get('bookedRedeemed', 0) == resource.data.get('bookedRedeemed', 0))
+                      ||
+                      (request.resource.data.get('bookedRedeemed', 0) == resource.data.get('bookedRedeemed', 0) + 1
+                       && request.resource.data.redeemed == resource.data.redeemed)
+                    );
+
+      allow delete: if false;
+    }
+
+    // Availability: public reads (heatmap rendering for the booking flow).
+    // Writes only allowed via ±1 transitions and only when authed.
+    // This is the loose-but-pragmatic version; tighten if abuse appears.
+    match /availability/{date} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+                    && request.resource.data.count == 1
+                    && date > '2026-06-12';
+
+      allow update: if request.auth != null
+                    && date > '2026-06-12'
+                    && (
+                      request.resource.data.count == resource.data.count + 1
+                      || request.resource.data.count == resource.data.count - 1
+                    )
+                    && request.resource.data.count >= 0
+                    && request.resource.data.count <= 4;
+
+      allow delete: if false;
+    }
+  }
+}

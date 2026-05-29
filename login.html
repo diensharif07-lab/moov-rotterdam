@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>log in — MOOV Rotterdam</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF3B1F'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='%23FAF8F2' text-anchor='middle'%3EM.%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/moov.css">
+</head>
+<body>
+
+<header class="header" role="banner">
+  <a class="header-wordmark" href="index.html" aria-label="MOOV Rotterdam — home">M.</a>
+  <span class="header-label">log in</span>
+  <a class="header-link" href="signup.html">sign up</a>
+</header>
+
+<main class="auth-shell">
+  <section class="brut-card auth-card" aria-labelledby="login-hl">
+    <p class="brut-card__title">welcome back</p>
+    <h1 class="brut-card__hl" id="login-hl">log in.</h1>
+    <p class="brut-card__sub">use the email + password you signed up with.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="email">email</label>
+        <input class="field-input" type="email" id="email" name="email" placeholder="you@gmail.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">password</label>
+        <input class="field-input" type="password" id="password" name="password" placeholder="your password" autocomplete="current-password" required>
+      </div>
+
+      <p class="field-error" id="err" aria-live="polite"></p>
+      <p class="field-hint" id="ok" aria-live="polite" style="color:var(--ink);font-weight:700;"></p>
+
+      <button class="cta-btn" type="submit" id="submit-btn">log in →</button>
+
+      <p style="font-size:11px;font-weight:700;text-align:center;margin-top:12px;letter-spacing:0.04em;">
+        forgot your password?
+        <a href="#" id="forgot" style="color:var(--red);text-decoration:underline;cursor:pointer;">email me a reset link</a>
+      </p>
+    </form>
+
+    <p class="auth-foot">no account yet? <a href="signup.html">sign up</a></p>
+  </section>
+</main>
+
+<script type="module">
+  import { auth } from './assets/js/firebase.js';
+  import {
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+  } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
+
+  const form    = document.getElementById('login-form');
+  const btn     = document.getElementById('submit-btn');
+  const err     = document.getElementById('err');
+  const ok      = document.getElementById('ok');
+  const forgot  = document.getElementById('forgot');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = ''; ok.textContent = '';
+
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    if (!email || !password) { err.textContent = 'fill in email and password.'; return; }
+
+    btn.disabled = true; btn.textContent = 'logging in…';
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.location.replace('app.html');
+    } catch (e2) {
+      btn.disabled = false; btn.textContent = 'log in →';
+      const code = e2.code || '';
+      err.textContent =
+        code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'
+          ? 'that email + password combo did not match.'
+          : code === 'auth/too-many-requests'
+            ? 'too many tries — wait a minute and try again.'
+            : 'could not log in — try again.';
+    }
+  });
+
+  forgot.addEventListener('click', async (e) => {
+    e.preventDefault();
+    err.textContent = ''; ok.textContent = '';
+    const email = document.getElementById('email').value.trim();
+    if (!email) { err.textContent = 'type your email above first, then click reset.'; return; }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      ok.textContent = 'reset link sent — check your inbox.';
+    } catch {
+      err.textContent = 'could not send reset link — check the email is right.';
+    }
+  });
+</script>
+
+</body>
+</html>

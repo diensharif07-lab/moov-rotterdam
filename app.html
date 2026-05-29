@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>your terminal — MOOV Rotterdam</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF3B1F'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='%23FAF8F2' text-anchor='middle'%3EM.%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/moov.css">
+<style>
+  /* Page-specific bits */
+  .countdown { font-size: 48px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: var(--red); }
+  .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .booking-grid { grid-template-columns: 1fr; } }
+  .copy-row { display: flex; gap: 8px; align-items: stretch; }
+  .copy-row input { flex: 1; font-family: var(--font); font-size: 14px; padding: 12px 14px; border: 1.5px solid var(--ink); background: var(--oat-mid); font-weight: 700; letter-spacing: 0.08em; }
+  .share-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .empty-state { padding: 22px; border: 1.5px dashed var(--ink-30); background: var(--oat-mid); color: var(--ink-60); font-size: 13px; line-height: 1.55; }
+  .empty-state a { color: var(--red); font-weight: 700; }
+  .sign-out-btn { background: transparent; border: 1.5px solid var(--ink); padding: 6px 12px; min-height: 32px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .sign-out-btn:hover { background: var(--ink); color: var(--oat); }
+  .loading { padding: 32px; text-align: center; color: var(--ink-30); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header class="header" role="banner">
+  <a class="header-wordmark" href="index.html" aria-label="MOOV Rotterdam — home">M.</a>
+  <span class="header-label" id="header-greeting">your terminal</span>
+  <button class="sign-out-btn" id="sign-out">sign out</button>
+</header>
+
+<div id="boot" class="loading">loading your terminal…</div>
+
+<main class="app-shell" id="app-shell" hidden>
+
+  <div class="app-greet">
+    <h1 class="app-greet__hl"><span id="greet-hl">hey</span><span class="dot">.</span></h1>
+    <span class="app-greet__sub" id="greet-sub">your moov terminal</span>
+  </div>
+
+  <!-- ── Upcoming Move ── -->
+  <section class="brut-card mod" aria-labelledby="upcoming-hl">
+    <div>
+      <p class="brut-card__title">upcoming move</p>
+      <h2 class="brut-card__hl" id="upcoming-hl" style="font-size:28px;">your move</h2>
+    </div>
+    <div id="upcoming-body" class="mod__row"></div>
+  </section>
+
+  <!-- ── Book a Move ── -->
+  <section class="brut-card mod" aria-labelledby="book-hl" id="book-section">
+    <div>
+      <p class="brut-card__title">book a move</p>
+      <h2 class="brut-card__hl" id="book-hl" style="font-size:28px;">pick a date.</h2>
+      <p class="brut-card__sub">orange = busier. days through june 12 are sealed off — exam-week rush. tap a cell to lock in your date.</p>
+    </div>
+
+    <form id="book-form" class="mod__row" novalidate>
+      <div class="booking-grid">
+        <div>
+          <p class="field-label" style="margin-bottom:10px;">building</p>
+          <div class="radio-group" role="radiogroup" aria-label="Building">
+            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="xior"><span class="radio-label">Xior</span></label>
+            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="hatta"><span class="radio-label">Hatta</span></label>
+            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="tsh"><span class="radio-label">The Social Hub</span></label>
+            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="other"><span class="radio-label">Other</span></label>
+          </div>
+        </div>
+
+        <div>
+          <p class="field-label" style="margin-bottom:10px;">box count</p>
+          <div class="stepper" aria-label="Box count">
+            <button type="button" id="box-dec" aria-label="Decrease">−</button>
+            <div class="stepper__value" id="box-val" aria-live="polite">5</div>
+            <button type="button" id="box-inc" aria-label="Increase">+</button>
+          </div>
+
+          <p class="field-label" style="margin:18px 0 10px;">big items <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink-30);">(max 2)</span></p>
+          <div class="checkbox-row" id="big-items" role="group" aria-label="Big items">
+            <span class="check-pill" data-val="bed" tabindex="0">Bed</span>
+            <span class="check-pill" data-val="desk" tabindex="0">Desk</span>
+            <span class="check-pill" data-val="sofa" tabindex="0">Sofa</span>
+            <span class="check-pill" data-val="wardrobe" tabindex="0">Wardrobe</span>
+            <span class="check-pill" data-val="fridge" tabindex="0">Fridge</span>
+            <span class="check-pill" data-val="washer" tabindex="0">Washer</span>
+          </div>
+
+          <div class="tier-preview" id="tier-preview" aria-live="polite" style="margin-top:18px;">
+            <span class="tier-preview-label">your tier</span>
+            <span class="tier-preview-value" id="tier-preview-value">
+              <span class="tier-amount">BASE €115</span>
+              <span class="tier-reason">5 boxes, no big items</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div id="heatmap-root"></div>
+
+      <p class="field-error" id="book-err" aria-live="polite"></p>
+
+      <button class="cta-btn" type="submit" id="book-submit" disabled title="pick building, box count, and a date">confirm booking →</button>
+    </form>
+  </section>
+
+  <!-- ── Referrals & Credit ── -->
+  <section class="brut-card mod" aria-labelledby="ref-hl">
+    <div>
+      <p class="brut-card__title">referrals &amp; credit</p>
+      <h2 class="brut-card__hl" id="ref-hl" style="font-size:28px;">refer a friend.<br>both save <span style="color:var(--red);">€10</span>.</h2>
+      <p class="brut-card__sub">when a friend signs up with your code and books, both of you get €10 off.</p>
+    </div>
+
+    <div>
+      <p class="field-label">your code</p>
+      <div class="copy-row">
+        <input id="ref-code" readonly value="">
+        <button type="button" class="ghost-btn" id="ref-copy">copy</button>
+      </div>
+      <div class="share-row">
+        <a class="ghost-btn" id="ref-wa" target="_blank" rel="noopener">share on whatsapp</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat__label">redeemed</div><div class="stat__value" id="ref-redeemed">0</div></div>
+      <div class="stat"><div class="stat__label">credit</div><div class="stat__value" id="ref-credit">€0</div></div>
+      <div class="stat"><div class="stat__label">referred you</div><div class="stat__value" id="ref-by" style="font-size:14px;">—</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-lite">
+  <span>MOOV ROTTERDAM © 2026</span>
+  <span>Rotterdam, NL</span>
+</footer>
+
+<script type="module">
+  import { auth, db } from './assets/js/firebase.js';
+  import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
+  import {
+    doc, getDoc, setDoc, updateDoc, addDoc, collection,
+    query, where, getDocs,
+    runTransaction, increment, serverTimestamp,
+  } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+  import { createHeatmap, isoOf } from './assets/js/heatmap-calendar.js';
+
+  const BLOCKED_THROUGH = '2026-06-12';
+  const MAX_PER_DAY = 4;
+
+  // ── boot: require auth ──
+  const boot = document.getElementById('boot');
+  const shell = document.getElementById('app-shell');
+
+  let CURRENT_USER = null;
+  let USER_DOC = null;
+  let SELECTED_DATE = null;
+  let HEATMAP = null;
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.replace('login.html'); return; }
+    CURRENT_USER = user;
+    try { await bootstrap(); }
+    catch (e) { console.error('terminal bootstrap failed:', e); }
+    finally { boot.hidden = true; shell.hidden = false; }
+  });
+
+  document.getElementById('sign-out').addEventListener('click', async () => {
+    await signOut(auth);
+    window.location.replace('index.html');
+  });
+
+  // ── tier derivation (lifted from index.html's logic) ──
+  function deriveTier(boxCount, bigItemsCount) {
+    const manyBoxes = boxCount > 10;
+    const hasBig = bigItemsCount > 0;
+    const premium = manyBoxes || hasBig;
+    const reasonParts = [];
+    if (manyBoxes) reasonParts.push('>10 boxes');
+    if (hasBig) reasonParts.push(`${bigItemsCount} big item${bigItemsCount > 1 ? 's' : ''}`);
+    const reason = premium ? `(${reasonParts.join(' + ')})` : `(${boxCount} boxes, no big items)`;
+    return {
+      tier: premium ? 'premium' : 'base',
+      label: premium ? 'PREMIUM €165' : 'BASE €115',
+      reason,
+    };
+  }
+
+  // ── upcoming move card ──
+  function renderUpcoming(booking) {
+    const body = document.getElementById('upcoming-body');
+    if (!booking) {
+      body.innerHTML = `
+        <div class="empty-state">
+          no booking yet — <a href="#book-section">pick a date below</a> when you're ready. no rush.
+        </div>`;
+      return;
+    }
+    const [y, m, d] = booking.date.split('-').map(Number);
+    const moveDate = new Date(y, m - 1, d);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const days = Math.round((moveDate - today) / 86400000);
+    const dateLabel = moveDate.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    const tier = deriveTier(booking.boxCount, booking.bigItems || 0);
+    // Price line: show credit applied when the booking carries it (older bookings won't).
+    const hasPricing = typeof booking.paid === 'number';
+    const priceLine = hasPricing && booking.discount > 0
+      ? `€${booking.paid} <span style="color:var(--ink-30);text-decoration:line-through;">€${booking.price}</span> <span style="color:var(--red);">−€${booking.discount} credit</span>`
+      : hasPricing
+        ? `€${booking.paid}`
+        : tier.label;
+    const stages = ['confirmed','crew_assigned','in_progress','done'];
+    const idx = Math.max(0, stages.indexOf(booking.status || 'confirmed'));
+    const stepHTML = stages.map((s, i) => {
+      const cls = i < idx ? 'is-done' : i === idx ? 'is-active' : '';
+      return `<div class="timeline__step ${cls}">${s.replace('_', ' ')}</div>`;
+    }).join('');
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;">
+        <div>
+          <div class="countdown">${days > 0 ? days : 0}</div>
+          <div style="font-size:9px;font-weight:900;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-60);margin-top:4px;">
+            ${days > 0 ? `day${days === 1 ? '' : 's'} to go` : days === 0 ? 'today' : 'past'}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:900;letter-spacing:-0.02em;">${dateLabel}</div>
+          <div style="font-size:12px;color:var(--ink-60);margin-top:4px;">${booking.building.toUpperCase()} · ${tier.label.split(' ')[0]} · ${priceLine}</div>
+        </div>
+      </div>
+      <div class="timeline" style="margin-top:14px;">${stepHTML}</div>
+    `;
+  }
+
+  // ── booking form interactions ──
+  function setupBookingForm() {
+    // building radios
+    document.querySelectorAll('input[name="building"]').forEach((r) => {
+      const lbl = r.closest('.radio-option');
+      const pick = () => {
+        document.querySelectorAll('input[name="building"]').forEach((x) => x.closest('.radio-option').classList.remove('selected'));
+        r.checked = true; lbl.classList.add('selected');
+        validate();
+      };
+      lbl.addEventListener('click', pick);
+      lbl.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(); } });
+    });
+
+    // box count stepper
+    const boxVal = document.getElementById('box-val');
+    let boxes = 5;
+    const setBoxes = (n) => { boxes = Math.max(1, Math.min(40, n)); boxVal.textContent = boxes; updateTier(); };
+    document.getElementById('box-dec').addEventListener('click', () => setBoxes(boxes - 1));
+    document.getElementById('box-inc').addEventListener('click', () => setBoxes(boxes + 1));
+
+    // big items
+    const bigItems = new Set();
+    document.querySelectorAll('#big-items .check-pill').forEach((pill) => {
+      const toggle = () => {
+        const v = pill.dataset.val;
+        if (bigItems.has(v)) { bigItems.delete(v); pill.classList.remove('selected'); }
+        else {
+          if (bigItems.size >= 2) return;
+          bigItems.add(v); pill.classList.add('selected');
+        }
+        updateTier();
+      };
+      pill.addEventListener('click', toggle);
+      pill.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    });
+
+    function updateTier() {
+      const t = deriveTier(boxes, bigItems.size);
+      const wrap  = document.getElementById('tier-preview');
+      const value = document.getElementById('tier-preview-value');
+      wrap.className = `tier-preview is-${t.tier}`;
+      value.innerHTML = `<span class="tier-amount">${t.label}</span><span class="tier-reason">${t.reason}</span>`;
+    }
+
+    function validate() {
+      const building = (document.querySelector('input[name="building"]:checked') || {}).value;
+      const ok = building && SELECTED_DATE;
+      const btn = document.getElementById('book-submit');
+      btn.disabled = !ok;
+      btn.title = !building ? 'pick a building'
+                 : !SELECTED_DATE ? 'pick a date on the heatmap'
+                 : '';
+    }
+
+    // submit
+    document.getElementById('book-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('book-err');
+      errEl.textContent = '';
+      const building = (document.querySelector('input[name="building"]:checked') || {}).value;
+      if (!building || !SELECTED_DATE) return;
+      const bigItemCount = bigItems.size;
+      const tier = deriveTier(boxes, bigItemCount).tier;
+
+      const btn = document.getElementById('book-submit');
+      btn.disabled = true; btn.textContent = 'booking…';
+      try {
+        const res = await commitBooking({
+          uid: CURRENT_USER.uid,
+          date: SELECTED_DATE,
+          building,
+          boxCount: boxes,
+          bigItems: bigItemCount,
+          tier,
+        });
+        // Reflect spent credit in the dashboard immediately.
+        if (res) {
+          USER_DOC.credit = res.newCredit;
+          document.getElementById('ref-credit').textContent = `€${res.newCredit}`;
+        }
+        SELECTED_DATE = null;
+        HEATMAP && HEATMAP.setSelected(null);
+        await reloadBooking();
+        await HEATMAP.refresh();
+        btn.textContent = 'confirm booking →';
+        btn.disabled = true;
+      } catch (e2) {
+        btn.disabled = false;
+        btn.textContent = 'confirm booking →';
+        errEl.textContent = (e2 && e2.message) || 'could not book — try again.';
+      }
+    });
+
+    // expose validate so heatmap onSelect can call it
+    return { validate };
+  }
+
+  // ── transactional booking commit ──
+  // Applies the user's credit to this booking's price and, on a referred user's
+  // first booking, bumps their referrer's `bookedRedeemed` so the referrer can
+  // claim their own €10 on next login (rules forbid writing another user's doc).
+  async function commitBooking(b) {
+    const availRef   = doc(db, 'availability', b.date);
+    const bookingRef = doc(collection(db, 'bookings'));
+    const userRef    = doc(db, 'users', b.uid);
+
+    let result;
+    await runTransaction(db, async (tx) => {
+      // ── all reads first (Firestore requires reads before writes) ──
+      const av    = await tx.get(availRef);
+      const usnap = await tx.get(userRef);
+      const u     = usnap.exists() ? usnap.data() : {};
+
+      const referredBy   = u.referredBy || null;
+      const firstBooking = !!referredBy && !u.referralBooked; // credit referrer once
+      let referrerRef = null, referrerSnap = null;
+      if (firstBooking) {
+        referrerRef  = doc(db, 'referralCodes', referredBy);
+        referrerSnap = await tx.get(referrerRef);
+      }
+
+      const count = av.exists() ? (av.data().count || 0) : 0;
+      if (count >= MAX_PER_DAY) throw new Error('that day just filled — pick another.');
+      if (b.date <= BLOCKED_THROUGH) throw new Error('that day is sealed off — pick june 13 or later.');
+
+      // ── price after applying available credit ──
+      const price    = b.tier === 'premium' ? 165 : 115;
+      const credit   = u.credit || 0;
+      const discount = Math.min(credit, price);
+      const paid     = price - discount;
+
+      // ── writes ──
+      tx.set(availRef, { count: count + 1 }, { merge: true });
+      tx.set(bookingRef, {
+        uid: b.uid,
+        date: b.date,
+        building: b.building,
+        boxCount: b.boxCount,
+        bigItems: b.bigItems,
+        tier: b.tier,
+        price,
+        discount,
+        paid,
+        status: 'confirmed',
+        createdAt: serverTimestamp(),
+      });
+
+      const userUpdate = { credit: credit - discount };
+      if (firstBooking) {
+        userUpdate.referralBooked = true;
+        if (referrerSnap && referrerSnap.exists()) {
+          tx.update(referrerRef, { bookedRedeemed: (referrerSnap.data().bookedRedeemed || 0) + 1 });
+        }
+      }
+      tx.update(userRef, userUpdate);
+      result = { price, discount, paid, newCredit: credit - discount };
+    });
+    return result;
+  }
+
+  async function loadAvailability(startISO, endISO) {
+    const q = query(
+      collection(db, 'availability'),
+      where('__name__', '>=', startISO),
+      where('__name__', '<=', endISO),
+    );
+    const snap = await getDocs(q);
+    const m = new Map();
+    snap.forEach((d) => m.set(d.id, d.data().count || 0));
+    return m;
+  }
+
+  // Single-field equality query — no composite index required. The active-status
+  // filter and date sort happen client-side (a user has only a handful of bookings).
+  async function reloadBooking() {
+    const q = query(collection(db, 'bookings'), where('uid', '==', CURRENT_USER.uid));
+    const snap = await getDocs(q);
+    const active = snap.docs
+      .map((d) => d.data())
+      .filter((b) => ['confirmed','crew_assigned','in_progress'].includes(b.status))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    renderUpcoming(active[0] || null);
+  }
+
+  // ── referrals module ──
+  function renderReferrals(u) {
+    const codeEl = document.getElementById('ref-code');
+    codeEl.value = u.referralCode || '';
+    document.getElementById('ref-credit').textContent = `€${u.credit || 0}`;
+    document.getElementById('ref-by').textContent = u.referredBy ? u.referredBy : '—';
+    const waText = encodeURIComponent(
+      `yo — i'm using moov for my move. use my code ${u.referralCode} on sign-up and we both get €10 off. https://moovrotterdam.nl/signup.html`
+    );
+    document.getElementById('ref-wa').href = `https://wa.me/?text=${waText}`;
+
+    document.getElementById('ref-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(u.referralCode || '');
+        const btn = document.getElementById('ref-copy');
+        const orig = btn.textContent;
+        btn.textContent = 'copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      } catch {}
+    });
+  }
+
+  async function countRedeemed() {
+    const code = USER_DOC.referralCode;
+    if (!code) return;
+    const ref = doc(db, 'referralCodes', code);
+    let snap = await getDoc(ref);
+    if (!snap.exists()) {
+      // Backfill: accounts created before the code map existed get a doc on first load.
+      try { await setDoc(ref, { uid: CURRENT_USER.uid, redeemed: 0, bookedRedeemed: 0 }); snap = await getDoc(ref); } catch {}
+    }
+    const data = snap.exists() ? snap.data() : {};
+    document.getElementById('ref-redeemed').textContent = data.redeemed || 0;
+
+    // Claim referrer credit: each referred friend who has booked is worth €10.
+    // We can only write our OWN user doc, so the referrer settles up here on login.
+    const booked = data.bookedRedeemed || 0;
+    const credited = USER_DOC.referralCreditedCount || 0;
+    const owed = booked - credited;
+    if (owed > 0) {
+      const newCredit = (USER_DOC.credit || 0) + owed * 10;
+      try {
+        await updateDoc(doc(db, 'users', CURRENT_USER.uid), {
+          credit: newCredit,
+          referralCreditedCount: booked,
+        });
+        USER_DOC.credit = newCredit;
+        USER_DOC.referralCreditedCount = booked;
+        document.getElementById('ref-credit').textContent = `€${newCredit}`;
+      } catch (e) { console.warn('referrer credit claim failed:', e); }
+    }
+  }
+
+  // ── bootstrap (after auth) ──
+  async function bootstrap() {
+    // 1. Load profile (drives greeting + referrals). Fall back to a minimal doc on read failure.
+    const uref = doc(db, 'users', CURRENT_USER.uid);
+    try {
+      const usnap = await getDoc(uref);
+      USER_DOC = usnap.exists() ? usnap.data() : null;
+    } catch (e) { console.warn('user profile read failed:', e); USER_DOC = null; }
+
+    if (!USER_DOC) {
+      USER_DOC = {
+        name: CURRENT_USER.displayName || 'friend',
+        email: CURRENT_USER.email,
+        phone: null,
+        referralCode: 'MOOVME',
+        referredBy: null,
+        credit: 0,
+      };
+      try { await setDoc(uref, { ...USER_DOC, createdAt: serverTimestamp() }); } catch {}
+    }
+    const first = (USER_DOC.name || 'friend').split(' ')[0].toLowerCase();
+    document.getElementById('greet-hl').textContent = `hey ${first}`;
+    document.getElementById('header-greeting').textContent = first;
+    renderReferrals(USER_DOC);
+
+    // 2. Wire the booking form + heatmap up front — these must stay interactive
+    //    even if the best-effort reads below fail.
+    const booking = setupBookingForm();
+    HEATMAP = createHeatmap(document.getElementById('heatmap-root'), {
+      blockedThroughISO: BLOCKED_THROUGH,
+      initialMonth: { year: 2026, month0: 5 }, // June 2026
+      maxPerDay: MAX_PER_DAY,
+      loadAvailability,
+      onSelect: (iso) => { SELECTED_DATE = iso; booking.validate(); },
+    });
+
+    // 3. Best-effort Firestore reads — a failure degrades one widget, not the page.
+    try { await countRedeemed(); } catch (e) { console.warn('redeemed count failed:', e); }
+    try { await reloadBooking(); } catch (e) { console.warn('booking load failed:', e); renderUpcoming(null); }
+  }
+</script>
+
+</body>
+</html>

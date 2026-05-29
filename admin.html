@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ops — MOOV Rotterdam</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF3B1F'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='%23FAF8F2' text-anchor='middle'%3EM.%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/moov.css">
+<style>
+  /* ── ops dashboard bits ── */
+  /* display:flex below would otherwise beat the UA [hidden] rule — force hidden to win. */
+  [hidden] { display: none !important; }
+  .ops-shell { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 28px; }
+  .sign-out-btn { background: transparent; border: 1.5px solid var(--ink); padding: 6px 12px; min-height: 32px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .sign-out-btn:hover { background: var(--ink); color: var(--oat); }
+  .loading { padding: 48px; text-align: center; color: var(--ink-30); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  .ops-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .ops-stats { grid-template-columns: repeat(2, 1fr); } }
+  .ops-stat { border: 1.5px solid var(--ink); padding: 16px 14px; background: var(--oat-mid); }
+  .ops-stat__label { font-size: 8px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-60); }
+  .ops-stat__value { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; margin-top: 6px; line-height: 1; }
+  .ops-stat__sub { font-size: 10px; font-weight: 700; color: var(--ink-30); margin-top: 6px; letter-spacing: 0.02em; }
+
+  .ops-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ops-section__title { font-size: 9px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-60); }
+  .ops-section__hl { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+
+  .table-wrap { border: 1.5px solid var(--ink); background: var(--white); overflow-x: auto; }
+  table.ops-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  .ops-table th { text-align: left; font-size: 8.5px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-60); padding: 10px 12px; border-bottom: 1.5px solid var(--ink); background: var(--oat-mid); white-space: nowrap; }
+  .ops-table td { padding: 10px 12px; border-bottom: 1px solid var(--ink-10); vertical-align: middle; }
+  .ops-table tbody tr:last-child td { border-bottom: none; }
+  .ops-table tbody tr:hover { background: var(--red-pale); }
+  .ops-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ops-table .cust { font-weight: 700; }
+  .ops-table .muted { color: var(--ink-30); }
+  .pill-tier { font-size: 9px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border: 1.5px solid var(--ink); }
+  .pill-tier.is-premium { background: var(--ink); color: var(--oat); }
+  .owe { font-weight: 900; color: var(--red); }
+  .status-select { font-family: var(--font); font-size: 11px; font-weight: 700; padding: 4px 6px; border: 1.5px solid var(--ink); background: var(--oat); cursor: pointer; }
+  .code-mono { font-weight: 800; letter-spacing: 0.08em; }
+  .empty-row td { padding: 28px; text-align: center; color: var(--ink-30); font-weight: 700; font-size: 12px; }
+  .ops-note { font-size: 11px; color: var(--ink-60); line-height: 1.55; margin-top: 10px; }
+  .ops-note b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="header" role="banner">
+  <a class="header-wordmark" href="index.html" aria-label="MOOV Rotterdam — home">M.</a>
+  <span class="header-label">ops</span>
+  <button class="sign-out-btn" id="sign-out" hidden>sign out</button>
+</header>
+
+<div id="boot" class="loading">checking access…</div>
+
+<!-- ── login gate ── -->
+<main id="login-gate" class="auth-shell" hidden>
+  <section class="brut-card auth-card" aria-labelledby="ops-login-hl">
+    <p class="brut-card__title">ops access</p>
+    <h1 class="brut-card__hl" id="ops-login-hl">log in.</h1>
+    <p class="brut-card__sub">staff only — the bookings account.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="email">email</label>
+        <input class="field-input" type="email" id="email" name="email" placeholder="bookings@moovrotterdam.nl" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">password</label>
+        <input class="field-input" type="password" id="password" name="password" placeholder="your password" autocomplete="current-password" required>
+      </div>
+      <p class="field-error" id="err" aria-live="polite"></p>
+      <button class="cta-btn" type="submit" id="submit-btn">log in →</button>
+    </form>
+  </section>
+</main>
+
+<!-- ── dashboard ── -->
+<main id="dash" class="ops-shell" hidden>
+
+  <div class="app-greet">
+    <h1 class="app-greet__hl">ops<span class="dot">.</span></h1>
+    <span class="app-greet__sub" id="dash-sub">moov rotterdam — bookings &amp; credit</span>
+  </div>
+
+  <!-- summary -->
+  <div class="ops-stats" id="ops-stats">
+    <div class="ops-stat"><div class="ops-stat__label">bookings</div><div class="ops-stat__value" id="s-bookings">—</div><div class="ops-stat__sub" id="s-bookings-sub">&nbsp;</div></div>
+    <div class="ops-stat"><div class="ops-stat__label">to collect</div><div class="ops-stat__value" id="s-revenue">—</div><div class="ops-stat__sub">sum of amounts due</div></div>
+    <div class="ops-stat"><div class="ops-stat__label">credit given</div><div class="ops-stat__value" id="s-discount">—</div><div class="ops-stat__sub">discounts already applied</div></div>
+    <div class="ops-stat"><div class="ops-stat__label">credit owed</div><div class="ops-stat__value" id="s-owed">—</div><div class="ops-stat__sub">unspent + unclaimed</div></div>
+  </div>
+
+  <!-- bookings -->
+  <section class="ops-section" aria-labelledby="bk-hl">
+    <div class="ops-section__head">
+      <div>
+        <p class="ops-section__title">who booked when</p>
+        <h2 class="ops-section__hl" id="bk-hl">bookings</h2>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="ghost-btn" id="refresh-btn" type="button">refresh</button>
+        <button class="ghost-btn" id="csv-btn" type="button">export csv</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="ops-table" id="bookings-table">
+        <thead>
+          <tr>
+            <th>move date</th><th>customer</th><th>building</th>
+            <th class="num">boxes</th><th>big</th><th>tier</th>
+            <th class="num">price</th><th class="num">credit</th><th class="num">due</th>
+            <th>status</th><th>booked on</th>
+          </tr>
+        </thead>
+        <tbody id="bookings-body"><tr class="empty-row"><td colspan="11">loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- credit / owed -->
+  <section class="ops-section" aria-labelledby="cr-hl">
+    <div class="ops-section__head">
+      <div>
+        <p class="ops-section__title">how much we owe</p>
+        <h2 class="ops-section__hl" id="cr-hl">referral credit</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="ops-table" id="credit-table">
+        <thead>
+          <tr>
+            <th>person</th><th>their code</th><th>referred by</th>
+            <th class="num">signups</th><th class="num">booked</th>
+            <th class="num">balance</th><th class="num">unclaimed</th><th class="num">owed</th>
+          </tr>
+        </thead>
+        <tbody id="credit-body"><tr class="empty-row"><td colspan="8">loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="ops-note">
+      <b>balance</b> = credit sitting in their account, applied automatically to their next booking.
+      <b>unclaimed</b> = €10 per referred friend who has booked but whom the referrer hasn't logged in to collect yet — you still owe it.
+      <b>owed</b> = balance + unclaimed.
+    </p>
+  </section>
+
+</main>
+
+<script type="module">
+  import { auth, db } from './assets/js/firebase.js';
+  import {
+    onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
+  import {
+    collection, getDocs, doc, updateDoc,
+  } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+
+  const ADMIN_EMAIL = 'bookings@moovrotterdam.nl';
+  const boot  = document.getElementById('boot');
+  const gate  = document.getElementById('login-gate');
+  const dash  = document.getElementById('dash');
+  const signOutBtn = document.getElementById('sign-out');
+
+  let BOOKINGS = []; // cached for CSV export
+
+  // ── access control ──
+  onAuthStateChanged(auth, async (user) => {
+    boot.hidden = true;
+    if (!user) { showGate(); return; }
+    if (user.email !== ADMIN_EMAIL) {
+      await signOut(auth);
+      showGate('that account is not the ops account.');
+      return;
+    }
+    gate.hidden = true;
+    dash.hidden = false;
+    signOutBtn.hidden = false;
+    try { await loadAll(); }
+    catch (e) {
+      console.error('ops load failed:', e);
+      document.getElementById('bookings-body').innerHTML =
+        `<tr class="empty-row"><td colspan="11">could not load — ${esc(e.message || 'check Firestore rules are deployed')}</td></tr>`;
+    }
+  });
+
+  function showGate(msg) {
+    gate.hidden = false; dash.hidden = true; signOutBtn.hidden = true;
+    if (msg) document.getElementById('err').textContent = msg;
+  }
+
+  // ── login ──
+  const form = document.getElementById('login-form');
+  const btn  = document.getElementById('submit-btn');
+  const err  = document.getElementById('err');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    if (!email || !password) { err.textContent = 'fill in email and password.'; return; }
+    btn.disabled = true; btn.textContent = 'logging in…';
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      // onAuthStateChanged takes over from here
+    } catch (e2) {
+      btn.disabled = false; btn.textContent = 'log in →';
+      const code = e2.code || '';
+      err.textContent =
+        code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'
+          ? 'wrong email + password — if the ops account does not exist yet, create it in Firebase console → Authentication.'
+          : code === 'auth/too-many-requests'
+            ? 'too many tries — wait a minute.'
+            : 'could not log in — try again.';
+    }
+  });
+
+  signOutBtn.addEventListener('click', async () => { await signOut(auth); window.location.reload(); });
+  document.getElementById('refresh-btn').addEventListener('click', () => loadAll());
+  document.getElementById('csv-btn').addEventListener('click', exportCsv);
+
+  // ── data ──
+  async function loadAll() {
+    const [usersSnap, bookingsSnap, codesSnap] = await Promise.all([
+      getDocs(collection(db, 'users')),
+      getDocs(collection(db, 'bookings')),
+      getDocs(collection(db, 'referralCodes')),
+    ]);
+
+    const usersByUid  = new Map();
+    usersSnap.forEach((d) => usersByUid.set(d.id, { uid: d.id, ...d.data() }));
+    const codesByCode = new Map();
+    codesSnap.forEach((d) => codesByCode.set(d.id, d.data()));
+
+    BOOKINGS = bookingsSnap.docs
+      .map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+    renderBookings(BOOKINGS, usersByUid);
+    renderCredit(usersByUid, codesByCode);
+    renderSummary(BOOKINGS, usersByUid, codesByCode);
+  }
+
+  // price/discount/paid with graceful fallback for pre-referral bookings
+  function pricing(b) {
+    const base = b.tier === 'premium' ? 165 : 115;
+    const price = typeof b.price === 'number' ? b.price : base;
+    const discount = typeof b.discount === 'number' ? b.discount : 0;
+    const paid = typeof b.paid === 'number' ? b.paid : price - discount;
+    return { price, discount, paid };
+  }
+
+  // €10 per referred friend who booked but isn't yet credited on the referrer's account
+  function unclaimed(u, codesByCode) {
+    const c = u.referralCode ? codesByCode.get(u.referralCode) : null;
+    const booked = (c && c.bookedRedeemed) || 0;
+    const credited = u.referralCreditedCount || 0;
+    return Math.max(0, booked - credited) * 10;
+  }
+
+  function renderSummary(bookings, usersByUid, codesByCode) {
+    const active = bookings.filter((b) => b.status !== 'cancelled');
+    let due = 0, given = 0;
+    active.forEach((b) => { const p = pricing(b); due += p.paid; given += p.discount; });
+
+    let owed = 0;
+    usersByUid.forEach((u) => { owed += (u.credit || 0) + unclaimed(u, codesByCode); });
+
+    document.getElementById('s-bookings').textContent = bookings.length;
+    document.getElementById('s-bookings-sub').textContent = `${active.length} active`;
+    document.getElementById('s-revenue').textContent = `€${due}`;
+    document.getElementById('s-discount').textContent = `€${given}`;
+    document.getElementById('s-owed').textContent = `€${owed}`;
+  }
+
+  function renderBookings(bookings, usersByUid) {
+    const body = document.getElementById('bookings-body');
+    if (!bookings.length) {
+      body.innerHTML = `<tr class="empty-row"><td colspan="11">no bookings yet.</td></tr>`;
+      return;
+    }
+    const stages = ['confirmed', 'crew_assigned', 'in_progress', 'done'];
+    body.innerHTML = bookings.map((b) => {
+      const u = usersByUid.get(b.uid);
+      const p = pricing(b);
+      const opts = stages.map((s) =>
+        `<option value="${s}"${(b.status || 'confirmed') === s ? ' selected' : ''}>${s.replace('_', ' ')}</option>`
+      ).join('');
+      return `<tr>
+        <td class="cust">${fmtDate(b.date)}</td>
+        <td>${u ? `<div class="cust">${esc(u.name || '—')}</div><div class="muted" style="font-size:11px;">${esc(u.email || '')}</div>` : `<span class="muted">${esc(b.uid)}</span>`}</td>
+        <td>${esc((b.building || '—').toUpperCase())}</td>
+        <td class="num">${b.boxCount ?? '—'}</td>
+        <td class="num">${b.bigItems ?? 0}</td>
+        <td><span class="pill-tier${b.tier === 'premium' ? ' is-premium' : ''}">${esc(b.tier || 'base')}</span></td>
+        <td class="num">€${p.price}</td>
+        <td class="num">${p.discount ? `−€${p.discount}` : '<span class="muted">—</span>'}</td>
+        <td class="num"><b>€${p.paid}</b></td>
+        <td><select class="status-select" data-id="${b.id}">${opts}</select></td>
+        <td class="muted">${fmtTs(b.createdAt)}</td>
+      </tr>`;
+    }).join('');
+
+    body.querySelectorAll('.status-select').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const id = sel.dataset.id;
+        const prev = BOOKINGS.find((x) => x.id === id);
+        sel.disabled = true;
+        try {
+          await updateDoc(doc(db, 'bookings', id), { status: sel.value });
+          if (prev) prev.status = sel.value;
+        } catch (e) {
+          alert('could not update status: ' + (e.message || e));
+          if (prev) sel.value = prev.status || 'confirmed';
+        } finally { sel.disabled = false; }
+      });
+    });
+  }
+
+  function renderCredit(usersByUid, codesByCode) {
+    const body = document.getElementById('credit-body');
+    const rows = [];
+    usersByUid.forEach((u) => {
+      const balance = u.credit || 0;
+      const pending = unclaimed(u, codesByCode);
+      const owed = balance + pending;
+      const c = u.referralCode ? codesByCode.get(u.referralCode) : null;
+      rows.push({ u, balance, pending, owed,
+        signups: (c && c.redeemed) || 0,
+        booked: (c && c.bookedRedeemed) || 0 });
+    });
+    // Only show people who matter to the ledger: owed something, or drove referrals.
+    const shown = rows
+      .filter((r) => r.owed > 0 || r.signups > 0 || r.booked > 0)
+      .sort((a, b) => b.owed - a.owed || b.booked - a.booked);
+
+    if (!shown.length) {
+      body.innerHTML = `<tr class="empty-row"><td colspan="8">no credit or referrals yet.</td></tr>`;
+      return;
+    }
+    body.innerHTML = shown.map(({ u, balance, pending, owed, signups, booked }) => `
+      <tr>
+        <td><div class="cust">${esc(u.name || '—')}</div><div class="muted" style="font-size:11px;">${esc(u.email || '')}</div></td>
+        <td class="code-mono">${esc(u.referralCode || '—')}</td>
+        <td>${u.referredBy ? `<span class="code-mono">${esc(u.referredBy)}</span>` : '<span class="muted">—</span>'}</td>
+        <td class="num">${signups}</td>
+        <td class="num">${booked}</td>
+        <td class="num">€${balance}</td>
+        <td class="num">${pending ? `€${pending}` : '<span class="muted">—</span>'}</td>
+        <td class="num ${owed ? 'owe' : 'muted'}">€${owed}</td>
+      </tr>`).join('');
+  }
+
+  // ── csv export ──
+  function exportCsv() {
+    if (!BOOKINGS.length) return;
+    const head = ['move_date', 'uid', 'building', 'boxes', 'big_items', 'tier', 'price', 'credit_applied', 'amount_due', 'status', 'booked_on'];
+    const lines = [head.join(',')];
+    BOOKINGS.forEach((b) => {
+      const p = pricing(b);
+      lines.push([
+        b.date || '', b.uid || '', b.building || '', b.boxCount ?? '', b.bigItems ?? 0,
+        b.tier || 'base', p.price, p.discount, p.paid, b.status || 'confirmed', fmtTs(b.createdAt),
+      ].map(csvCell).join(','));
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'moov-bookings.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // ── helpers ──
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function fmtTs(ts) {
+    if (!ts || typeof ts.toDate !== 'function') return '—';
+    return ts.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' });
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function csvCell(v) {
+    const s = String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+</script>
+
+</body>
+</html>

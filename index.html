@@ -6,9 +6,7 @@
 <title>MOOV Rotterdam</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF3B1F'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='%23FAF8F2' text-anchor='middle'%3EM.%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Moves for Erasmus students in Rotterdam. No stress. No bad-back friends. No hidden fees.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <style>
 /* ── Tokens ── */
 :root {
@@ -105,6 +103,16 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   color: rgba(250,248,242,0.5); transition: color 0.25s ease;
 }
 .header.scrolled .header-label { color: var(--ink-60); }
+.header-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; min-height: 36px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--red); background: var(--oat); text-decoration: none;
+  border: 1.5px solid var(--oat); transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.header-cta:hover { background: transparent; color: var(--oat); }
+.header.scrolled .header-cta { background: var(--ink); color: var(--oat); border-color: var(--ink); }
+.header.scrolled .header-cta:hover { background: transparent; color: var(--ink); }
 
 /* ── Hero ── */
 .hero {
@@ -140,7 +148,16 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 
 .hero-body {
   font-size: 15px; font-weight: 400; color: rgba(250,248,242,0.7);
-  line-height: 1.65; max-width: 340px; margin-bottom: 36px;
+  line-height: 1.65; max-width: 340px; margin-bottom: 18px;
+}
+
+.hero-trust-chip {
+  display: inline-block;
+  font-size: 9px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--oat); background: rgba(10,10,10,0.18);
+  border: 1.5px solid rgba(250,248,242,0.45);
+  padding: 6px 12px; border-radius: 999px;
+  margin-bottom: 18px;
 }
 
 .pill-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -155,7 +172,9 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 .pill-btn:hover       { background: var(--oat); color: var(--red); }
 .pill-btn:focus-visible { outline: 2px solid var(--oat); outline-offset: 3px; }
 .pill-btn--solid      { background: var(--oat); color: var(--red); }
-.pill-btn--solid:hover{ background: var(--oat-mid); border-color: var(--oat-mid); }
+.pill-btn--solid:hover{ background: var(--oat-mid); border-color: var(--oat-mid); color: var(--red); }
+.pill-btn--ghost      { background: transparent; color: rgba(250,248,242,0.85); border-color: rgba(250,248,242,0.45); font-size: 12px; padding: 10px 18px; min-height: 42px; }
+.pill-btn--ghost:hover{ background: rgba(250,248,242,0.1); color: var(--oat); border-color: var(--oat); }
 .pill-btn img         { width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
 
 .hero-mascot { display: flex; align-items: center; justify-content: center; }
@@ -245,16 +264,61 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 
 /* ── Flyer Strip ── */
 .flyer-strip { background: var(--oat); border-bottom: 1.5px solid var(--ink); padding: 56px 64px; }
-.flyer-strip-inner { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; margin-top: 32px; }
+.flyer-strip-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 32px;
+}
+.flyer-col-flyers { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .flyer-card { border: 1.5px solid var(--ink); overflow: hidden; flex-shrink: 0; box-shadow: 5px 5px 0 var(--ink); }
-.flyer-card:nth-child(1) { transform: rotate(-2deg); }
-.flyer-card:nth-child(2) { transform: rotate(1.5deg); margin-top: 20px; }
+.flyer-col-flyers .flyer-card:nth-child(1) { transform: rotate(-2deg); }
+.flyer-col-flyers .flyer-card:nth-child(2) { transform: rotate(1.5deg); margin-top: 20px; }
 .flyer-card img  { display: block; width: 190px; height: auto; }
 .flyer-caption {
   font-size: 14px; font-weight: 400; color: var(--ink-60); line-height: 1.65;
-  max-width: 320px; align-self: center;
+  max-width: 320px; width: 100%;
 }
 .flyer-caption strong { color: var(--ink); font-weight: 700; }
+
+/* Live IG tracker (sits beside flyers) */
+.flyer-col-insta { display: flex; flex-direction: column; gap: 14px; }
+.flyer-insta-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.flyer-insta-kicker {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-60);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.flyer-insta-dot {
+  width: 7px; height: 7px; border-radius: 999px; background: var(--red);
+  box-shadow: 0 0 0 0 rgba(255,59,31,0.7); animation: liveDot 1.6s infinite;
+}
+@keyframes liveDot {
+  0%   { box-shadow: 0 0 0 0   rgba(255,59,31,0.7); }
+  70%  { box-shadow: 0 0 0 8px rgba(255,59,31,0);   }
+  100% { box-shadow: 0 0 0 0   rgba(255,59,31,0);   }
+}
+.flyer-insta-handle {
+  font-size: 11px; font-weight: 700; color: var(--ink); text-decoration: none;
+  border-bottom: 1.5px solid var(--ink); padding-bottom: 1px;
+}
+.flyer-insta-handle:hover { color: var(--red); border-bottom-color: var(--red); }
+.flyer-insta-frame {
+  background: var(--white); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+  padding: 14px; min-height: 320px; position: relative; overflow: hidden;
+}
+.flyer-insta-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 20px; gap: 8px; color: var(--ink-30);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.flyer-insta-fallback small {
+  font-size: 10px; font-weight: 400; color: var(--ink-30); letter-spacing: 0; text-transform: none;
+  max-width: 220px; line-height: 1.5;
+}
+.ig-load-btn {
+  font-family: var(--font); font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--oat); background: var(--ink);
+  border: 1.5px solid var(--ink); padding: 10px 16px; cursor: pointer;
+  transition: background 0.15s;
+}
+.ig-load-btn:hover { background: var(--red); }
 
 /* ── Trust ── */
 .trust-section { background: var(--oat); border-bottom: 1.5px solid var(--ink); }
@@ -351,6 +415,16 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 .footer-credits a:hover { color: var(--red); text-decoration: underline; }
 .footer-credits .dot { color: rgba(250,248,242,0.25); font-size: 11px; }
 .footer-location { font-size: 11px; font-weight: 400; color: rgba(250,248,242,0.35); letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-cols {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  padding: 4px 0 20px; border-bottom: 0.5px solid rgba(250,248,242,0.1); margin-bottom: 16px;
+}
+.footer-col { display: flex; flex-direction: column; gap: 9px; }
+.footer-col-h { font-size: 9px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250,248,242,0.35); margin-bottom: 3px; }
+.footer-col a, .footer-col span { font-size: 12px; font-weight: 500; color: rgba(250,248,242,0.6); text-decoration: none; transition: color 0.15s; }
+.footer-col a:hover { color: var(--red); }
+.footer-col span { color: rgba(250,248,242,0.4); }
+@media (max-width: 600px) { .footer-cols { grid-template-columns: 1fr 1fr; row-gap: 22px; } }
 
 /* ── Sticky CTA ── */
 .sticky-cta {
@@ -423,6 +497,84 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+/* ── Checkbox group (big items) ── */
+.checkbox-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
+.check-option {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border: 1.5px solid var(--ink-30); cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+  position: relative;
+}
+.check-option:hover    { border-color: var(--ink); background: var(--oat-mid); }
+.check-option.selected { border-color: var(--ink); background: var(--oat-mid); box-shadow: 3px 3px 0 var(--ink); }
+.check-option input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+.check-option .check-box {
+  width: 14px; height: 14px; border: 1.5px solid var(--ink); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--oat);
+}
+.check-option.selected .check-box::after {
+  content: '✓'; font-size: 11px; font-weight: 900; color: var(--ink); line-height: 1;
+}
+.check-label { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+
+/* ── Tier preview (live in Step 2) ── */
+.tier-preview {
+  margin: 4px 0 14px; padding: 12px 14px;
+  border: 1.5px dashed var(--ink-30); background: var(--oat-mid);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.tier-preview.is-base    { border-color: var(--ink); border-style: solid; }
+.tier-preview.is-premium { border-color: var(--red); border-style: solid; background: var(--red-pale); }
+.tier-preview-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); }
+.tier-preview-value { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; color: var(--ink); }
+.tier-preview-value .tier-amount { font-weight: 900; }
+.tier-preview-value .tier-reason { display: block; font-size: 9px; font-weight: 600; color: var(--ink-60); letter-spacing: 0; text-transform: none; margin-top: 2px; }
+.tier-preview.is-premium .tier-preview-value { color: var(--red); }
+
+/* ── Pricing section ── */
+.pricing-section {
+  padding: 64px 80px; background: var(--oat); border-top: 1.5px solid var(--ink);
+}
+.pricing-inner { max-width: 920px; margin: 0 auto; }
+.pricing-heading {
+  font-size: clamp(36px, 6vw, 56px); font-weight: 900; letter-spacing: -0.03em;
+  color: var(--ink); line-height: 1; margin-bottom: 10px;
+}
+.pricing-sub {
+  font-size: 14px; font-weight: 400; color: var(--ink-60); line-height: 1.5;
+  max-width: 540px; margin-bottom: 32px;
+}
+.pricing-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px; }
+.pricing-card-badge {
+  position: absolute; top: -12px; left: 18px;
+  background: var(--red); color: var(--oat);
+  font-size: 9px; font-weight: 900; letter-spacing: 0.22em;
+  padding: 5px 9px; text-transform: uppercase;
+}
+.pricing-card {
+  background: var(--oat-mid); border: 1.5px solid var(--ink); padding: 24px 22px;
+  box-shadow: 5px 5px 0 var(--ink); display: flex; flex-direction: column; gap: 12px;
+}
+.pricing-card--premium { background: var(--red-pale); border-color: var(--red); box-shadow: 5px 5px 0 var(--red); position: relative; }
+.pricing-card-tag {
+  font-size: 9px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-60);
+}
+.pricing-card--premium .pricing-card-tag { color: var(--red); }
+.pricing-card-price {
+  font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--ink);
+}
+.pricing-card--premium .pricing-card-price { color: var(--red); }
+.pricing-card-desc { font-size: 13px; font-weight: 700; color: var(--ink); }
+.pricing-card-includes { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 5px; }
+.pricing-card-includes li { font-size: 12px; font-weight: 400; color: var(--ink-60); line-height: 1.4; padding-left: 14px; position: relative; }
+.pricing-card-includes li::before { content: '·'; position: absolute; left: 4px; top: -2px; font-weight: 900; color: var(--ink); }
+.pricing-card-includes li strong { color: var(--ink); font-weight: 700; }
+.pricing-fineprint {
+  font-size: 11px; font-weight: 400; color: var(--ink-60); line-height: 1.5; margin-top: 4px;
 }
 
 /* ── Custom Calendar ── */
@@ -508,6 +660,7 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   .header       { padding: 14px 32px; }
   .hero         { padding: 48px; gap: 32px; }
   .form-section { padding: 48px; }
+  .pricing-section { padding: 48px; }
   .flyer-strip  { padding: 48px; }
   .trust-inner  { padding: 40px 48px 56px; gap: 40px; }
   .insta-section{ padding: 48px; gap: 40px; }
@@ -528,9 +681,11 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   .trust-inner        { grid-template-columns: 1fr; }
   .insta-section      { grid-template-columns: 1fr; }
   .second-cta         { grid-template-columns: 1fr; }
+  .flyer-strip-inner  { grid-template-columns: 1fr; gap: 40px; }
 }
 @media (max-width: 640px) {
   .header       { padding: 12px 20px; }
+  .header-cta    { display: none; }
   .hero         { padding: 32px 20px 48px; gap: 24px; }
   .hero-wordmark{ font-size: clamp(56px, 14vw, 80px); }
   .hero-subhead { font-size: clamp(26px, 8vw, 40px); }
@@ -540,19 +695,20 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   .form-section { padding: 32px 20px; }
   .form-card    { transform: none; padding: 22px 16px 18px; }
   .flyer-strip  { padding: 32px 20px; }
-  .flyer-strip-inner {
+  .flyer-col-flyers {
     flex-direction: row; justify-content: center; align-items: flex-start;
-    gap: 0; flex-wrap: wrap;
+    gap: 0;
   }
   .flyer-card img { width: 150px; }
-  .flyer-card:nth-child(1) { transform: rotate(-4deg); z-index: 1; }
-  .flyer-card:nth-child(2) {
+  .flyer-col-flyers .flyer-card:nth-child(1) { transform: rotate(-4deg); z-index: 1; }
+  .flyer-col-flyers .flyer-card:nth-child(2) {
     transform: rotate(3deg); margin-top: 28px; margin-left: -42px; z-index: 2;
   }
   .flyer-caption {
     flex-basis: 100%; width: 100%; text-align: center;
-    margin-top: 28px; max-width: 320px; align-self: center;
+    margin-top: 28px; max-width: 320px;
   }
+  .flyer-insta-frame { min-height: 280px; }
   .trust-inner  { padding: 32px 20px 40px; }
   .trust-frame  { transform: none; }
   .trust-frame-hl { font-size: 52px; }
@@ -569,8 +725,14 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   /* iOS Safari auto-zooms inputs <16px on focus — bump to 16px on mobile */
   .field-input, .second-cta-input, .cal-trigger { font-size: 16px; }
 
-  /* 44px+ tap targets for wizard radio options */
-  .radio-option { min-height: 48px; padding: 12px 14px; }
+  /* 44px+ tap targets for wizard radio + check options */
+  .radio-option, .check-option { min-height: 48px; padding: 12px 14px; }
+  .checkbox-group { grid-template-columns: 1fr; }
+
+  /* Pricing section mobile */
+  .pricing-section { padding: 40px 20px; }
+  .pricing-cards   { grid-template-columns: 1fr; gap: 14px; }
+  .pricing-card-price { font-size: 44px; }
 
   /* Calendar tap targets: enlarge nav + day cells for thumb use */
   .cal-popup   { padding: 12px 8px; }
@@ -596,6 +758,7 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 <header class="header" id="main-header" role="banner">
   <a class="header-wordmark" href="javascript:window.location.reload()" aria-label="MOOV Rotterdam — home">M.</a>
   <span class="header-label">Rotterdam — Student Moving</span>
+  <a class="header-cta" href="signup.html" aria-label="Claim your spot">Claim your spot</a>
 </header>
 
 <!-- ══ HERO ══════════════════════════════════════════════════════════ -->
@@ -609,21 +772,18 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   <div class="hero-copy">
     <p class="hero-kicker">Rotterdam — Student Moving</p>
     <div class="hero-wordmark" aria-hidden="true">moov.</div>
-    <h1 class="hero-subhead" id="hero-headline" aria-label="moving out sucks. we do it for you.">
-      moving out<br><em>sucks.</em>
+    <h1 class="hero-subhead" id="hero-headline" aria-label="first move out? we handle it.">
+      first move out?<br><em>we handle it.</em>
     </h1>
-    <p class="hero-body">Moves for Erasmus students in Rotterdam. No stress. No bad-back friends. No hidden fees.</p>
+    <p class="hero-trust-chip" aria-label="Trust facts">47 moves · zero breakages · cargo insured</p>
+    <p class="hero-body">Mom can stop worrying. Fixed price. Insured. Student crew that's done 47 moves.</p>
     <div class="pill-group">
-      <a class="pill-btn"
-         href="https://instagram.com/moovrotterdam"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Follow MOOV Rotterdam on Instagram">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
-        @moovrotterdam
-      </a>
-      <button class="pill-btn pill-btn--solid" id="hero-cta-btn" type="button">
+      <a class="pill-btn pill-btn--solid" href="signup.html">
         Claim your spot →
-      </button>
+      </a>
+      <a class="pill-btn pill-btn--ghost" href="login.html" style="font-size:11px;">
+        log in
+      </a>
     </div>
   </div>
 
@@ -656,131 +816,57 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   </div>
 </div>
 
-<!-- ══ FORM SECTION ══════════════════════════════════════════════════ -->
+<!-- ══ SIGNUP TEASER ═══════════════════════════════════════════════════ -->
 <section class="form-section" id="book" aria-labelledby="form-section-heading">
-  <div class="form-section-inner">
-
-    <div class="form-section-copy reveal" data-delay="0">
+  <div class="form-section-inner" style="grid-template-columns: 1fr; max-width: 720px; gap: 24px;">
+    <div class="form-section-copy reveal" data-delay="0" style="display:block;">
       <span class="label-tag label-tag--red" style="transform:rotate(-2deg);display:inline-block;">Claim your slot</span>
-      <h2 class="form-section-hl" id="form-section-heading">Don't<br>wait.</h2>
-      <p class="form-section-sub">Refer a friend and both get €10 off. Slots are going fast, book before they're gone.</p>
+      <h2 class="form-section-hl" id="form-section-heading">two minutes.<br>then you're in.</h2>
+      <p class="form-section-sub" style="max-width:520px;">create your account, pick a date on the calendar, done. june 13 onwards — earlier is fully booked.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+        <a class="pill-btn pill-btn--ghost" href="signup.html" style="background:var(--ink);color:var(--oat);border-color:var(--ink);">
+          create account →
+        </a>
+        <a class="pill-btn pill-btn--ghost" href="login.html" style="color:var(--ink);border-color:var(--ink);">
+          log in
+        </a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="form-card hard-shadow reveal" data-delay="80" role="complementary" aria-label="Waitlist signup form">
-      <p class="form-card-title">claim your slot</p>
-      <form id="waitlist-form" novalidate>
-        <div class="form-progress-wrap" aria-hidden="true">
-          <div class="form-progress-fill" id="form-prog-fill" style="width:25%"></div>
-        </div>
-        <p class="form-step-count" id="form-step-count">step 1 of 4</p>
+<!-- ══ PRICING ═══════════════════════════════════════════════════════ -->
+<section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+  <div class="pricing-inner">
+    <h2 class="pricing-heading" id="pricing-heading">straight pricing.</h2>
+    <p class="pricing-sub">no quote engine, no "starting from." fill the form — we read every submission and reply with a firm quote within 12h.</p>
 
-        <!-- Step 1 -->
-        <div class="form-step" id="form-step-1">
-          <p class="field-label" style="margin-bottom:10px;">which building are you in?</p>
-          <div class="radio-group" role="radiogroup" aria-label="Building selection">
-            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="Xior"><span class="radio-label">Xior</span></label>
-            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="Hatta"><span class="radio-label">Hatta</span></label>
-            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="The Social Hub"><span class="radio-label">The Social Hub</span></label>
-            <label class="radio-option" tabindex="0"><input type="radio" name="building" value="Other"><span class="radio-label">Other</span></label>
-          </div>
-          <button class="cta-btn" type="button" id="step1-next" disabled>NEXT →</button>
-        </div>
+    <div class="pricing-cards">
+      <div class="pricing-card pricing-card--base">
+        <div class="pricing-card-tag">BASE</div>
+        <div class="pricing-card-price">€115</div>
+        <div class="pricing-card-desc">up to 10 boxes, no big items</div>
+        <ul class="pricing-card-includes">
+          <li>2 movers, pickup → drop-off</li>
+          <li>fixed price, no surprise fees</li>
+          <li><strong>free moving boxes delivered 2 days before</strong></li>
+          <li>cargo insured</li>
+        </ul>
+      </div>
 
-        <!-- Disqualified -->
-        <div class="form-step" id="form-step-disq" style="display:none;">
-          <p class="form-disq-text">we don't serve that area yet — but we're growing.</p>
-          <p class="form-disq-sub">drop your email and we'll let you know when we do.</p>
-          <div class="field" style="margin-top:14px;">
-            <label class="field-label" for="disq-email">email address</label>
-            <input class="field-input" type="email" id="disq-email" placeholder="you@gmail.com" autocomplete="email">
-          </div>
-          <div class="form-nav-row">
-            <button class="cta-btn cta-btn--back" type="button" id="disq-back" aria-label="Back">←</button>
-            <button class="cta-btn" type="button" id="disq-btn">NOTIFY ME →</button>
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="form-step" id="form-step-2" style="display:none;">
-          <p class="field-label" style="margin-bottom:10px;">what do you need?</p>
-          <div class="radio-group" role="radiogroup" aria-label="Service selection">
-            <label class="radio-option" tabindex="0"><input type="radio" name="service" value="Full move"><span class="radio-label">Full move<span class="radio-sub">we pick up, transport, drop off</span></span></label>
-            <div class="coming-soon-wrap">
-              <label class="radio-option" tabindex="-1" aria-disabled="true"><input type="radio" name="service" value="Storage only" disabled><span class="radio-label">Storage only<span class="radio-sub">we store your stuff over summer</span></span></label>
-              <div class="coming-soon-overlay" aria-hidden="true">
-                <span class="coming-soon-brand">moov.</span>
-                <span class="coming-soon-label">Coming Soon</span>
-              </div>
-            </div>
-            <div class="coming-soon-wrap">
-              <label class="radio-option" tabindex="-1" aria-disabled="true"><input type="radio" name="service" value="Both" disabled><span class="radio-label">Both<span class="radio-sub">move now, store for later</span></span></label>
-              <div class="coming-soon-overlay" aria-hidden="true">
-                <span class="coming-soon-brand">moov.</span>
-                <span class="coming-soon-label">Coming Soon</span>
-              </div>
-            </div>
-          </div>
-          <div class="form-nav-row">
-            <button class="cta-btn cta-btn--back" type="button" id="step2-back" aria-label="Back">←</button>
-            <button class="cta-btn" type="button" id="step2-next" disabled>NEXT →</button>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="form-step" id="form-step-3" style="display:none;">
-          <div class="field">
-            <label class="field-label" id="cal-lbl">when's your move-out?</label>
-            <button type="button" class="cal-trigger" id="cal-trigger"
-              aria-haspopup="dialog" aria-expanded="false" aria-labelledby="cal-lbl">
-              <span class="cal-trigger-text empty" id="cal-trigger-text">select a date</span>
-              <svg class="cal-trigger-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-            </button>
-            <div class="cal-popup" id="cal-popup" role="dialog" aria-label="Pick a move-out date">
-              <div class="cal-header">
-                <span class="cal-month-label" id="cal-month-lbl"></span>
-                <div class="cal-nav" role="group" aria-label="Navigate months">
-                  <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">
-                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                  </button>
-                  <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">
-                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="cal-grid" id="cal-grid"></div>
-              <div class="cal-badge" id="cal-badge">JUNE 13 – JULY 7 — SLOTS FILLING FAST</div>
-            </div>
-            <input type="hidden" id="moveout" name="moveout">
-          </div>
-          <p class="form-micro" style="color:var(--red);font-weight:700;margin-bottom:10px;">june 13–22 slots filling fast — refer a friend, both get €10 off</p>
-          <div class="form-nav-row">
-            <button class="cta-btn cta-btn--back" type="button" id="step3-back" aria-label="Back">←</button>
-            <button class="cta-btn" type="button" id="step3-next" disabled>NEXT →</button>
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="form-step" id="form-step-4" style="display:none;">
-          <div class="field">
-            <label class="field-label" for="name">your name</label>
-            <input class="field-input" type="text" id="name" name="name" placeholder="first name is fine" autocomplete="given-name" required aria-required="true">
-          </div>
-          <div class="field">
-            <label class="field-label" for="email">email</label>
-            <input class="field-input" type="email" id="email" name="email" placeholder="you@gmail.com" autocomplete="email" required aria-required="true">
-          </div>
-          <p class="waitlist-count" aria-live="polite"><strong id="signup-count">0</strong> students already signed up</p>
-          <div class="form-nav-row">
-            <button class="cta-btn cta-btn--back" type="button" id="step4-back" aria-label="Back">←</button>
-            <button class="cta-btn" type="submit" id="cta-btn">HOLD MY SPOT →</button>
-          </div>
-          <p class="form-micro" aria-live="polite" id="form-status">we'll email you within 24h.</p>
-        </div>
-      </form>
+      <div class="pricing-card pricing-card--premium">
+        <div class="pricing-card-badge">most popular</div>
+        <div class="pricing-card-tag">PREMIUM</div>
+        <div class="pricing-card-price">€165</div>
+        <div class="pricing-card-desc">&gt;10 boxes OR any big item (bed, desk, sofa, wardrobe, fridge, washer)</div>
+        <ul class="pricing-card-includes">
+          <li>2 movers, pickup → drop-off</li>
+          <li>furniture blankets + straps included</li>
+          <li><strong>free moving boxes delivered 2 days before</strong></li>
+          <li>cargo insured</li>
+        </ul>
+      </div>
     </div>
-
   </div>
 </section>
 
@@ -788,18 +874,50 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 <section class="flyer-strip" aria-labelledby="flyer-label">
   <span class="label-tag label-tag--ink" id="flyer-label" style="transform:rotate(-2deg);display:inline-block;">SEEN ON CAMPUS</span>
   <div class="flyer-strip-inner">
-    <div class="flyer-card reveal" data-delay="0">
-      <img src="assets/flyers/flyer-v4c.png" alt="MOOV Rotterdam flyer — Finals are over. The move isn't." loading="lazy">
+    <div class="flyer-col-flyers">
+      <div class="flyer-card reveal" data-delay="0">
+        <img src="assets/flyers/flyer-v4c.png" alt="MOOV Rotterdam flyer — Finals are over. The move isn't." loading="lazy">
+      </div>
+      <div class="flyer-card reveal" data-delay="80">
+        <img src="assets/flyers/flyer-v4d.png" alt="MOOV Rotterdam flyer — Moving to Canvas? Your move. Our job." loading="lazy">
+      </div>
+      <p class="flyer-caption reveal" data-delay="140">
+        spotted in the hallways of <strong>Xior, The Social Hub &amp; Hatta</strong> —
+        if you've seen us on your floor, you know what it's about.
+      </p>
     </div>
-    <div class="flyer-card reveal" data-delay="80">
-      <img src="assets/flyers/flyer-v4d.png" alt="MOOV Rotterdam flyer — Moving to Canvas? Your move. Our job." loading="lazy">
+
+    <div class="flyer-col-insta reveal" data-delay="160">
+      <div class="flyer-insta-head">
+        <span class="flyer-insta-kicker"><span class="flyer-insta-dot" aria-hidden="true"></span>live on instagram</span>
+        <a class="flyer-insta-handle" href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam →</a>
+      </div>
+      <div class="flyer-insta-frame" id="ig-feed-frame" aria-label="Latest MOOV Rotterdam Instagram posts">
+        <div class="flyer-insta-fallback" id="ig-consent">
+          <strong style="color:var(--ink);font-size:12px;letter-spacing:0.04em;">live instagram feed</strong>
+          <small>this pulls posts from Instagram via Behold, which connects to their servers and may set cookies. tap to load it.</small>
+          <button type="button" id="ig-load-btn" class="ig-load-btn">load instagram feed →</button>
+          <small style="font-size:9px;">or just <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer" style="color:var(--red);text-decoration:underline;">open @moovrotterdam</a></small>
+        </div>
+      </div>
     </div>
-    <p class="flyer-caption reveal" data-delay="140">
-      spotted in the hallways of <strong>Xior, The Social Hub &amp; Hatta</strong> —
-      if you've seen us on your floor, you know what it's about.
-    </p>
   </div>
 </section>
+<!-- Instagram feed is loaded only on explicit click (two-click consent) so no
+     third-party request fires before the visitor opts in. -->
+<script>
+  (function () {
+    var btn = document.getElementById('ig-load-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var frame = document.getElementById('ig-feed-frame');
+      frame.innerHTML = '<div data-behold-id="ZXMxkXO5I4IqjExTRFr8"></div>';
+      var s = document.createElement('script');
+      s.async = true; s.type = 'module'; s.src = 'https://w.behold.so/widget.js';
+      document.body.appendChild(s);
+    });
+  })();
+</script>
 
 <!-- ══ TRUST ══════════════════════════════════════════════════════════ -->
 <section class="trust-section" aria-labelledby="trust-heading">
@@ -865,6 +983,7 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
     <input class="second-cta-input" type="email" id="second-email" name="email" placeholder="your email address" aria-label="Email address to secure your spot" required>
     <button class="second-cta-btn" id="second-cta-btn" type="submit">SECURE MY SPOT →</button>
     <p class="second-cta-sub" id="second-cta-status">refer a friend, both save €10 · student-run</p>
+    <p style="font-size:9px;font-weight:400;letter-spacing:0.02em;text-transform:none;color:rgba(250,248,242,0.4);text-align:center;line-height:1.5;">we'll only email you about MOOV. see our <a href="privacy.html" style="color:rgba(250,248,242,0.7);text-decoration:underline;">privacy policy</a>.</p>
   </form>
 </section>
 
@@ -880,9 +999,31 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
     </div>
     <span class="footer-brand">moov.</span>
   </div>
+
+  <nav class="footer-cols" aria-label="Footer">
+    <div class="footer-col">
+      <p class="footer-col-h">company</p>
+      <a href="signup.html">get started</a>
+      <a href="#form-section-heading">how it works</a>
+      <a href="#pricing">pricing</a>
+      <a href="#trust-heading">about us</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-h">legal</p>
+      <a href="privacy.html">privacy policy</a>
+      <a href="terms.html">terms of service</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-h">contact</p>
+      <a href="mailto:bookings@moovrotterdam.nl">bookings@moovrotterdam.nl</a>
+      <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam</a>
+      <span>Rotterdam, Netherlands</span>
+    </div>
+  </nav>
+
   <div class="footer-bottom">
-    <span class="footer-copy">MOOV ROTTERDAM © 2026</span>
-    <span class="footer-location">Rotterdam, NL</span>
+    <span class="footer-copy">MOOV ROTTERDAM © 2026 · all rights reserved</span>
+    <span class="footer-location">made by students, for students</span>
   </div>
 </footer>
 
@@ -891,7 +1032,7 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   <p class="sticky-cta-text">
     refer a friend — both of you get <strong>€10 off</strong>
   </p>
-  <button class="sticky-cta-btn" id="sticky-cta-btn">SIGN ME UP →</button>
+  <a class="sticky-cta-btn" id="sticky-cta-btn" href="signup.html" style="text-decoration:none;display:inline-flex;align-items:center;">SIGN ME UP →</a>
 </div>
 
 <!-- ══ SCRIPTS ════════════════════════════════════════════════════════ -->
@@ -902,7 +1043,6 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   /* 1. Header scroll state */
   var header      = document.getElementById('main-header');
   var heroSection = document.getElementById('hero-section');
-  var bookSection = document.getElementById('book');
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -920,9 +1060,9 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
     h1.appendChild(cursor);
 
     var chars = [];
-    'moving out'.split('').forEach(function(c){ chars.push({c:c,italic:false}); });
+    'first move out?'.split('').forEach(function(c){ chars.push({c:c,italic:false}); });
     chars.push({br:true});
-    'sucks.'.split('').forEach(function(c){ chars.push({c:c,italic:true}); });
+    'we handle it.'.split('').forEach(function(c){ chars.push({c:c,italic:true}); });
 
     var idx = 0, emEl = null;
     function typeNext() {
@@ -941,16 +1081,6 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
     setTimeout(typeNext, 300);
   }
 
-  /* 3. Count-up badge */
-  var countEl = document.getElementById('signup-count');
-  var TARGET  = 42;
-  function easeOut(t){ return 1 - Math.pow(1-t,3); }
-  if (!rm) {
-    var start = null;
-    (function frame(ts){ if(!start) start=ts; var p=Math.min((ts-start)/900,1); countEl.textContent=Math.round(easeOut(p)*TARGET); if(p<1) requestAnimationFrame(frame); })(0);
-    requestAnimationFrame(function(ts){ start=ts; requestAnimationFrame(function loop(ts2){ var p=Math.min((ts2-start)/900,1); countEl.textContent=Math.round(easeOut(p)*TARGET); if(p<1) requestAnimationFrame(loop); }); });
-  } else { countEl.textContent = TARGET; }
-
   /* 4. Scroll reveals */
   var revEls = document.querySelectorAll('.reveal');
   if (!rm && 'IntersectionObserver' in window) {
@@ -968,216 +1098,13 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
 
   /* 6. Sticky CTA */
   var stickyCta = document.getElementById('sticky-cta');
-  var stickyBtn = document.getElementById('sticky-cta-btn');
-  var dismissed = false;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(entries){
-      if(dismissed) return;
       stickyCta.classList.toggle('visible', !entries[0].isIntersecting);
     }, {threshold:0}).observe(heroSection);
   }
-  stickyBtn.addEventListener('click', function(){ bookSection.scrollIntoView({behavior:'smooth'}); });
 
-  var heroCta = document.getElementById('hero-cta-btn');
-  if (heroCta) heroCta.addEventListener('click', function(){ bookSection.scrollIntoView({behavior:'smooth'}); });
-
-  /* 7. Multi-step form */
-  var form      = document.getElementById('waitlist-form');
-  var btn       = document.getElementById('cta-btn');
-  var status    = document.getElementById('form-status');
-  var progFill  = document.getElementById('form-prog-fill');
-  var stepLabel = document.getElementById('form-step-count');
-  var fdata     = {};
-
-  function showStep(n){
-    ['1','2','3','4','disq'].forEach(function(id){ var el=document.getElementById('form-step-'+id); if(el) el.style.display='none'; });
-    var t=document.getElementById('form-step-'+n); if(t) t.style.display='';
-    if(n==='disq'){ progFill.style.width='100%'; stepLabel.textContent=''; }
-    else { progFill.style.width=(n*25)+'%'; stepLabel.textContent='step '+n+' of 4'; }
-  }
-
-  function setupRadio(name, nextId){
-    var nb=document.getElementById(nextId);
-    document.querySelectorAll('input[name="'+name+'"]').forEach(function(r){
-      var lbl=r.closest('.radio-option');
-      function pick(){
-        document.querySelectorAll('input[name="'+name+'"]').forEach(function(x){ x.closest('.radio-option').classList.remove('selected'); });
-        r.checked=true; lbl.classList.add('selected'); if(nb) nb.disabled=false; fdata[name]=r.value;
-      }
-      lbl.addEventListener('click',pick);
-      lbl.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); pick(); } });
-    });
-  }
-  setupRadio('building','step1-next');
-  setupRadio('service','step2-next');
-
-  document.getElementById('step1-next').addEventListener('click',function(){ fdata.building==='Other'?showStep('disq'):showStep(2); });
-  document.getElementById('disq-btn').addEventListener('click',function(){ this.disabled=true; this.textContent="we'll let you know. ✓"; });
-  document.getElementById('step2-next').addEventListener('click',function(){ showStep(3); });
-
-  document.getElementById('disq-back').addEventListener('click',function(){ showStep(1); });
-  document.getElementById('step2-back').addEventListener('click',function(){ showStep(1); });
-  document.getElementById('step3-back').addEventListener('click',function(){ showStep(2); });
-  document.getElementById('step4-back').addEventListener('click',function(){ showStep(3); });
-
-  /* Calendar widget */
-  (function(){
-    var TODAY = new Date(); TODAY.setHours(0,0,0,0);
-    var cur = { year: TODAY.getFullYear(), month: TODAY.getMonth() };
-    var selDate = null;
-
-    var trigger   = document.getElementById('cal-trigger');
-    var popup     = document.getElementById('cal-popup');
-    var monthLbl  = document.getElementById('cal-month-lbl');
-    var badge     = document.getElementById('cal-badge');
-    var prevBtn   = document.getElementById('cal-prev');
-    var nextBtn   = document.getElementById('cal-next');
-    var hidden    = document.getElementById('moveout');
-    var trigText  = document.getElementById('cal-trigger-text');
-    var s3n       = document.getElementById('step3-next');
-    var calGrid   = document.getElementById('cal-grid');
-
-    var MONTHS_LONG  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var DAY_HDRS     = ['M','T','W','T','F','S','S'];
-
-    function isHot(y, m, d){
-      return y === 2026 && ((m === 5 && d >= 13) || (m === 6 && d <= 7));
-    }
-
-    function renderGrid(dir){
-      var y = cur.year, m = cur.month;
-      monthLbl.textContent = MONTHS_LONG[m] + ' ' + y;
-
-      var startDow = new Date(y, m, 1).getDay();
-      startDow = startDow === 0 ? 6 : startDow - 1; /* Mon=0 */
-      var daysInMonth = new Date(y, m + 1, 0).getDate();
-      var daysInPrev  = new Date(y, m, 0).getDate();
-
-      var newGrid = document.createElement('div');
-      newGrid.className = 'cal-grid' + (dir ? ' anim-' + dir : '');
-      newGrid.id = 'cal-grid';
-
-      DAY_HDRS.forEach(function(d){
-        var h = document.createElement('div');
-        h.className = 'cal-day-hdr'; h.textContent = d;
-        newGrid.appendChild(h);
-      });
-
-      for(var i = 0; i < startDow; i++){
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'cal-day-btn other-month';
-        btn.textContent = daysInPrev - startDow + 1 + i; btn.disabled = true;
-        newGrid.appendChild(btn);
-      }
-
-      for(var d = 1; d <= daysInMonth; d++){
-        var date = new Date(y, m, d);
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'cal-day-btn';
-        btn.textContent = d;
-        btn.setAttribute('data-iso', [y, ('0'+(m+1)).slice(-2), ('0'+d).slice(-2)].join('-'));
-        if(isHot(y, m, d)) btn.classList.add('hot');
-        if(date.getTime() === TODAY.getTime()) btn.classList.add('today');
-        if(selDate && date.getTime() === selDate.getTime()) btn.classList.add('selected');
-        if(date < TODAY) btn.disabled = true;
-        btn.addEventListener('click', function(){ pickDate(this.getAttribute('data-iso')); });
-        newGrid.appendChild(btn);
-      }
-
-      var total = startDow + daysInMonth;
-      var tail  = total % 7 === 0 ? 0 : 7 - (total % 7);
-      for(var n = 1; n <= tail; n++){
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'cal-day-btn other-month';
-        btn.textContent = n; btn.disabled = true;
-        newGrid.appendChild(btn);
-      }
-
-      calGrid.parentNode.replaceChild(newGrid, calGrid);
-      calGrid = newGrid;
-
-      badge.classList.toggle('show', y === 2026 && (m === 5 || m === 6));
-    }
-
-    function pickDate(iso){
-      var parts = iso.split('-');
-      selDate = new Date(+parts[0], +parts[1]-1, +parts[2]);
-      hidden.value = iso; fdata.moveout = iso; s3n.disabled = false;
-      trigText.textContent = selDate.getDate() + ' ' + MONTHS_SHORT[selDate.getMonth()] + ' ' + selDate.getFullYear();
-      trigText.className = 'cal-trigger-text filled';
-      closeCalendar(); renderGrid();
-    }
-
-    function openCalendar(){
-      popup.classList.add('open');
-      trigger.setAttribute('aria-expanded','true');
-      renderGrid();
-    }
-
-    function closeCalendar(){
-      popup.classList.remove('open');
-      trigger.setAttribute('aria-expanded','false');
-    }
-
-    trigger.addEventListener('click', function(){
-      popup.classList.contains('open') ? closeCalendar() : openCalendar();
-    });
-    prevBtn.addEventListener('click', function(){
-      cur.month--; if(cur.month < 0){ cur.month = 11; cur.year--; } renderGrid('prev');
-    });
-    nextBtn.addEventListener('click', function(){
-      cur.month++; if(cur.month > 11){ cur.month = 0; cur.year++; } renderGrid('next');
-    });
-    document.addEventListener('click', function(e){
-      if(!trigger.contains(e.target) && !popup.contains(e.target)) closeCalendar();
-    });
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape') closeCalendar();
-    });
-
-    renderGrid();
-    s3n.addEventListener('click', function(){ showStep(4); });
-  })();
-
-  var ei=document.getElementById('email'), ni=document.getElementById('name');
-  function chk4(){ if(btn&&ni&&ei) btn.disabled=!(ni.value.trim()&&ei.value.trim()); }
-  [ni,ei].forEach(function(inp){ if(inp) inp.addEventListener('input',chk4); });
-
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!form.checkValidity()){ form.reportValidity(); if(!rm){ btn.classList.add('shake'); btn.addEventListener('animationend',function(){ btn.classList.remove('shake'); },{once:true}); } return; }
-    btn.disabled=true; btn.textContent="sending…";
-
-    var building = (form.querySelector('input[name="building"]:checked')||{}).value||'';
-    var service  = (form.querySelector('input[name="service"]:checked')||{}).value||'';
-    var moveout  = (form.querySelector('#moveout')||{}).value||'';
-    var name     = (form.querySelector('#name')||{}).value||'';
-    var email    = (form.querySelector('#email')||{}).value||'';
-
-    fetch('https://formspree.io/f/mzdoloza', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ building: building, service: service, moveout: moveout, name: name, email: email })
-    })
-    .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
-    .then(function(res){
-      if(res.ok){
-        btn.classList.add('success'); btn.textContent="you're on the list. ✓";
-        status.textContent="we'll email you within 24h.";
-        dismissed=true; stickyCta.classList.remove('visible');
-      } else {
-        btn.disabled=false; btn.textContent="HOLD MY SPOT →";
-        status.textContent="something went wrong — try again.";
-      }
-    })
-    .catch(function(){
-      btn.disabled=false; btn.textContent="HOLD MY SPOT →";
-      status.textContent="something went wrong — try again.";
-    });
-  });
-
-  /* 9. Second CTA */
+  /* 9. Second CTA (footer email capture — kept on Formspree) */
   document.getElementById('second-cta-form').addEventListener('submit', function(e) {
     e.preventDefault();
     var form = this;

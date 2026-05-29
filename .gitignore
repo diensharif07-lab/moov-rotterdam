@@ -1,1 +1,11 @@
 .DS_Store
+
+# Dependencies — the site loads Firebase from the CDN, so these are never shipped.
+node_modules/
+
+# Local tooling / QA artifacts — not part of the site.
+.playwright-mcp/
+admin-gate.png
+footer-check.jpeg
+privacy-check.jpeg
+signup-check.jpeg

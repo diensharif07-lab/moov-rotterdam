@@ -1,0 +1,26 @@
+# MOOV Rotterdam — Netlify config.
+# Pure static site; the backend stays on Firebase (Auth + Firestore), loaded via
+# the gstatic CDN inside the HTML. There is no build step — Netlify just serves
+# the repo root. Deploy by connecting this repo (Git deploy) so .gitignore
+# controls what ships and the untracked internal dirs (ops/ ship/ source-designs/)
+# never reach the public site.
+
+[build]
+  publish = "."
+  command = ""
+
+# Sensible defaults for a site that includes auth + an ops dashboard.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# The ops dashboard is staff-only (gated on the Firebase account) — keep it out
+# of search indexes too.
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
