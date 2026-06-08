@@ -3,901 +3,540 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOOV Rotterdam</title>
+<title>MOOV — Student moving &amp; storage, Rotterdam</title>
+<meta name="description" content="Student moving and storage in Rotterdam. Flat student pricing, free boxes, cargo insured — by students, for students.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF3B1F'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='%23FAF8F2' text-anchor='middle'%3EM.%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Moves for Erasmus students in Rotterdam. No stress. No bad-back friends. No hidden fees.">
+<!-- Self-hosted fonts (Bricolage Grotesque + Inter + DM Sans). No Google hot-link,
+     so no visitor IP is sent to a third party before consent. -->
 <link rel="stylesheet" href="assets/css/fonts.css">
 <style>
-/* ── Tokens ── */
+/* ============================================================
+   MOOV — "Vermilion Wall" merged build.
+   Grounds stack as the layout: vermilion → oat → ink → vermilion.
+   ============================================================ */
 :root {
-  --red:      #FF3B1F;
-  --red-dark: #CC2E17;
-  --red-pale: rgba(255,59,31,0.08);
-  --ink:      #0a0a0a;
-  --ink-60:   rgba(10,10,10,0.6);
-  --ink-30:   rgba(10,10,10,0.3);
-  --ink-10:   rgba(10,10,10,0.1);
-  --oat:      #FAF8F2;
-  --oat-mid:  #F0EDE6;
-  --white:    #ffffff;
-  --font:     'DM Sans', sans-serif;
+  --verm: #FF3B1F;
+  --verm-deep: #EE2E0F;
+  --oat: #FAF8F2;
+  --oat-deep: #F0EDE6;
+  --ink: #141414;
+  --ink-soft: #1C1C1C;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --disp: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Inter", "DM Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body); font-weight: 500;
+  background: var(--oat); color: var(--ink);
+  line-height: 1.55; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+/* film grain — every field lit, never flat */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 999; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+::selection { background: var(--ink); color: var(--oat); }
+img { display: block; max-width: 100%; }
+
+/* ---------- micro-label ---------- */
+.micro {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
 }
 
-/* ── Reset ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; scroll-behavior: smooth; }
-body { font-family: var(--font); background: var(--oat); color: var(--ink); line-height: 1.5; overflow-x: hidden; }
+/* ---------- reveals (rise-and-fade) ---------- */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+/* clip-reveal for hero lines */
+.clip-line { display: block; overflow: hidden; }
+.clip-line > span { display: block; transform: translateY(110%); transition: transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+.loaded .clip-line > span { transform: none; }
 
-/* ── Shared ── */
-.label-tag {
-  display: inline-block; font-size: 9px; font-weight: 700;
-  letter-spacing: 0.22em; text-transform: uppercase; padding: 5px 10px;
+/* ---------- nav: floating pill ---------- */
+nav {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100;
+  display: flex; align-items: center; gap: 18px;
+  background: rgba(20,20,20,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 999px;
+  padding: 8px 8px 8px 18px;
+  opacity: 0; transform: translate(-50%, -16px); transition: opacity 0.7s var(--ease-soft) 0.9s, transform 0.7s var(--ease-soft) 0.9s;
 }
-.label-tag--ink { background: var(--ink); color: var(--oat); }
-.label-tag--red { background: var(--red); color: var(--oat); }
-.label-tag--oat { background: var(--oat); color: var(--ink); border: 1.5px solid var(--ink); }
+.loaded nav { opacity: 1; transform: translateX(-50%); }
+nav .wordmark { font-family: var(--disp); font-weight: 800; font-size: 17px; color: var(--oat); letter-spacing: -0.02em; text-decoration: none; }
+nav .wordmark em { font-style: normal; color: var(--verm); }
+.nav-cta {
+  font-family: var(--body); font-weight: 700; font-size: 13px; color: var(--oat); white-space: nowrap;
+  background: var(--verm); border-radius: 999px; padding: 9px 18px; text-decoration: none;
+  transition: transform 0.35s var(--ease);
+}
+.nav-cta:hover { transform: scale(1.05); }
+.nav-cta:active { transform: scale(0.95); }
 
-.hard-shadow { box-shadow: 5px 5px 0 var(--ink); }
+/* ---------- slabs ---------- */
+section { position: relative; }
+.slab-verm { background: radial-gradient(120% 90% at 50% -10%, var(--verm) 0%, var(--verm-deep) 100%); color: var(--oat); }
+.slab-oat  { background: var(--oat); color: var(--ink); }
+.slab-ink  { background: radial-gradient(130% 100% at 50% 0%, var(--ink-soft) 0%, #0E0E0E 100%); color: var(--oat); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
 
-.service-strip { display: flex; gap: 8px; }
-.icon-box {
-  flex: 1; border: 1.5px solid var(--ink); background: var(--oat);
-  padding: 10px 6px 8px; display: flex; flex-direction: column;
-  align-items: center; gap: 6px;
+/* ---------- HERO: wordmark-hero ---------- */
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 64px; }
+.hero .micro { color: rgba(250,248,242,0.7); padding: 0 22px; }
+.hero h1 {
+  font-family: var(--disp); font-weight: 800;
+  font-size: clamp(118px, 33vw, 480px);
+  line-height: 0.86; letter-spacing: -0.05em;
+  margin: 14px 0 0 -0.03em; padding-left: 22px;
+  white-space: nowrap;          /* bleeds off the right edge — intentional */
 }
-.icon-box svg { width: 22px; height: 22px; flex-shrink: 0; }
-.icon-box__label {
-  font-size: 8px; font-weight: 900; letter-spacing: 0.1em;
-  text-transform: uppercase; text-align: center; color: var(--ink); line-height: 1.3;
-}
-
-.badge-circle {
-  width: 86px; height: 86px; border-radius: 50%; border: 2.5px solid var(--ink);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 2px; transform: rotate(6deg); flex-shrink: 0; background: var(--oat);
-}
-.badge-circle__top  { font-size: 7px;  font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
-.badge-circle__main { font-size: 11px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
-.badge-circle__sub  { font-size: 7px;  font-weight: 700; letter-spacing: 0.1em;  text-transform: uppercase; color: rgba(10,10,10,0.45); }
-
-.star-shape {
-  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-  background: var(--red); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; padding-bottom: 12px;
-}
-
-/* ── Animations ── */
-@keyframes float   { 0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)} }
-@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-@keyframes blink   { 0%,100%{opacity:1}50%{opacity:0} }
-@keyframes shake   { 0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)} }
-
-.reveal { opacity:0; transform:translateY(12px); transition: opacity 220ms ease-out, transform 220ms ease-out; }
-.reveal.visible { opacity:1; transform:translateY(0); }
-
-.tw-cursor {
-  display:inline-block; width:3px; height:0.82em;
-  background:var(--oat); margin-left:3px; vertical-align:text-bottom;
-  animation: blink 0.65s step-end infinite;
-}
-.shake { animation: shake 320ms ease-in-out; }
-
-/* ── Header ── */
-.header {
-  position: sticky; top: 0; z-index: 50;
-  padding: 16px 48px;
-  display: flex; align-items: center; justify-content: space-between;
-  background: var(--red);
-  border-bottom: 1.5px solid rgba(250,248,242,0.12);
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-.header.scrolled { background: var(--oat); border-bottom-color: var(--ink); }
-.header-wordmark {
-  font-size: 22px; font-weight: 900; letter-spacing: -0.05em;
-  text-decoration: none; color: var(--oat); transition: color 0.25s ease;
-  display: inline-flex; align-items: center; min-width: 44px; min-height: 44px;
-}
-.header.scrolled .header-wordmark { color: var(--ink); }
-.header-label {
-  font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
-  color: rgba(250,248,242,0.5); transition: color 0.25s ease;
-}
-.header.scrolled .header-label { color: var(--ink-60); }
-.header-cta {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 14px; min-height: 36px; border-radius: 999px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-  color: var(--red); background: var(--oat); text-decoration: none;
-  border: 1.5px solid var(--oat); transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.header-cta:hover { background: transparent; color: var(--oat); }
-.header.scrolled .header-cta { background: var(--ink); color: var(--oat); border-color: var(--ink); }
-.header.scrolled .header-cta:hover { background: transparent; color: var(--ink); }
-
-/* ── Hero ── */
-.hero {
-  background: var(--red);
-  min-height: clamp(560px, 88vh, 820px);
-  display: grid; grid-template-columns: 1fr 1fr;
-  align-items: center; gap: 48px;
-  padding: 64px 64px 80px;
+.hero-foot { display: flex; flex-direction: column; gap: 26px; margin-top: clamp(34px, 6vh, 70px); padding: 0 22px; }
+.hero-tag { font-family: var(--disp); font-weight: 700; font-size: clamp(20px, 3.4vw, 30px); line-height: 1.25; letter-spacing: -0.02em; max-width: 560px; }
+.hero-tag .hl { color: var(--ink); }   /* the one highlighted phrase — ink on vermilion */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--body); font-weight: 700; font-size: 16px;
+  border: none; border-radius: 999px; padding: 17px 30px; cursor: pointer; text-decoration: none;
   position: relative; overflow: hidden;
+  transition: transform 0.35s var(--ease);
 }
-.hero-date-badge {
-  position: absolute; top: 32px; right: 48px;
-  width: 68px; height: 68px; border-radius: 50%;
-  border: 2px solid rgba(250,248,242,0.3);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+.btn:hover { transform: scale(1.04); }
+.btn:active { transform: scale(0.96); }
+.btn .arr { display: inline-block; transition: transform 0.35s var(--ease); }
+.btn:hover .arr { transform: translateX(5px); }
+.btn-ink { background: var(--ink); color: var(--oat); align-self: flex-start; }
+.btn-verm { background: var(--verm); color: var(--oat); }
+/* one-shot CTA sheen */
+.sheen::before {
+  content: ""; position: absolute; top: 0; left: -80%; width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: skewX(-20deg);
 }
-.hero-date-badge__month { font-size: 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250,248,242,0.55); }
-.hero-date-badge__year  { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: var(--oat); line-height: 1.1; }
+.loaded .sheen::before { animation: sheen 1.1s var(--ease) 1.6s 1 both; }
+@keyframes sheen { to { left: 130%; } }
+.hero-scroll { position: absolute; bottom: 22px; right: 22px; color: rgba(250,248,242,0.55); }
 
-.hero-kicker { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(250,248,242,0.5); margin-bottom: 18px; }
-
-.hero-wordmark {
-  font-size: clamp(64px, 8vw, 100px); font-weight: 900;
-  letter-spacing: -0.05em; line-height: 0.88; color: var(--oat); margin-bottom: 22px;
+/* ---------- services marquee (the banner under the hero) ---------- */
+.marquee { overflow: hidden; white-space: nowrap; user-select: none; }
+.marquee-track { display: inline-flex; gap: 0; animation: roll 22s linear infinite; will-change: transform; }
+@keyframes roll { to { transform: translateX(-50%); } }
+.svc-marquee { padding: 26px 0; border-bottom: 1px solid rgba(20,20,20,0.1); }
+.svc-marquee .marquee-track span {
+  font-family: var(--disp); font-weight: 800; font-size: clamp(26px, 5vw, 44px);
+  letter-spacing: -0.02em; padding-right: 28px;
 }
+.svc-marquee .marquee-track .tick { color: var(--verm); }
 
-.hero-subhead {
-  font-size: clamp(32px, 3.8vw, 52px); font-weight: 900;
-  letter-spacing: -0.03em; line-height: 0.95; color: var(--oat);
-  margin-bottom: 16px; min-height: 2.5em;
+/* ---------- services rows (hairline rows, no cards) ---------- */
+.services { padding: clamp(64px, 12vh, 130px) 0 clamp(48px, 8vh, 90px); }
+.svc-row { display: flex; flex-direction: column; gap: 8px; padding: 30px 0; border-top: 1px solid rgba(20,20,20,0.12); }
+.svc-row:last-child { border-bottom: 1px solid rgba(20,20,20,0.12); }
+.svc-row h3 { font-family: var(--disp); font-weight: 800; font-size: clamp(30px, 6vw, 54px); letter-spacing: -0.03em; line-height: 1; transition: transform 0.4s var(--ease), color 0.4s var(--ease); transform-origin: left center; }
+.svc-row:hover h3 { transform: scale(1.03); color: var(--verm); }
+.svc-row:active h3 { transform: scale(0.99); }
+.svc-row p { font-size: 15px; color: rgba(20,20,20,0.6); max-width: 480px; }
+.svc-row .micro { color: var(--verm); }
+
+/* ---------- CALCULATOR — the quiet clearing ---------- */
+.quote-sec { padding: clamp(40px, 8vh, 110px) 0 clamp(80px, 14vh, 150px); }
+.quote-head { margin-bottom: 36px; }
+.quote-head .micro { color: var(--verm); }
+.quote-head h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(34px, 7vw, 64px); letter-spacing: -0.03em; line-height: 1.02; margin-top: 12px; }
+.quote-head p { margin-top: 14px; color: rgba(20,20,20,0.6); font-size: 16px; max-width: 460px; }
+.calc {
+  background: linear-gradient(180deg, var(--oat-deep), #ECE8DF);
+  border-radius: 24px; padding: clamp(22px, 4vw, 40px);
+  display: flex; flex-direction: column; gap: 28px;
 }
-.hero-subhead em { font-style: italic; }
-
-.hero-body {
-  font-size: 15px; font-weight: 400; color: rgba(250,248,242,0.7);
-  line-height: 1.65; max-width: 340px; margin-bottom: 18px;
+.field { display: flex; flex-direction: column; gap: 10px; }
+.field .micro { color: rgba(20,20,20,0.55); }
+/* stepper — squish-press */
+.stepper { display: flex; align-items: center; gap: 18px; }
+.step-btn {
+  width: 52px; height: 52px; border-radius: 999px; border: none; cursor: pointer;
+  background: var(--ink); color: var(--oat); font-size: 22px; font-weight: 700; font-family: var(--body);
+  transition: transform 0.18s var(--ease); touch-action: manipulation;
 }
-
-.hero-trust-chip {
-  display: inline-block;
-  font-size: 9px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--oat); background: rgba(10,10,10,0.18);
-  border: 1.5px solid rgba(250,248,242,0.45);
-  padding: 6px 12px; border-radius: 999px;
-  margin-bottom: 18px;
-}
-
-.pill-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.pill-btn {
+.step-btn:hover { transform: scale(1.06); }
+.step-btn:active { transform: scaleY(0.88) scaleX(1.08); }
+.step-val { font-family: var(--mono); font-size: 30px; font-weight: 700; min-width: 56px; text-align: center; }
+.step-hint { font-size: 12px; color: rgba(20,20,20,0.4); }
+/* big-item pills */
+.addons { display: flex; flex-wrap: wrap; gap: 10px; }
+.addon { position: relative; }
+.addon input { position: absolute; opacity: 0; pointer-events: none; }
+.addon span {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 22px; min-height: 48px; border-radius: 999px;
-  font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
-  cursor: pointer; text-decoration: none; border: 2px solid var(--oat);
-  background: transparent; color: var(--oat);
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  font-weight: 600; font-size: 14px;
+  background: var(--oat); border: 1.5px solid rgba(20,20,20,0.1); border-radius: 999px;
+  padding: 11px 18px; cursor: pointer; user-select: none;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
 }
-.pill-btn:hover       { background: var(--oat); color: var(--red); }
-.pill-btn:focus-visible { outline: 2px solid var(--oat); outline-offset: 3px; }
-.pill-btn--solid      { background: var(--oat); color: var(--red); }
-.pill-btn--solid:hover{ background: var(--oat-mid); border-color: var(--oat-mid); color: var(--red); }
-.pill-btn--ghost      { background: transparent; color: rgba(250,248,242,0.85); border-color: rgba(250,248,242,0.45); font-size: 12px; padding: 10px 18px; min-height: 42px; }
-.pill-btn--ghost:hover{ background: rgba(250,248,242,0.1); color: var(--oat); border-color: var(--oat); }
-.pill-btn img         { width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
+.addon span:hover { transform: scale(1.05); }
+.addon span:active { transform: scale(0.95); }
+.addon input:checked + span { border-color: var(--verm); background: rgba(255,59,31,0.08); color: var(--verm); }
+.addon input:focus-visible + span { outline: 2px solid var(--verm); outline-offset: 2px; }
 
-.hero-mascot { display: flex; align-items: center; justify-content: center; }
-.mascot-img {
-  width: 100%; max-width: 400px;
-  animation: float 5s ease-in-out infinite;
-  filter: drop-shadow(6px 14px 28px rgba(0,0,0,0.18));
-  user-select: none; pointer-events: none;
+/* referral code field */
+.code-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#refcode {
+  font-family: var(--mono); font-weight: 700; font-size: 16px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink); background: var(--oat); border: 1px solid rgba(20,20,20,0.12); border-radius: 14px;
+  padding: 14px 16px; width: 200px; max-width: 100%; outline: none;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
+#refcode:focus { border-color: var(--verm); box-shadow: 0 0 0 4px rgba(255,59,31,0.14); }
+#refcode::placeholder { letter-spacing: 0.06em; font-weight: 500; color: rgba(20,20,20,0.3); }
+.code-status { font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.code-status.checking { color: rgba(20,20,20,0.45); }
+.code-status.ok { color: var(--verm); }
+.code-status.bad { color: rgba(20,20,20,0.5); }
 
-/* ── Form Section ── */
-.form-section {
-  background: var(--oat); border-bottom: 1.5px solid var(--ink); padding: 64px;
+/* tier output card */
+.tier-card {
+  border-radius: 18px; border: 1.5px solid rgba(20,20,20,0.12);
+  background: var(--oat); padding: 22px 22px 24px;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
 }
-.form-section-inner {
-  display: grid; grid-template-columns: 1fr 1.15fr;
-  gap: 56px; align-items: start; max-width: 920px;
+.tier-card .micro { color: rgba(20,20,20,0.5); }
+.tier-head { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
+.tier-head strong { font-family: var(--disp); font-weight: 800; font-size: clamp(44px, 9vw, 60px); letter-spacing: -0.03em; line-height: 1; }
+.tier-name {
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink); background: rgba(20,20,20,0.07); border-radius: 999px; padding: 5px 11px;
+  transition: color 0.3s var(--ease), background 0.3s var(--ease);
 }
-.form-section-copy { padding-top: 12px; }
-.form-section-hl {
-  font-size: clamp(38px, 4vw, 54px); font-weight: 900;
-  letter-spacing: -0.04em; line-height: 0.92; text-transform: uppercase;
-  color: var(--ink); margin-bottom: 14px; margin-top: 12px;
+.tier-reason { margin-top: 12px; font-size: 14px; color: rgba(20,20,20,0.62); }
+.tier-incl { list-style: none; margin: 16px 0 0; display: flex; flex-direction: column; gap: 7px; }
+.tier-incl li { font-size: 13.5px; color: rgba(20,20,20,0.7); padding-left: 18px; position: relative; }
+.tier-incl li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--verm); font-weight: 700; }
+.tier-ref {
+  margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(20,20,20,0.18);
+  font-size: 13px; font-weight: 600; color: rgba(20,20,20,0.7);
 }
-.form-section-sub { font-size: 14px; font-weight: 400; color: var(--ink-60); line-height: 1.65; max-width: 260px; }
+.tier-ref b { color: var(--verm); font-family: var(--mono); font-weight: 500; letter-spacing: 0.04em; }
+.tier-was { color: var(--verm); margin-top: 10px; font-size: 13px; font-weight: 600; }
+.tier-was:empty { display: none; }
+.tier-was s { color: rgba(20,20,20,0.4); text-decoration-thickness: 1.5px; }
+.tier-was b { font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; }
+.tier-card.is-premium { border-color: var(--verm); background: rgba(255,59,31,0.05); }
+.tier-card.is-premium .tier-name { color: var(--oat); background: var(--verm); }
+.bd-note { font-size: 12px; color: rgba(20,20,20,0.4); }
+/* booking inline expand (sprung accordion) */
+.book-btn { justify-content: center; width: 100%; font-size: 17px; }
+.booking { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
+.booking.open { grid-template-rows: 1fr; }
+.booking > div { overflow: hidden; }
+.booking form { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; }
+.booking input {
+  font-family: var(--body); font-weight: 600; font-size: 16px; color: var(--ink);
+  background: var(--oat); border: 1px solid rgba(20,20,20,0.12); border-radius: 14px;
+  padding: 14px 16px; width: 100%; appearance: none; -webkit-appearance: none; outline: none;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.booking input:focus { border-color: var(--verm); box-shadow: 0 0 0 4px rgba(255,59,31,0.14); }
+.booking .send { align-self: stretch; justify-content: center; }
+.book-consent { font-size: 11px; color: rgba(20,20,20,0.45); line-height: 1.5; }
+.book-consent a { color: rgba(20,20,20,0.7); }
+.confirm { display: none; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding-top: 26px; }
+.confirm.show { display: flex; }
+.confirm .check {
+  width: 64px; height: 64px; border-radius: 999px; background: var(--verm);
+  display: grid; place-items: center; color: var(--oat); font-size: 28px;
+  animation: pop 0.6s var(--ease) both;
+}
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.08); } to { transform: scale(1); opacity: 1; } }
+.confirm h4 { font-family: var(--disp); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+.confirm p { font-size: 14px; color: rgba(20,20,20,0.6); max-width: 360px; }
+.confirm .micro { color: var(--verm); }
 
-.form-card {
-  background: var(--oat); border: 1.5px solid var(--ink);
-  padding: 28px 28px 24px; transform: rotate(-1deg); position: relative;
-  box-shadow: 5px 5px 0 var(--ink);
-}
-.form-card-title { font-size: 8px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-30); margin-bottom: 22px; }
-.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
-.field-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; color: var(--ink-60); text-transform: uppercase; }
-.field-input {
-  font-family: var(--font); font-size: 14px; font-weight: 500;
-  color: var(--ink); background: var(--oat-mid); border: 1.5px solid var(--ink);
-  border-radius: 0; padding: 12px 14px; outline: none;
-  transition: border-color 0.15s; width: 100%; -webkit-appearance: none;
-}
-.field-input:focus { border-color: var(--red); outline: 2px solid var(--red); outline-offset: 2px; }
-.field-input::placeholder { color: var(--ink-30); font-weight: 400; }
+/* ---------- ON CAMPUS — flyers + live Instagram (oat slab) ---------- */
+.campus { padding: clamp(70px, 12vh, 140px) 0; }
+.campus .micro { color: var(--verm); }
+.campus h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(34px, 7vw, 64px); letter-spacing: -0.03em; line-height: 1.02; margin-top: 12px; }
+.campus p.lede { margin-top: 14px; color: rgba(20,20,20,0.6); font-size: 16px; max-width: 520px; }
+.campus-grid { margin-top: clamp(34px, 6vh, 60px); display: grid; gap: clamp(34px, 5vw, 56px); }
+.flyers { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+.flyer-card { border: 1px solid rgba(20,20,20,0.14); border-radius: 12px; overflow: hidden; background: var(--oat); }
+.flyers .flyer-card:nth-child(1) { transform: rotate(-1.5deg); }
+.flyers .flyer-card:nth-child(2) { transform: rotate(1.5deg); margin-top: 18px; }
+.flyer-card img { width: 200px; height: auto; }
+.flyer-cap { font-size: 14px; color: rgba(20,20,20,0.6); max-width: 320px; align-self: center; }
+.flyer-cap b { color: var(--ink); font-weight: 700; }
 
-.waitlist-count { font-size: 11px; font-weight: 400; color: var(--ink-30); text-align: center; margin-bottom: 12px; letter-spacing: 0.02em; }
-.waitlist-count strong { color: var(--ink); font-weight: 700; }
-
-.cta-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; min-height: 52px; background: var(--ink); color: var(--white);
-  font-family: var(--font); font-size: 12px; font-weight: 900;
-  letter-spacing: 0.12em; text-transform: uppercase; border: none; border-radius: 0;
-  cursor: pointer; transition: background 0.15s; margin-top: 4px;
-}
-.cta-btn:hover:not(:disabled) { background: var(--red); }
-.cta-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.cta-btn:disabled { background: var(--red); cursor: default; }
-.cta-btn.success  { background: var(--red); }
-
-.form-nav-row { display: flex; gap: 8px; margin-top: 4px; }
-.form-nav-row .cta-btn { margin-top: 0; }
-.cta-btn--back {
-  flex: 0 0 auto; width: auto; padding: 0 18px;
-  background: transparent; color: var(--ink);
-  border: 1.5px solid var(--ink);
-}
-.cta-btn--back:hover:not(:disabled) { background: var(--ink); color: var(--white); }
-.cta-btn--back:disabled { background: transparent; color: var(--ink-30); border-color: var(--ink-30); }
-.form-micro { font-size: 10px; font-weight: 400; color: var(--ink-30); text-align: center; margin-top: 8px; letter-spacing: 0.04em; }
-
-/* ── Tape ── */
-.tape-wrap { overflow: hidden; background: var(--ink); padding: 0; }
-.tape-track { display: flex; animation: marquee 22s linear infinite; width: max-content; }
-.tape-seg {
-  display: flex; align-items: center; padding: 13px 0;
-  font-size: 10px; font-weight: 900; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--oat); white-space: nowrap;
-}
-
-/* ── Urgency ── */
-.urgency-section { background: var(--red); border-bottom: 1.5px solid var(--ink); }
-.urgency-inner { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 32px; }
-.urgency-text  { font-size: 13px; font-weight: 700; color: var(--oat); letter-spacing: 0.02em; text-align: center; }
-.urgency-mark  { color: var(--ink); font-weight: 900; font-size: 16px; flex-shrink: 0; }
-.urgency-count { color: var(--ink); font-weight: 900; transition: color 0.15s; }
-.progress-bar-wrap { width: 100%; height: 4px; background: rgba(10,10,10,0.2); }
-.progress-bar-fill { height: 100%; width: 0%; background: var(--ink); transition: width 600ms ease-out; }
-
-/* ── Flyer Strip ── */
-.flyer-strip { background: var(--oat); border-bottom: 1.5px solid var(--ink); padding: 56px 64px; }
-.flyer-strip-inner {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 32px;
-}
-.flyer-col-flyers { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-.flyer-card { border: 1.5px solid var(--ink); overflow: hidden; flex-shrink: 0; box-shadow: 5px 5px 0 var(--ink); }
-.flyer-col-flyers .flyer-card:nth-child(1) { transform: rotate(-2deg); }
-.flyer-col-flyers .flyer-card:nth-child(2) { transform: rotate(1.5deg); margin-top: 20px; }
-.flyer-card img  { display: block; width: 190px; height: auto; }
-.flyer-caption {
-  font-size: 14px; font-weight: 400; color: var(--ink-60); line-height: 1.65;
-  max-width: 320px; width: 100%;
-}
-.flyer-caption strong { color: var(--ink); font-weight: 700; }
-
-/* Live IG tracker (sits beside flyers) */
-.flyer-col-insta { display: flex; flex-direction: column; gap: 14px; }
-.flyer-insta-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.flyer-insta-kicker {
-  font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-60);
-  display: inline-flex; align-items: center; gap: 8px;
-}
-.flyer-insta-dot {
-  width: 7px; height: 7px; border-radius: 999px; background: var(--red);
-  box-shadow: 0 0 0 0 rgba(255,59,31,0.7); animation: liveDot 1.6s infinite;
-}
-@keyframes liveDot {
-  0%   { box-shadow: 0 0 0 0   rgba(255,59,31,0.7); }
-  70%  { box-shadow: 0 0 0 8px rgba(255,59,31,0);   }
-  100% { box-shadow: 0 0 0 0   rgba(255,59,31,0);   }
-}
-.flyer-insta-handle {
-  font-size: 11px; font-weight: 700; color: var(--ink); text-decoration: none;
-  border-bottom: 1.5px solid var(--ink); padding-bottom: 1px;
-}
-.flyer-insta-handle:hover { color: var(--red); border-bottom-color: var(--red); }
-.flyer-insta-frame {
-  background: var(--white); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
-  padding: 14px; min-height: 320px; position: relative; overflow: hidden;
-}
-.flyer-insta-fallback {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 20px; gap: 8px; color: var(--ink-30);
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-}
-.flyer-insta-fallback small {
-  font-size: 10px; font-weight: 400; color: var(--ink-30); letter-spacing: 0; text-transform: none;
-  max-width: 220px; line-height: 1.5;
-}
+.ig-block { display: flex; flex-direction: column; gap: 16px; }
+.ig-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ig-kicker { display: inline-flex; align-items: center; gap: 8px; }
+.ig-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--verm); box-shadow: 0 0 0 0 rgba(255,59,31,0.7); animation: liveDot 1.6s infinite; }
+@keyframes liveDot { 0% { box-shadow: 0 0 0 0 rgba(255,59,31,0.7); } 70% { box-shadow: 0 0 0 8px rgba(255,59,31,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,31,0); } }
+.ig-handle { font-family: var(--body); font-weight: 700; font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--ink); padding-bottom: 1px; }
+.ig-handle:hover { color: var(--verm); border-bottom-color: var(--verm); }
+.ig-frame { background: var(--oat); border: 1px solid rgba(20,20,20,0.14); border-radius: 14px; padding: 16px; min-height: 320px; position: relative; overflow: hidden; }
+.ig-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 12px; }
+.ig-fallback strong { font-family: var(--disp); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); }
+.ig-fallback small { font-size: 12px; color: rgba(20,20,20,0.5); max-width: 240px; line-height: 1.5; }
 .ig-load-btn {
-  font-family: var(--font); font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--oat); background: var(--ink);
-  border: 1.5px solid var(--ink); padding: 10px 16px; cursor: pointer;
-  transition: background 0.15s;
+  font-family: var(--body); font-weight: 700; font-size: 14px; color: var(--oat); background: var(--ink);
+  border: none; border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: transform 0.3s var(--ease), background 0.25s var(--ease);
 }
-.ig-load-btn:hover { background: var(--red); }
+.ig-load-btn:hover { transform: scale(1.04); background: var(--verm); }
+.ig-qr { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid rgba(20,20,20,0.14); border-radius: 14px; background: var(--oat); }
+.ig-qr img.qr { width: 78px; height: 78px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.ig-qr .ig-qr-handle { font-family: var(--disp); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+.ig-qr .ig-qr-sub { font-size: 12px; color: rgba(20,20,20,0.55); margin-top: 2px; }
 
-/* ── Trust ── */
-.trust-section { background: var(--oat); border-bottom: 1.5px solid var(--ink); }
-.trust-inner {
-  padding: 56px 64px 64px; display: grid; grid-template-columns: 1fr 1fr;
-  gap: 64px; align-items: start;
-}
-.trust-frame {
-  background: var(--oat); border: 2px solid var(--ink); padding: 22px 22px 18px;
-  transform: rotate(-1.5deg); box-shadow: 5px 5px 0 var(--ink);
-}
-.trust-frame-hl { font-size: 68px; font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; color: var(--ink); }
-.trust-frame-stmt { margin-top: 14px; display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
-.trust-right { display: flex; flex-direction: column; gap: 20px; }
-.trust-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 8px; }
-.trust-tag::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--red); flex-shrink: 0; }
-.trust-statement { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
-.trust-byline { font-size: 13px; font-weight: 400; color: var(--ink-60); line-height: 1.6; }
-.deal-reminder { padding: 14px 16px; border: 1.5px dashed var(--ink); background: var(--red-pale); }
-.deal-reminder-label { font-size: 8px; font-weight: 700; letter-spacing: 0.22em; color: var(--ink-30); margin-bottom: 8px; text-transform: uppercase; }
-.deal-reminder-line { font-size: 13px; font-weight: 500; line-height: 1.65; color: var(--ink); }
-.deal-reminder-line::before { content: '→ '; color: var(--red); }
+/* ---------- WHY US — ink slab ---------- */
+.why { padding: clamp(80px, 14vh, 160px) 0; }
+.why .micro { color: rgba(250,248,242,0.5); }
+.why h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(38px, 8vw, 80px); letter-spacing: -0.035em; line-height: 1.0; margin-top: 14px; max-width: 760px; }
+.why h2 .hl { color: var(--verm); }   /* the one highlighted phrase */
+.why-rows { margin-top: clamp(44px, 7vh, 80px); }
+.why-row { display: flex; flex-direction: column; gap: 8px; padding: 28px 0; border-top: 1px solid rgba(250,248,242,0.1); }
+.why-row .micro { color: var(--verm); }
+.why-row h3 { font-family: var(--disp); font-weight: 800; font-size: clamp(24px, 4.4vw, 36px); letter-spacing: -0.02em; }
+.why-row p { font-size: 15px; color: rgba(250,248,242,0.55); max-width: 520px; }
 
-/* ── Instagram Section ── */
-.insta-section {
-  background: var(--ink); border-bottom: 1.5px solid var(--red);
-  padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+/* ---------- FAQ — oat slab, sprung accordion ---------- */
+.faq { padding: clamp(80px, 13vh, 150px) 0; }
+.faq h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(34px, 7vw, 64px); letter-spacing: -0.03em; margin-bottom: 8px; }
+.faq .micro { color: var(--verm); }
+.faq-list { margin-top: 34px; }
+.faq-item { border-top: 1px solid rgba(20,20,20,0.12); }
+.faq-item:last-child { border-bottom: 1px solid rgba(20,20,20,0.12); }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  background: none; border: none; cursor: pointer; text-align: left;
+  font-family: var(--disp); font-weight: 700; font-size: clamp(17px, 3vw, 22px); color: var(--ink); letter-spacing: -0.01em;
+  padding: 22px 0; transition: color 0.3s var(--ease);
 }
-.insta-kicker { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,59,31,0.7); display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.insta-kicker::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--red); flex-shrink: 0; }
-.insta-hl { font-size: clamp(40px, 5vw, 66px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.92; text-transform: uppercase; color: var(--oat); margin-bottom: 20px; }
-.insta-body { font-size: 14px; font-weight: 400; color: rgba(250,248,242,0.5); line-height: 1.65; max-width: 300px; margin-bottom: 28px; }
-.insta-follow-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 24px; min-height: 44px; border-radius: 999px;
-  background: var(--red); color: var(--oat);
-  font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
-  text-decoration: none; border: none; cursor: pointer; transition: background 0.15s;
-}
-.insta-follow-btn:hover { background: var(--red-dark); }
-.insta-follow-btn:focus-visible { outline: 2px solid var(--oat); outline-offset: 3px; }
-.insta-right { display: flex; flex-direction: column; gap: 0; }
-.insta-qr-card {
-  background: var(--oat); padding: 22px 24px;
-  display: flex; gap: 20px; align-items: center;
-  box-shadow: 5px 5px 0 var(--red); border: 1.5px solid rgba(250,248,242,0.1);
-}
-.insta-qr-card img.qr { width: 88px; height: 88px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--ink-10); }
-.insta-icon-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.insta-icon-img { width: 24px; height: 24px; object-fit: contain; border-radius: 4px; }
-.insta-handle { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-.insta-sub { font-size: 11px; font-weight: 400; color: var(--ink-60); margin-top: 3px; }
+.faq-q:hover { color: var(--verm); }
+.faq-q:active .chev { transform: scale(0.85); }
+.chev { color: var(--verm); font-size: 18px; transition: transform 0.45s var(--ease); flex-shrink: 0; }
+.faq-item.open .chev { transform: rotate(135deg); }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { padding: 0 36px 24px 0; font-size: 15px; color: rgba(20,20,20,0.6); max-width: 560px; }
 
-/* ── Second CTA ── */
-.second-cta {
-  background: var(--red); border-bottom: 1.5px solid var(--ink);
-  padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+/* ---------- FINAL — vermilion field + marquee footer ---------- */
+.final { padding: clamp(90px, 16vh, 180px) 0 0; overflow: hidden; }
+.final .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
+.final .micro { color: rgba(250,248,242,0.7); }
+.final h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(44px, 10vw, 110px); letter-spacing: -0.04em; line-height: 0.95; }
+.final .btn-ink:hover { transform: scale(1.05); }
+.foot-marquee { margin-top: clamp(70px, 11vh, 130px); padding: 26px 0; border-top: 1px solid rgba(250,248,242,0.25); }
+.foot-marquee .marquee-track { animation-duration: 26s; }
+.foot-marquee a {
+  font-family: var(--disp); font-weight: 700; font-size: clamp(20px, 3.6vw, 32px); letter-spacing: -0.01em;
+  color: var(--oat); text-decoration: none; padding-right: 26px;
+  transition: color 0.3s var(--ease);
 }
-.second-cta-hl { font-size: clamp(60px, 6.5vw, 86px); font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; color: var(--oat); }
-.second-cta-form { display: flex; flex-direction: column; gap: 12px; }
-.second-cta-input {
-  font-family: var(--font); font-size: 14px; font-weight: 500; color: var(--ink);
-  background: var(--oat); border: 1.5px solid var(--ink); border-radius: 0;
-  padding: 14px 16px; outline: none; width: 100%; -webkit-appearance: none;
-}
-.second-cta-input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
-.second-cta-input::placeholder { color: var(--ink-30); font-weight: 400; }
-.second-cta-btn {
-  width: 100%; min-height: 52px; background: var(--ink); color: var(--oat);
-  font-family: var(--font); font-size: 12px; font-weight: 900;
-  letter-spacing: 0.12em; text-transform: uppercase; border: none; border-radius: 0;
-  cursor: pointer; transition: background 0.15s; display: flex; align-items: center; justify-content: center;
-}
-.second-cta-btn:hover { background: rgba(10,10,10,0.75); }
-.second-cta-btn:focus-visible { outline: 2px solid var(--oat); outline-offset: 2px; }
-.second-cta-sub { font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,248,242,0.45); text-align: center; }
+.foot-marquee a:hover { color: var(--ink); }
+.foot-marquee .marquee:hover .marquee-track { animation-play-state: paused; }
+.foot-marquee .tick { color: var(--ink); padding-right: 26px; font-weight: 700; }
+.legal { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 22px 24px; color: rgba(250,248,242,0.5); }
+.legal a { color: rgba(250,248,242,0.7); text-decoration: none; }
+.legal a:hover { color: var(--oat); }
+.legal .legal-links { display: flex; gap: 16px; }
 
-/* ── Footer ── */
-.footer { background: var(--ink); padding: 28px 64px 24px; }
-.footer-top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-bottom: 20px; border-bottom: 0.5px solid rgba(250,248,242,0.1); margin-bottom: 16px;
+/* ---------- ≥768px ---------- */
+@media (min-width: 768px) {
+  .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .calc-inputs { display: flex; flex-direction: column; gap: 28px; }
+  .calc-right { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 18px; }
+  .svc-row { flex-direction: row; align-items: baseline; gap: 28px; }
+  .svc-row .micro { width: 70px; flex-shrink: 0; }
+  .svc-row h3 { width: 300px; flex-shrink: 0; }
+  .why-row { flex-direction: row; align-items: baseline; gap: 28px; }
+  .why-row .micro { width: 70px; flex-shrink: 0; }
+  .why-row h3 { width: 320px; flex-shrink: 0; }
+  .campus-grid { grid-template-columns: 1fr 1fr; align-items: start; }
 }
-.footer-left { display: flex; align-items: center; gap: 16px; }
-.footer-qr { width: 64px; height: 64px; object-fit: cover; border: 1px solid rgba(250,248,242,0.2); flex-shrink: 0; }
-.qr-url { font-size: 13px; font-weight: 700; color: var(--oat); }
-.qr-sub { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,248,242,0.35); margin-top: 3px; }
-.footer-brand { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: var(--oat); }
-.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.footer-copy { font-size: 11px; font-weight: 400; color: rgba(250,248,242,0.35); letter-spacing: 0.03em; }
-.footer-credits { display: flex; align-items: center; gap: 6px; }
-.built-by-label { font-size: 8px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250,248,242,0.3); }
-.footer-credits a { font-size: 11px; font-weight: 500; color: rgba(250,248,242,0.5); text-decoration: none; transition: color 0.15s; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; }
-.footer-credits a:hover { color: var(--red); text-decoration: underline; }
-.footer-credits .dot { color: rgba(250,248,242,0.25); font-size: 11px; }
-.footer-location { font-size: 11px; font-weight: 400; color: rgba(250,248,242,0.35); letter-spacing: 0.06em; text-transform: uppercase; }
-.footer-cols {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
-  padding: 4px 0 20px; border-bottom: 0.5px solid rgba(250,248,242,0.1); margin-bottom: 16px;
-}
-.footer-col { display: flex; flex-direction: column; gap: 9px; }
-.footer-col-h { font-size: 9px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250,248,242,0.35); margin-bottom: 3px; }
-.footer-col a, .footer-col span { font-size: 12px; font-weight: 500; color: rgba(250,248,242,0.6); text-decoration: none; transition: color 0.15s; }
-.footer-col a:hover { color: var(--red); }
-.footer-col span { color: rgba(250,248,242,0.4); }
-@media (max-width: 600px) { .footer-cols { grid-template-columns: 1fr 1fr; row-gap: 22px; } }
-
-/* ── Sticky CTA ── */
-.sticky-cta {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--ink); border-top: 1.5px solid var(--red);
-  padding: 14px 32px; display: flex; align-items: center; justify-content: center; gap: 24px;
-  z-index: 40; transform: translateY(100%); transition: transform 240ms ease-out;
-}
-.sticky-cta.visible { transform: translateY(0); }
-.sticky-cta-text { font-size: 13px; font-weight: 500; color: var(--white); letter-spacing: 0.02em; }
-.sticky-cta-redcount { color: var(--red); font-weight: 700; }
-.sticky-cta-btn {
-  background: var(--red); color: var(--white);
-  font-family: var(--font); font-size: 12px; font-weight: 900;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 9px 18px; min-height: 44px; border: none; border-radius: 0;
-  cursor: pointer; flex-shrink: 0; transition: background 0.15s;
-}
-.sticky-cta-btn:hover { background: var(--red-dark); }
-.sticky-cta-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
-
-/* ── Multi-step form ── */
-.form-progress-wrap { height: 3px; background: var(--oat-mid); margin-bottom: 14px; border: 1.5px solid var(--ink-30); }
-.form-progress-fill { height: 100%; background: var(--red); transition: width 250ms ease-out; }
-.form-step-count { font-size: 8px; font-weight: 700; letter-spacing: 0.18em; color: var(--ink-30); text-transform: uppercase; margin-bottom: 14px; }
-.form-disq-text { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
-.form-disq-sub  { font-size: 12px; font-weight: 400; color: var(--ink-60); margin-bottom: 8px; }
-.radio-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
-.radio-option {
-  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
-  border: 1.5px solid var(--ink-30); cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
-}
-.radio-option:hover   { border-color: var(--ink); background: var(--oat-mid); }
-.radio-option.selected{ border-color: var(--ink); background: var(--oat-mid); box-shadow: 3px 3px 0 var(--ink); }
-.radio-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-.radio-label { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
-.radio-sub   { display: block; font-size: 10px; font-weight: 400; color: var(--ink-60); margin-top: 2px; }
-
-.coming-soon-wrap { position: relative; }
-.coming-soon-wrap .radio-option {
-  filter: blur(1.5px);
-  pointer-events: none;
-  user-select: none;
-}
-.coming-soon-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(250,248,242,0.72);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  z-index: 1;
-  pointer-events: none;
-}
-.coming-soon-brand {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  color: var(--red);
-  line-height: 1;
-}
-.coming-soon-label {
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-/* ── Checkbox group (big items) ── */
-.checkbox-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
-.check-option {
-  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-  border: 1.5px solid var(--ink-30); cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
-  position: relative;
-}
-.check-option:hover    { border-color: var(--ink); background: var(--oat-mid); }
-.check-option.selected { border-color: var(--ink); background: var(--oat-mid); box-shadow: 3px 3px 0 var(--ink); }
-.check-option input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-.check-option .check-box {
-  width: 14px; height: 14px; border: 1.5px solid var(--ink); flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--oat);
-}
-.check-option.selected .check-box::after {
-  content: '✓'; font-size: 11px; font-weight: 900; color: var(--ink); line-height: 1;
-}
-.check-label { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
-
-/* ── Tier preview (live in Step 2) ── */
-.tier-preview {
-  margin: 4px 0 14px; padding: 12px 14px;
-  border: 1.5px dashed var(--ink-30); background: var(--oat-mid);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  transition: border-color 0.15s, background 0.15s;
-}
-.tier-preview.is-base    { border-color: var(--ink); border-style: solid; }
-.tier-preview.is-premium { border-color: var(--red); border-style: solid; background: var(--red-pale); }
-.tier-preview-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); }
-.tier-preview-value { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; color: var(--ink); }
-.tier-preview-value .tier-amount { font-weight: 900; }
-.tier-preview-value .tier-reason { display: block; font-size: 9px; font-weight: 600; color: var(--ink-60); letter-spacing: 0; text-transform: none; margin-top: 2px; }
-.tier-preview.is-premium .tier-preview-value { color: var(--red); }
-
-/* ── Pricing section ── */
-.pricing-section {
-  padding: 64px 80px; background: var(--oat); border-top: 1.5px solid var(--ink);
-}
-.pricing-inner { max-width: 920px; margin: 0 auto; }
-.pricing-heading {
-  font-size: clamp(36px, 6vw, 56px); font-weight: 900; letter-spacing: -0.03em;
-  color: var(--ink); line-height: 1; margin-bottom: 10px;
-}
-.pricing-sub {
-  font-size: 14px; font-weight: 400; color: var(--ink-60); line-height: 1.5;
-  max-width: 540px; margin-bottom: 32px;
-}
-.pricing-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px; }
-.pricing-card-badge {
-  position: absolute; top: -12px; left: 18px;
-  background: var(--red); color: var(--oat);
-  font-size: 9px; font-weight: 900; letter-spacing: 0.22em;
-  padding: 5px 9px; text-transform: uppercase;
-}
-.pricing-card {
-  background: var(--oat-mid); border: 1.5px solid var(--ink); padding: 24px 22px;
-  box-shadow: 5px 5px 0 var(--ink); display: flex; flex-direction: column; gap: 12px;
-}
-.pricing-card--premium { background: var(--red-pale); border-color: var(--red); box-shadow: 5px 5px 0 var(--red); position: relative; }
-.pricing-card-tag {
-  font-size: 9px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-60);
-}
-.pricing-card--premium .pricing-card-tag { color: var(--red); }
-.pricing-card-price {
-  font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--ink);
-}
-.pricing-card--premium .pricing-card-price { color: var(--red); }
-.pricing-card-desc { font-size: 13px; font-weight: 700; color: var(--ink); }
-.pricing-card-includes { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 5px; }
-.pricing-card-includes li { font-size: 12px; font-weight: 400; color: var(--ink-60); line-height: 1.4; padding-left: 14px; position: relative; }
-.pricing-card-includes li::before { content: '·'; position: absolute; left: 4px; top: -2px; font-weight: 900; color: var(--ink); }
-.pricing-card-includes li strong { color: var(--ink); font-weight: 700; }
-.pricing-fineprint {
-  font-size: 11px; font-weight: 400; color: var(--ink-60); line-height: 1.5; margin-top: 4px;
-}
-
-/* ── Custom Calendar ── */
-.cal-trigger {
-  display: flex; align-items: center; justify-content: space-between;
-  font-family: var(--font); font-size: 14px; font-weight: 500;
-  color: var(--ink); background: var(--oat-mid); border: 1.5px solid var(--ink);
-  border-radius: 0; padding: 12px 14px; outline: none; cursor: pointer;
-  width: 100%; text-align: left; transition: border-color 0.15s;
-}
-.cal-trigger:focus-visible { border-color: var(--red); outline: 2px solid var(--red); outline-offset: 2px; }
-.cal-trigger[aria-expanded="true"] { border-color: var(--red); }
-.cal-trigger-text { transition: color 0.12s; }
-.cal-trigger-text.empty { color: var(--ink-30); font-weight: 400; }
-.cal-trigger-text.filled { color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
-.cal-trigger-icon { flex-shrink: 0; transition: transform 0.2s ease; }
-.cal-trigger[aria-expanded="true"] .cal-trigger-icon { transform: rotate(180deg); }
-
-.cal-popup {
-  background: var(--oat); border: 1.5px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink); padding: 16px; margin-top: 4px;
-  display: none; position: relative;
-}
-.cal-popup.open { display: block; }
-
-.cal-header {
-  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
-}
-.cal-month-label {
-  font-size: 11px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
-}
-.cal-nav { display: flex; gap: 2px; }
-.cal-nav-btn {
-  width: 30px; height: 30px; border: 1.5px solid var(--ink); background: transparent;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  border-radius: 0; padding: 0; flex-shrink: 0; transition: background 0.12s;
-}
-.cal-nav-btn:hover { background: var(--ink); }
-.cal-nav-btn:hover svg { stroke: var(--oat); }
-.cal-nav-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.cal-nav-btn svg { width: 12px; height: 12px; stroke: var(--ink); fill: none; stroke-linecap: square; stroke-width: 2.5; transition: stroke 0.12s; }
-
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
-.cal-day-hdr {
-  font-size: 7px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--ink-30); text-align: center; padding: 2px 0 8px;
-}
-.cal-day-btn {
-  aspect-ratio: 1; width: 100%; border: 1.5px solid transparent; background: transparent;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  font-family: var(--font); font-size: 11px; font-weight: 500; color: var(--ink);
-  position: relative; transition: background 0.1s, border-color 0.1s, color 0.1s;
-  border-radius: 0; padding: 0;
-}
-.cal-day-btn:hover:not(:disabled) { background: var(--oat-mid); border-color: var(--ink-30); }
-.cal-day-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; z-index: 1; position: relative; }
-.cal-day-btn.other-month { color: var(--ink-30); }
-.cal-day-btn.today { border-color: var(--red) !important; color: var(--red); font-weight: 700; }
-.cal-day-btn.selected { background: var(--ink) !important; color: var(--oat) !important; border-color: var(--ink) !important; font-weight: 900; }
-.cal-day-btn.hot { background: var(--red-pale); }
-.cal-day-btn.hot::after {
-  content: ''; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
-  width: 3px; height: 3px; border-radius: 50%; background: var(--red);
-}
-.cal-day-btn.hot:hover:not(:disabled) { background: rgba(255,59,31,0.15); }
-.cal-day-btn.hot.selected::after { background: var(--oat); }
-.cal-day-btn:disabled { opacity: 0.25; cursor: not-allowed; pointer-events: none; }
-
-.cal-badge {
-  margin-top: 10px; padding: 5px 8px; background: var(--red); color: var(--oat);
-  font-size: 7px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase;
-  text-align: center; display: none;
-}
-.cal-badge.show { display: block; }
-
-@keyframes calSlideNext { from{opacity:0;transform:translateX(10px)} to{opacity:1;transform:translateX(0)} }
-@keyframes calSlidePrev { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
-.cal-grid.anim-next { animation: calSlideNext 0.16s ease-out both; }
-.cal-grid.anim-prev { animation: calSlidePrev 0.16s ease-out both; }
-
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  .header       { padding: 14px 32px; }
-  .hero         { padding: 48px; gap: 32px; }
-  .form-section { padding: 48px; }
-  .pricing-section { padding: 48px; }
-  .flyer-strip  { padding: 48px; }
-  .trust-inner  { padding: 40px 48px 56px; gap: 40px; }
-  .insta-section{ padding: 48px; gap: 40px; }
-  .second-cta   { padding: 48px; gap: 40px; }
-  .footer       { padding: 24px 48px 20px; }
-}
-@media (min-width: 769px) and (max-width: 1180px) {
-  .hero         { min-height: 640px; padding: 56px 48px 64px; gap: 36px; }
-  .mascot-img   { max-width: 320px; }
-  .hero-body    { max-width: 380px; }
-}
-@media (max-width: 768px) {
-  .hero               { grid-template-columns: 1fr; min-height: unset; }
-  .hero-mascot        { order: -1; }
-  .mascot-img         { max-width: 260px; }
-  .form-section-inner { grid-template-columns: 1fr; }
-  .form-section-copy  { display: none; }
-  .trust-inner        { grid-template-columns: 1fr; }
-  .insta-section      { grid-template-columns: 1fr; }
-  .second-cta         { grid-template-columns: 1fr; }
-  .flyer-strip-inner  { grid-template-columns: 1fr; gap: 40px; }
-}
-@media (max-width: 640px) {
-  .header       { padding: 12px 20px; }
-  .header-cta    { display: none; }
-  .hero         { padding: 32px 20px 48px; gap: 24px; }
-  .hero-wordmark{ font-size: clamp(56px, 14vw, 80px); }
-  .hero-subhead { font-size: clamp(26px, 8vw, 40px); }
-  .hero-date-badge { top: 14px; right: 20px; width: 56px; height: 56px; }
-  .hero-date-badge__year { font-size: 13px; }
-  .hero-mascot  { display: none; }
-  .form-section { padding: 32px 20px; }
-  .form-card    { transform: none; padding: 22px 16px 18px; }
-  .flyer-strip  { padding: 32px 20px; }
-  .flyer-col-flyers {
-    flex-direction: row; justify-content: center; align-items: flex-start;
-    gap: 0;
-  }
+@media (max-width: 767px) {
+  .calc-grid { display: flex; flex-direction: column; gap: 28px; }
+  .calc-inputs { display: flex; flex-direction: column; gap: 26px; }
+  .calc-right { display: flex; flex-direction: column; gap: 18px; }
   .flyer-card img { width: 150px; }
-  .flyer-col-flyers .flyer-card:nth-child(1) { transform: rotate(-4deg); z-index: 1; }
-  .flyer-col-flyers .flyer-card:nth-child(2) {
-    transform: rotate(3deg); margin-top: 28px; margin-left: -42px; z-index: 2;
-  }
-  .flyer-caption {
-    flex-basis: 100%; width: 100%; text-align: center;
-    margin-top: 28px; max-width: 320px;
-  }
-  .flyer-insta-frame { min-height: 280px; }
-  .trust-inner  { padding: 32px 20px 40px; }
-  .trust-frame  { transform: none; }
-  .trust-frame-hl { font-size: 52px; }
-  .insta-section{ padding: 32px 20px; }
-  .insta-qr-card{ flex-direction: column; align-items: flex-start; }
-  .second-cta   { padding: 32px 20px; }
-  .second-cta-hl{ font-size: clamp(52px, 14vw, 70px); }
-  .footer       { padding: 20px; }
-  .footer-top   { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .footer-bottom{ flex-direction: column; align-items: flex-start; gap: 10px; }
-  .sticky-cta   { padding: 12px 16px; gap: 12px; }
-  .sticky-cta-text { font-size: 12px; }
-
-  /* iOS Safari auto-zooms inputs <16px on focus — bump to 16px on mobile */
-  .field-input, .second-cta-input, .cal-trigger { font-size: 16px; }
-
-  /* 44px+ tap targets for wizard radio + check options */
-  .radio-option, .check-option { min-height: 48px; padding: 12px 14px; }
-  .checkbox-group { grid-template-columns: 1fr; }
-
-  /* Pricing section mobile */
-  .pricing-section { padding: 40px 20px; }
-  .pricing-cards   { grid-template-columns: 1fr; gap: 14px; }
-  .pricing-card-price { font-size: 44px; }
-
-  /* Calendar tap targets: enlarge nav + day cells for thumb use */
-  .cal-popup   { padding: 12px 8px; }
-  .cal-nav-btn { width: 40px; height: 40px; }
-  .cal-day-btn { aspect-ratio: auto; min-height: 40px; font-size: 13px; }
-
-  /* Leave room at page bottom for fixed sticky CTA so it never covers content */
-  body { padding-bottom: 76px; }
 }
 
-/* ── Reduced motion ── */
+/* ---------- reduced motion: first-class branch ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  .reveal { opacity: 1 !important; transform: none !important; }
-  .progress-bar-fill { width: 38% !important; }
+  html { scroll-behavior: auto; }
+  .reveal, .clip-line > span, nav { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .marquee-track { animation: none !important; }
+  .sheen::before { animation: none !important; }
+  .confirm .check { animation: none !important; }
+  .ig-dot { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </style>
 </head>
 <body>
 
-<!-- ══ HEADER ════════════════════════════════════════════════════════ -->
-<header class="header" id="main-header" role="banner">
-  <a class="header-wordmark" href="javascript:window.location.reload()" aria-label="MOOV Rotterdam — home">M.</a>
-  <span class="header-label">Rotterdam — Student Moving</span>
-  <a class="header-cta" href="signup.html" aria-label="Claim your spot">Claim your spot</a>
-</header>
+<nav>
+  <a class="wordmark" href="#top">MOOV<em>.</em></a>
+  <a class="nav-cta" href="#quote">Get quote</a>
+</nav>
 
-<!-- ══ HERO ══════════════════════════════════════════════════════════ -->
-<section class="hero" id="hero-section" aria-labelledby="hero-headline">
-
-  <div class="hero-date-badge" aria-hidden="true">
-    <span class="hero-date-badge__month" style="line-height:1.4;text-align:center;">MOVING<br>SEASON</span>
-    <span class="hero-date-badge__year">'26</span>
+<!-- ============ HERO · vermilion field · wordmark-hero ============ -->
+<section class="slab-verm hero" id="top">
+  <span class="micro clip-line"><span>Rotterdam — student moving &amp; storage</span></span>
+  <h1 class="clip-line" aria-label="MOOV."><span style="--d:0.1s">MOOV.</span></h1>
+  <div class="hero-foot">
+    <p class="hero-tag clip-line"><span style="--d:0.25s">No rental vans. No begging friends. <span class="hl">Students who move students.</span></span></p>
+    <a class="btn btn-ink sheen reveal" href="#quote" style="--d:0.45s">Get instant quote <span class="arr">→</span></a>
   </div>
-
-  <div class="hero-copy">
-    <p class="hero-kicker">Rotterdam — Student Moving</p>
-    <div class="hero-wordmark" aria-hidden="true">moov.</div>
-    <h1 class="hero-subhead" id="hero-headline" aria-label="first move out? we handle it.">
-      first move out?<br><em>we handle it.</em>
-    </h1>
-    <p class="hero-trust-chip" aria-label="Trust facts">47 moves · zero breakages · cargo insured</p>
-    <p class="hero-body">Mom can stop worrying. Fixed price. Insured. Student crew that's done 47 moves.</p>
-    <div class="pill-group">
-      <a class="pill-btn pill-btn--solid" href="signup.html">
-        Claim your spot →
-      </a>
-      <a class="pill-btn pill-btn--ghost" href="login.html" style="font-size:11px;">
-        log in
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-mascot">
-    <img class="mascot-img"
-         src="assets/mascots/mascot1-nobg.png"
-         alt="MOOV Rotterdam mascot — a winking cardboard box on a hand truck, ready to move your stuff"
-         loading="eager">
-  </div>
-
+  <span class="micro hero-scroll">Scroll ↓</span>
 </section>
 
-<!-- ══ TAPE ══════════════════════════════════════════════════════════ -->
-<div class="tape-wrap" aria-hidden="true">
-  <div class="tape-track">
-    <div class="tape-seg">⚡&nbsp; SLOTS FILLING FAST &nbsp;·&nbsp; YOUR MOVE. OUR JOB. &nbsp;·&nbsp; STUDENT-RUN ROTTERDAM &nbsp;·&nbsp; REFER A FRIEND — BOTH SAVE €10 &nbsp;·&nbsp; WE KNOW YOUR BUILDING &nbsp;·&nbsp;</div>
-    <div class="tape-seg" aria-hidden="true">⚡&nbsp; SLOTS FILLING FAST &nbsp;·&nbsp; YOUR MOVE. OUR JOB. &nbsp;·&nbsp; STUDENT-RUN ROTTERDAM &nbsp;·&nbsp; REFER A FRIEND — BOTH SAVE €10 &nbsp;·&nbsp; WE KNOW YOUR BUILDING &nbsp;·&nbsp;</div>
-    <div class="tape-seg" aria-hidden="true">⚡&nbsp; SLOTS FILLING FAST &nbsp;·&nbsp; YOUR MOVE. OUR JOB. &nbsp;·&nbsp; STUDENT-RUN ROTTERDAM &nbsp;·&nbsp; REFER A FRIEND — BOTH SAVE €10 &nbsp;·&nbsp; WE KNOW YOUR BUILDING &nbsp;·&nbsp;</div>
-    <div class="tape-seg" aria-hidden="true">⚡&nbsp; SLOTS FILLING FAST &nbsp;·&nbsp; YOUR MOVE. OUR JOB. &nbsp;·&nbsp; STUDENT-RUN ROTTERDAM &nbsp;·&nbsp; REFER A FRIEND — BOTH SAVE €10 &nbsp;·&nbsp; WE KNOW YOUR BUILDING &nbsp;·&nbsp;</div>
+<!-- ============ OAT slab · services + calculator ============ -->
+<section class="slab-oat">
+  <div class="svc-marquee marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>MOVING</span><span class="tick">✦</span><span>STORAGE</span><span class="tick">✦</span><span>BOX&nbsp;DELIVERY</span><span class="tick">✦</span>
+      <span>MOVING</span><span class="tick">✦</span><span>STORAGE</span><span class="tick">✦</span><span>BOX&nbsp;DELIVERY</span><span class="tick">✦</span>
+    </div>
   </div>
-</div>
 
-<!-- ══ URGENCY ════════════════════════════════════════════════════════ -->
-<div class="urgency-section" role="alert" aria-label="Referral offer">
-  <div class="urgency-inner">
-    <span class="urgency-mark" aria-hidden="true">★</span>
-    <p class="urgency-text">
-      refer a friend — both of you get <strong>€10 off</strong> your booking.
-    </p>
+  <div class="wrap services">
+    <div class="svc-row reveal">
+      <span class="micro">01</span>
+      <h3>Moving</h3>
+      <p>Room to room, door to door. Two movers carry, you point. Most student moves take under two hours.</p>
+    </div>
+    <div class="svc-row reveal" style="--d:0.08s">
+      <span class="micro">02</span>
+      <h3>Storage</h3>
+      <p>Going home for summer? Your stuff sleeps at ours and comes back when you do. Ask us for a storage quote.</p>
+    </div>
+    <div class="svc-row reveal" style="--d:0.16s">
+      <span class="micro">03</span>
+      <h3>Box delivery</h3>
+      <p>Free moving boxes delivered flat to your door two days before, picked up after. Tape included, obviously.</p>
+    </div>
   </div>
-</div>
 
-<!-- ══ SIGNUP TEASER ═══════════════════════════════════════════════════ -->
-<section class="form-section" id="book" aria-labelledby="form-section-heading">
-  <div class="form-section-inner" style="grid-template-columns: 1fr; max-width: 720px; gap: 24px;">
-    <div class="form-section-copy reveal" data-delay="0" style="display:block;">
-      <span class="label-tag label-tag--red" style="transform:rotate(-2deg);display:inline-block;">Claim your slot</span>
-      <h2 class="form-section-hl" id="form-section-heading">two minutes.<br>then you're in.</h2>
-      <p class="form-section-sub" style="max-width:520px;">create your account, pick a date on the calendar, done. june 13 onwards — earlier is fully booked.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
-        <a class="pill-btn pill-btn--ghost" href="signup.html" style="background:var(--ink);color:var(--oat);border-color:var(--ink);">
-          create account →
-        </a>
-        <a class="pill-btn pill-btn--ghost" href="login.html" style="color:var(--ink);border-color:var(--ink);">
-          log in
-        </a>
+  <div class="wrap quote-sec" id="quote">
+    <div class="quote-head reveal">
+      <span class="micro">Instant quote — no email required</span>
+      <h2>Know the price before you commit.</h2>
+      <p>Two flat tiers, all-in. Tell us how much you're moving and you'll see exactly what you pay — no callout fees, no surprises at the door.</p>
+    </div>
+
+    <div class="calc reveal" style="--d:0.1s">
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="field">
+            <span class="micro">How many boxes?</span>
+            <div class="stepper">
+              <button class="step-btn" id="minus" aria-label="Fewer boxes" type="button">−</button>
+              <span class="step-val" id="boxval">8</span>
+              <button class="step-btn" id="plus" aria-label="More boxes" type="button">+</button>
+            </div>
+            <span class="step-hint">Up to 10 boxes stays on the Base tier.</span>
+          </div>
+          <div class="field">
+            <span class="micro">Any big items?</span>
+            <div class="addons">
+              <label class="addon"><input type="checkbox" class="big" data-name="Bed"><span>Bed</span></label>
+              <label class="addon"><input type="checkbox" class="big" data-name="Desk"><span>Desk</span></label>
+              <label class="addon"><input type="checkbox" class="big" data-name="Sofa"><span>Sofa</span></label>
+              <label class="addon"><input type="checkbox" class="big" data-name="Wardrobe"><span>Wardrobe</span></label>
+              <label class="addon"><input type="checkbox" class="big" data-name="Fridge"><span>Fridge</span></label>
+              <label class="addon"><input type="checkbox" class="big" data-name="Washer"><span>Washer</span></label>
+            </div>
+            <span class="step-hint">Any big item bumps you to Premium — blankets &amp; straps included.</span>
+          </div>
+          <div class="field">
+            <span class="micro">Got a friend's code? — you both save €10</span>
+            <div class="code-row">
+              <input type="text" id="refcode" placeholder="6-letter code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend's referral code">
+              <span class="code-status" id="codestatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-right">
+          <div class="tier-card" id="tiercard" aria-live="polite">
+            <span class="micro">Your price — flat, all in</span>
+            <div class="tier-head">
+              <strong id="total">€115</strong>
+              <span class="tier-name" id="tiername">Base</span>
+            </div>
+            <p class="tier-was" id="tierwas"></p>
+            <p class="tier-reason" id="tierreason">Up to 10 boxes, nothing bulky.</p>
+            <ul class="tier-incl" id="tierincl"></ul>
+            <p class="tier-ref" id="tierref"></p>
+          </div>
+          <p class="bd-note">Price holds for any move inside Rotterdam. Free boxes 2 days before · cargo insured.</p>
+          <button class="btn btn-verm book-btn" id="book" type="button">Book this move <span class="arr">→</span></button>
+
+          <div class="booking" id="booking">
+            <div>
+              <form id="bookform" novalidate>
+                <input type="text" id="bname" placeholder="Your name" autocomplete="name" required>
+                <input type="email" id="bemail" placeholder="Email" autocomplete="email" required>
+                <input type="tel" id="bphone" placeholder="Phone (we'll text, not call)" autocomplete="tel" required>
+                <input type="date" id="bdate" aria-label="Preferred move date">
+                <button class="btn btn-ink send" type="submit">Send booking request <span class="arr">→</span></button>
+                <p class="book-consent">By sending this you agree we can contact you about your move. See our <a href="privacy.html">privacy policy</a>.</p>
+              </form>
+              <div class="confirm" id="confirm">
+                <div class="check">✓</div>
+                <h4>Request sent.</h4>
+                <p id="confirm-sum"></p>
+                <span class="micro">We'll text you to confirm — usually within the hour</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ PRICING ═══════════════════════════════════════════════════════ -->
-<section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
-  <div class="pricing-inner">
-    <h2 class="pricing-heading" id="pricing-heading">straight pricing.</h2>
-    <p class="pricing-sub">no quote engine, no "starting from." fill the form — we read every submission and reply with a firm quote within 12h.</p>
+<!-- ============ OAT slab · on campus (flyers + live Instagram) ============ -->
+<section class="slab-oat">
+  <div class="wrap campus">
+    <span class="micro reveal">Seen on campus</span>
+    <h2 class="reveal" style="--d:0.06s">You've probably seen us already.</h2>
+    <p class="lede reveal" style="--d:0.12s">Flyers up in Xior, The Social Hub &amp; Hatta — and the real moves go up on Instagram, zero filters.</p>
 
-    <div class="pricing-cards">
-      <div class="pricing-card pricing-card--base">
-        <div class="pricing-card-tag">BASE</div>
-        <div class="pricing-card-price">€115</div>
-        <div class="pricing-card-desc">up to 10 boxes, no big items</div>
-        <ul class="pricing-card-includes">
-          <li>2 movers, pickup → drop-off</li>
-          <li>fixed price, no surprise fees</li>
-          <li><strong>free moving boxes delivered 2 days before</strong></li>
-          <li>cargo insured</li>
-        </ul>
+    <div class="campus-grid">
+      <div class="flyers reveal" style="--d:0.16s">
+        <div class="flyer-card">
+          <img src="assets/flyers/flyer-v4c.png" alt="MOOV Rotterdam flyer — Finals are over. The move isn't." loading="lazy">
+        </div>
+        <div class="flyer-card">
+          <img src="assets/flyers/flyer-v4d.png" alt="MOOV Rotterdam flyer — Moving out? Your move. Our job." loading="lazy">
+        </div>
+        <p class="flyer-cap">Spotted in the hallways of <b>Xior, The Social Hub &amp; Hatta</b> — if you've seen us on your floor, you know what it's about.</p>
       </div>
 
-      <div class="pricing-card pricing-card--premium">
-        <div class="pricing-card-badge">most popular</div>
-        <div class="pricing-card-tag">PREMIUM</div>
-        <div class="pricing-card-price">€165</div>
-        <div class="pricing-card-desc">&gt;10 boxes OR any big item (bed, desk, sofa, wardrobe, fridge, washer)</div>
-        <ul class="pricing-card-includes">
-          <li>2 movers, pickup → drop-off</li>
-          <li>furniture blankets + straps included</li>
-          <li><strong>free moving boxes delivered 2 days before</strong></li>
-          <li>cargo insured</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FLYER STRIP ════════════════════════════════════════════════════ -->
-<section class="flyer-strip" aria-labelledby="flyer-label">
-  <span class="label-tag label-tag--ink" id="flyer-label" style="transform:rotate(-2deg);display:inline-block;">SEEN ON CAMPUS</span>
-  <div class="flyer-strip-inner">
-    <div class="flyer-col-flyers">
-      <div class="flyer-card reveal" data-delay="0">
-        <img src="assets/flyers/flyer-v4c.png" alt="MOOV Rotterdam flyer — Finals are over. The move isn't." loading="lazy">
-      </div>
-      <div class="flyer-card reveal" data-delay="80">
-        <img src="assets/flyers/flyer-v4d.png" alt="MOOV Rotterdam flyer — Moving to Canvas? Your move. Our job." loading="lazy">
-      </div>
-      <p class="flyer-caption reveal" data-delay="140">
-        spotted in the hallways of <strong>Xior, The Social Hub &amp; Hatta</strong> —
-        if you've seen us on your floor, you know what it's about.
-      </p>
-    </div>
-
-    <div class="flyer-col-insta reveal" data-delay="160">
-      <div class="flyer-insta-head">
-        <span class="flyer-insta-kicker"><span class="flyer-insta-dot" aria-hidden="true"></span>live on instagram</span>
-        <a class="flyer-insta-handle" href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam →</a>
-      </div>
-      <div class="flyer-insta-frame" id="ig-feed-frame" aria-label="Latest MOOV Rotterdam Instagram posts">
-        <div class="flyer-insta-fallback" id="ig-consent">
-          <strong style="color:var(--ink);font-size:12px;letter-spacing:0.04em;">live instagram feed</strong>
-          <small>this pulls posts from Instagram via Behold, which connects to their servers and may set cookies. tap to load it.</small>
-          <button type="button" id="ig-load-btn" class="ig-load-btn">load instagram feed →</button>
-          <small style="font-size:9px;">or just <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer" style="color:var(--red);text-decoration:underline;">open @moovrotterdam</a></small>
+      <div class="ig-block reveal" style="--d:0.2s">
+        <div class="ig-head">
+          <span class="micro ig-kicker"><span class="ig-dot" aria-hidden="true"></span>Live on Instagram</span>
+          <a class="ig-handle" href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam →</a>
+        </div>
+        <div class="ig-frame" id="ig-feed-frame" aria-label="Latest MOOV Rotterdam Instagram posts">
+          <div class="ig-fallback" id="ig-consent">
+            <strong>Live Instagram feed</strong>
+            <small>This pulls posts from Instagram via Behold, which connects to their servers and may set cookies. Tap to load it.</small>
+            <button type="button" id="ig-load-btn" class="ig-load-btn">Load Instagram feed →</button>
+            <small style="font-size:11px;">or just <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer" style="color:var(--verm);">open @moovrotterdam</a></small>
+          </div>
+        </div>
+        <div class="ig-qr">
+          <img class="qr" src="assets/qr-codes/instagram-qr.jpg" alt="Scan to follow MOOV Rotterdam on Instagram" loading="lazy">
+          <div>
+            <div class="ig-qr-handle">@moovrotterdam</div>
+            <div class="ig-qr-sub">Scan to follow — behind the scenes, real moves.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -919,224 +558,331 @@ body { font-family: var(--font); background: var(--oat); color: var(--ink); line
   })();
 </script>
 
-<!-- ══ TRUST ══════════════════════════════════════════════════════════ -->
-<section class="trust-section" aria-labelledby="trust-heading">
-  <div class="trust-inner">
-    <div class="trust-frame reveal" data-delay="0">
-      <div class="trust-frame-hl">WE<br>HANDLE<br>YOUR<br>MOVE.</div>
-      <div class="trust-frame-stmt">
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1L5.7 3.6H8.5L6.2 5.3L7 8L5 6.4L3 8L3.8 5.3L1.5 3.6H4.3L5 1Z" fill="#FF3B1F"/></svg>
-        Official Statement
+<!-- ============ INK slab · why us ============ -->
+<section class="slab-ink">
+  <div class="wrap why">
+    <span class="micro reveal">Why MOOV</span>
+    <h2 class="reveal" style="--d:0.08s">Built <span class="hl">by students, for students.</span> We've carried our own lives up these stairwells.</h2>
+
+    <div class="why-rows">
+      <div class="why-row reveal">
+        <span class="micro">A</span>
+        <h3>Flat student pricing</h3>
+        <p>Two tiers, all-in — €115 or €165. Student prices, because we are students. No callout fees, no markup, no surprises at the door.</p>
       </div>
-    </div>
-    <div class="trust-right reveal" data-delay="80">
-      <p class="trust-tag">who we are</p>
-      <h2 class="trust-statement" id="trust-heading">built by students,<br>for students.</h2>
-      <p class="trust-byline">
-        we've been there — the last-minute scramble, the impossible move-out window,
-        the van that costs more than your deposit.
-        finals aren't over when you're hauling boxes.
-        so we built the thing we wished existed.
-      </p>
-      <div class="deal-reminder" role="note">
-        <div class="deal-reminder-label">referral offer</div>
-        <p class="deal-reminder-line">refer a friend — both of you get €10 off.</p>
-        <p class="deal-reminder-line">mention a friend's name when you book — we'll sort the rest.</p>
-        <p class="deal-reminder-line">one referral per booking. both discounts applied manually.</p>
+      <div class="why-row reveal" style="--d:0.08s">
+        <span class="micro">B</span>
+        <h3>Flexible dates</h3>
+        <p>Late checkout? Landlord moved the date? We move weekends and evenings — we know how student housing works here.</p>
+      </div>
+      <div class="why-row reveal" style="--d:0.16s">
+        <span class="micro">C</span>
+        <h3>We know the city</h3>
+        <p>Every narrow stairwell in Kralingen, every loading dock at Xior. Local knowledge is half the job.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ INSTAGRAM SECTION ══════════════════════════════════════════════ -->
-<section class="insta-section" aria-labelledby="insta-heading">
-  <div>
-    <p class="insta-kicker">follow us</p>
-    <h2 class="insta-hl" id="insta-heading">FOLLOW<br>THE<br>MOVE.</h2>
-    <p class="insta-body">behind the scenes, real moves, zero filters. see what we're up to before you book.</p>
-    <a class="insta-follow-btn"
-       href="https://instagram.com/moovrotterdam"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Follow MOOV Rotterdam on Instagram">
-      → @moovrotterdam
-    </a>
-  </div>
-  <div class="insta-right">
-    <div class="insta-qr-card">
-      <img class="qr" src="assets/qr-codes/instagram-qr.jpg" alt="Scan QR to follow MOOV Rotterdam on Instagram" loading="lazy">
-      <div>
-        <div class="insta-icon-row">
-          <img class="insta-icon-img" src="assets/logos/moov-instagram-icon.png" alt="" aria-hidden="true">
-        </div>
-        <div class="insta-handle">@moovrotterdam</div>
-        <div class="insta-sub">scan to follow on instagram</div>
+<!-- ============ OAT slab · FAQ ============ -->
+<section class="slab-oat">
+  <div class="wrap faq">
+    <span class="micro reveal">Questions</span>
+    <h2 class="reveal" style="--d:0.06s">Fair enough, ask away.</h2>
+    <div class="faq-list reveal" style="--d:0.12s">
+      <div class="faq-item">
+        <button class="faq-q" type="button">How does the pricing work?<span class="chev">+</span></button>
+        <div class="faq-a"><div><p>Two flat tiers, all-in. <b>Base is €115</b> — up to 10 boxes and no big items. <b>Premium is €165</b> — if you've got more than 10 boxes or any big item (bed, desk, sofa, wardrobe, fridge, washer). Both include two movers, free boxes delivered two days before, and cargo insurance. That's the whole price.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do you move outside Rotterdam?<span class="chev">+</span></button>
+        <div class="faq-a"><div><p>Not yet — staying local is how we keep it cheap. If you're moving to Delft or Den Haag, message us anyway and we'll see what we can do.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How far ahead should I book?<span class="chev">+</span></button>
+        <div class="faq-a"><div><p>Three or four days is comfortable. End of month and end of semester fill up fast — if your date is fixed, book the moment you know it.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">What if I don't have boxes?<span class="chev">+</span></button>
+        <div class="faq-a"><div><p>Both tiers include free moving boxes — we deliver them flat to your door a couple of days before the move and take back whatever you don't use. Tape included.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Is my stuff insured?<span class="chev">+</span></button>
+        <div class="faq-a"><div><p>Yes — cargo insurance is included on every move, both tiers. If you own something genuinely precious, tell us and we'll pack it ourselves.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ SECOND CTA ═════════════════════════════════════════════════════ -->
-<section class="second-cta" aria-labelledby="second-cta-heading">
-  <h2 class="second-cta-hl" id="second-cta-heading">DON'T<br>WAIT.</h2>
-  <form class="second-cta-form" id="second-cta-form" action="https://formspree.io/f/xeenbngr" method="POST" novalidate>
-    <label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);" for="second-email">Email address</label>
-    <input class="second-cta-input" type="email" id="second-email" name="email" placeholder="your email address" aria-label="Email address to secure your spot" required>
-    <button class="second-cta-btn" id="second-cta-btn" type="submit">SECURE MY SPOT →</button>
-    <p class="second-cta-sub" id="second-cta-status">refer a friend, both save €10 · student-run</p>
-    <p style="font-size:9px;font-weight:400;letter-spacing:0.02em;text-transform:none;color:rgba(250,248,242,0.4);text-align:center;line-height:1.5;">we'll only email you about MOOV. see our <a href="privacy.html" style="color:rgba(250,248,242,0.7);text-decoration:underline;">privacy policy</a>.</p>
-  </form>
-</section>
-
-<!-- ══ FOOTER ══════════════════════════════════════════════════════════ -->
-<footer class="footer" role="contentinfo">
-  <div class="footer-top">
-    <div class="footer-left">
-      <img class="footer-qr" src="assets/qr-codes/website-qr.jpg" alt="Scan to visit moovrotterdam.nl" loading="lazy">
-      <div>
-        <div class="qr-url">moovrotterdam.nl</div>
-        <div class="qr-sub">student-run · rotterdam</div>
+<!-- ============ FINAL · vermilion field + marquee footer ============ -->
+<section class="slab-verm final">
+  <div class="wrap">
+    <span class="micro reveal">Move date approaching?</span>
+    <h2 class="reveal" style="--d:0.08s">Ready when<br>you are.</h2>
+    <a class="btn btn-ink reveal" href="#quote" style="--d:0.18s">Get instant quote <span class="arr">→</span></a>
+  </div>
+  <div class="foot-marquee">
+    <div class="marquee">
+      <div class="marquee-track">
+        <a href="mailto:bookings@moovrotterdam.nl">bookings@moovrotterdam.nl</a><span class="tick">✦</span>
+        <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam</a><span class="tick">✦</span>
+        <a href="mailto:bookings@moovrotterdam.nl">bookings@moovrotterdam.nl</a><span class="tick">✦</span>
+        <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam</a><span class="tick">✦</span>
+        <a href="mailto:bookings@moovrotterdam.nl">bookings@moovrotterdam.nl</a><span class="tick">✦</span>
+        <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam</a><span class="tick">✦</span>
       </div>
     </div>
-    <span class="footer-brand">moov.</span>
   </div>
-
-  <nav class="footer-cols" aria-label="Footer">
-    <div class="footer-col">
-      <p class="footer-col-h">company</p>
-      <a href="signup.html">get started</a>
-      <a href="#form-section-heading">how it works</a>
-      <a href="#pricing">pricing</a>
-      <a href="#trust-heading">about us</a>
-    </div>
-    <div class="footer-col">
-      <p class="footer-col-h">legal</p>
-      <a href="privacy.html">privacy policy</a>
-      <a href="terms.html">terms of service</a>
-    </div>
-    <div class="footer-col">
-      <p class="footer-col-h">contact</p>
-      <a href="mailto:bookings@moovrotterdam.nl">bookings@moovrotterdam.nl</a>
-      <a href="https://instagram.com/moovrotterdam" target="_blank" rel="noopener noreferrer">@moovrotterdam</a>
-      <span>Rotterdam, Netherlands</span>
-    </div>
-  </nav>
-
-  <div class="footer-bottom">
-    <span class="footer-copy">MOOV ROTTERDAM © 2026 · all rights reserved</span>
-    <span class="footer-location">made by students, for students</span>
+  <div class="legal">
+    <span class="micro">MOOV Rotterdam — by students, for students · © 2026</span>
+    <span class="legal-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
   </div>
-</footer>
+</section>
 
-<!-- ══ STICKY CTA ══════════════════════════════════════════════════════ -->
-<div class="sticky-cta" id="sticky-cta" aria-label="Signup reminder">
-  <p class="sticky-cta-text">
-    refer a friend — both of you get <strong>€10 off</strong>
-  </p>
-  <a class="sticky-cta-btn" id="sticky-cta-btn" href="signup.html" style="text-decoration:none;display:inline-flex;align-items:center;">SIGN ME UP →</a>
-</div>
-
-<!-- ══ SCRIPTS ════════════════════════════════════════════════════════ -->
 <script>
-(function () {
-  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ============================================================
+   Tier-deriving quote:
+   BASE €115  — ≤10 boxes AND no big items
+   PREMIUM €165 — >10 boxes OR any big item
+   Referral: −€10 (both sides)
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const REFERRAL = 10;
+const BASE_PRICE = 115, PREMIUM_PRICE = 165;
+const BOX_THRESHOLD = 10;
 
-  /* 1. Header scroll state */
-  var header      = document.getElementById('main-header');
-  var heroSection = document.getElementById('hero-section');
+let boxes = 8;
+let discount = 0;       // €10 once a friend's code validates
+let validCode = null;   // the validated code string, or null
+const eur = (n) => "€" + n;
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      header.classList.toggle('scrolled', !entries[0].isIntersecting);
-    }, { threshold: 0.05 }).observe(heroSection);
+/* ---- Firebase: lazy-loaded only when the visitor uses the code field ----
+   Keeps the landing page free of any Google/Firebase request until the
+   feature is engaged (no third-party connection before opt-in). Firestore
+   read only — referralCodes is publicly readable, no auth needed. */
+let fbPromise = null;
+function loadFirebase() {
+  if (!fbPromise) {
+    fbPromise = (async () => {
+      const [{ db }, { doc, getDoc }] = await Promise.all([
+        import("./assets/js/firebase.js"),
+        import("https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js"),
+      ]);
+      return { db, doc, getDoc };
+    })();
   }
+  return fbPromise;
+}
+// test seam: a stub may be injected to validate logic without hitting the live DB
+const firebaseLoader = () => (window.__moovFirebaseStub ? window.__moovFirebaseStub() : loadFirebase());
 
-  /* 2. Typewriter headline */
-  var h1 = document.getElementById('hero-headline');
-  if (!rm) {
-    h1.innerHTML = '';
-    var cursor = document.createElement('span');
-    cursor.className = 'tw-cursor';
-    cursor.setAttribute('aria-hidden', 'true');
-    h1.appendChild(cursor);
+function calc() {
+  const checked = [...document.querySelectorAll(".addon input.big")].filter((c) => c.checked);
+  const overBoxes = boxes > BOX_THRESHOLD;
+  const premium = overBoxes || checked.length > 0;
+  return {
+    premium,
+    overBoxes,
+    items: checked.map((c) => c.dataset.name),
+    name: premium ? "Premium" : "Base",
+    price: premium ? PREMIUM_PRICE : BASE_PRICE,
+  };
+}
 
-    var chars = [];
-    'first move out?'.split('').forEach(function(c){ chars.push({c:c,italic:false}); });
-    chars.push({br:true});
-    'we handle it.'.split('').forEach(function(c){ chars.push({c:c,italic:true}); });
+function reasonText(q) {
+  if (!q.premium) return "Up to 10 boxes, nothing bulky.";
+  if (q.overBoxes && q.items.length) return `More than 10 boxes, plus ${q.items.length} big item${q.items.length === 1 ? "" : "s"}.`;
+  if (q.overBoxes) return "More than 10 boxes.";
+  if (q.items.length === 1) return `You've got a big item (${q.items[0].toLowerCase()}).`;
+  return `You've got ${q.items.length} big items.`;
+}
 
-    var idx = 0, emEl = null;
-    function typeNext() {
-      if (idx >= chars.length) { setTimeout(function(){ cursor.remove(); }, 900); return; }
-      var item = chars[idx++];
-      if (item.br) {
-        h1.insertBefore(document.createElement('br'), cursor);
-      } else if (item.italic) {
-        if (!emEl) { emEl = document.createElement('em'); h1.insertBefore(emEl, cursor); emEl.appendChild(cursor); }
-        emEl.insertBefore(document.createTextNode(item.c), cursor);
-      } else {
-        h1.insertBefore(document.createTextNode(item.c), cursor);
-      }
-      setTimeout(typeNext, 50 + Math.random() * 20);
-    }
-    setTimeout(typeNext, 300);
+function includesList(q) {
+  const base = [
+    "Two movers, pickup → drop-off",
+    "Free moving boxes delivered 2 days before",
+    "Fixed price — cargo insured",
+  ];
+  if (q.premium) base.splice(2, 0, "Furniture blankets + straps included");
+  return base;
+}
+
+/* counter tick-up on the total */
+let shownTotal = BASE_PRICE, raf;
+function tickTo(target) {
+  cancelAnimationFrame(raf);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    shownTotal = target; $("total").textContent = eur(target); return;
   }
+  const start = shownTotal, t0 = performance.now(), dur = 450;
+  const step = (t) => {
+    const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+    shownTotal = start + (target - start) * e;
+    $("total").textContent = eur(Math.round(shownTotal));
+    if (p < 1) raf = requestAnimationFrame(step); else { shownTotal = target; $("total").textContent = eur(target); }
+  };
+  raf = requestAnimationFrame(step);
+}
 
-  /* 4. Scroll reveals */
-  var revEls = document.querySelectorAll('.reveal');
-  if (!rm && 'IntersectionObserver' in window) {
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          var el=e.target, d=parseInt(el.getAttribute('data-delay')||'0',10);
-          setTimeout(function(){ el.classList.add('visible'); }, d);
-          revObs.unobserve(el);
-        }
-      });
-    }, { threshold: 0.12 });
-    revEls.forEach(function(el){ revObs.observe(el); });
-  } else { revEls.forEach(function(el){ el.classList.add('visible'); }); }
-
-  /* 6. Sticky CTA */
-  var stickyCta = document.getElementById('sticky-cta');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(entries){
-      stickyCta.classList.toggle('visible', !entries[0].isIntersecting);
-    }, {threshold:0}).observe(heroSection);
-  }
-
-  /* 9. Second CTA (footer email capture — kept on Formspree) */
-  document.getElementById('second-cta-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    var form = this;
-    var btn = document.getElementById('second-cta-btn');
-    var status = document.getElementById('second-cta-status');
-    var email = document.getElementById('second-email').value.trim();
-    if (!email) return;
-    btn.disabled = true;
-    btn.textContent = 'SENDING…';
-    fetch('https://formspree.io/f/xeenbngr', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    }).then(function(r) {
-      if (r.ok) {
-        btn.textContent = 'SPOT SECURED ✓';
-        status.textContent = "you're on the list — we'll be in touch!";
-        document.getElementById('second-email').value = '';
-      } else {
-        btn.disabled = false;
-        btn.textContent = 'SECURE MY SPOT →';
-        status.textContent = 'something went wrong — try again.';
-      }
-    }).catch(function() {
-      btn.disabled = false;
-      btn.textContent = 'SECURE MY SPOT →';
-      status.textContent = 'something went wrong — try again.';
-    });
+function render() {
+  const q = calc();
+  const net = q.price - discount;
+  $("tiercard").classList.toggle("is-premium", q.premium);
+  $("tiername").textContent = q.name;
+  $("tierreason").textContent = reasonText(q);
+  const ul = $("tierincl");
+  ul.innerHTML = "";
+  includesList(q).forEach((line) => {
+    const li = document.createElement("li");
+    li.textContent = line;
+    ul.appendChild(li);
   });
+  if (discount > 0 && validCode) {
+    $("tierwas").innerHTML = `Friend's code <b>${validCode}</b> applied — <s>${eur(q.price)}</s> −${eur(discount)}`;
+    $("tierref").textContent = `You both save €${discount}. We'll confirm the code when we reply.`;
+  } else {
+    $("tierwas").textContent = "";
+    $("tierref").innerHTML = `Refer a friend — you both get €10 off. Your price drops to <b>${eur(q.price - REFERRAL)}</b>.`;
+  }
+  tickTo(net);
+}
 
+/* referral code: sanitize → debounced live validation against referralCodes */
+let codeTimer, codeReqId = 0;
+function setCodeStatus(text, cls) {
+  const el = $("codestatus");
+  el.textContent = text;
+  el.className = "code-status" + (cls ? " " + cls : "");
+}
+async function validateCode(code) {
+  const myReq = ++codeReqId;
+  setCodeStatus("checking…", "checking");
+  try {
+    const { db, doc, getDoc } = await firebaseLoader();
+    const snap = await getDoc(doc(db, "referralCodes", code));
+    if (myReq !== codeReqId) return;          // a newer keystroke superseded this
+    if (snap.exists()) {
+      validCode = code; discount = 10;
+      setCodeStatus("✓ €10 off applied", "ok");
+    } else {
+      validCode = null; discount = 0;
+      setCodeStatus("✗ code not found", "bad");
+    }
+  } catch (e) {
+    if (myReq !== codeReqId) return;
+    // Couldn't reach the DB — don't apply on screen, but the typed code still
+    // rides along in the booking so ops can honour it manually.
+    validCode = null; discount = 0;
+    setCodeStatus("we'll verify this one for you", "bad");
+  }
+  render();
+}
+$("refcode").addEventListener("input", (e) => {
+  const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  e.target.value = v;
+  clearTimeout(codeTimer);
+  if (v.length < 6) {
+    validCode = null; discount = 0; setCodeStatus("", "");
+    render();
+    return;
+  }
+  codeTimer = setTimeout(() => validateCode(v), 400);
+});
+
+const buzz = (p) => { if (navigator.vibrate) navigator.vibrate(p); };
+
+$("minus").addEventListener("click", () => { boxes = Math.max(0, boxes - 1); $("boxval").textContent = boxes; buzz(15); render(); });
+$("plus").addEventListener("click", () => { boxes = Math.min(40, boxes + 1); $("boxval").textContent = boxes; buzz(15); render(); });
+document.querySelectorAll(".addon input.big").forEach((c) => c.addEventListener("change", () => { buzz(15); render(); }));
+
+/* preferred move date: default + min today */
+(function () {
+  const d = new Date();
+  const iso = (x) => x.toISOString().slice(0, 10);
+  $("bdate").min = iso(d);
 })();
-</script>
 
+/* booking: inline sprung expand → Formspree → confirm state */
+$("book").addEventListener("click", () => {
+  $("booking").classList.add("open");
+  buzz(15);
+  setTimeout(() => $("bname").focus({ preventScroll: false }), 450);
+});
+
+$("bookform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("bname").value.trim(), email = $("bemail").value.trim(), phone = $("bphone").value.trim();
+  if (!name || !email.includes("@") || phone.length < 6) {
+    [["bname", name], ["bemail", email.includes("@") ? email : ""], ["bphone", phone.length >= 6 ? phone : ""]].forEach(([id, v]) => {
+      if (!v) { $(id).style.borderColor = "var(--verm)"; setTimeout(() => ($(id).style.borderColor = ""), 1500); }
+    });
+    return;
+  }
+  const q = calc();
+  const btn = $("bookform").querySelector(".send");
+  btn.disabled = true;
+  btn.innerHTML = "Sending…";
+
+  const typedCode = $("refcode").value.trim().toUpperCase();
+  const net = q.price - discount;
+  const data = new FormData();
+  data.append("name", name);
+  data.append("email", email);
+  data.append("phone", phone);
+  data.append("preferred_date", $("bdate").value || "not set");
+  data.append("tier", q.name);
+  data.append("price", eur(q.price));
+  data.append("boxes", String(boxes));
+  data.append("big_items", q.items.join(", ") || "none");
+  data.append("referral_code", typedCode || "none");
+  data.append("code_validated", discount > 0 && validCode === typedCode ? "yes" : "no");
+  data.append("discount", eur(discount));
+  data.append("total_due", eur(net));
+  data.append("type", "booking");
+  data.append("_subject", `New booking request — ${q.name} ${eur(net)}${discount ? " (−€10 code)" : ""}`);
+
+  fetch("https://formspree.io/f/xeenbngr", {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body: data,
+  }).then((r) => {
+    if (r.ok) {
+      $("confirm-sum").textContent = `${q.name} tier — ${eur(net)}${discount ? " (€10 friend's code)" : ""}, ${boxes} boxes${q.items.length ? " + " + q.items.join(", ").toLowerCase() : ""}. Booked under ${name}.`;
+      $("bookform").style.display = "none";
+      $("confirm").classList.add("show");
+      buzz([10, 40, 10]);
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = 'Send booking request <span class="arr">→</span>';
+      alert("Something went wrong — please email bookings@moovrotterdam.nl and we'll sort it.");
+    }
+  }).catch(() => {
+    btn.disabled = false;
+    btn.innerHTML = 'Send booking request <span class="arr">→</span>';
+    alert("Something went wrong — please email bookings@moovrotterdam.nl and we'll sort it.");
+  });
+});
+
+/* FAQ sprung accordion */
+document.querySelectorAll(".faq-q").forEach((q) => {
+  q.addEventListener("click", () => {
+    const item = q.parentElement, was = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach((o) => o.classList.remove("open"));
+    if (!was) item.classList.add("open");
+  });
+});
+
+/* reveals */
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.18 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+/* hero entrance */
+addEventListener("load", () => document.body.classList.add("loaded"));
+setTimeout(() => document.body.classList.add("loaded"), 800); // font-load safety net
+
+render();
+</script>
 </body>
 </html>

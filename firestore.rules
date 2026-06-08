@@ -43,8 +43,10 @@ service cloud.firestore {
     // Referral codes: public code → owner mapping + a redeemed counter.
     // Holds only { uid, redeemed } (no PII), so it's safe to expose for code
     // resolution at signup and for the referrer's "redeemed" stat.
+    // Public read so the marketing-site calculator (unauthenticated) can validate
+    // a friend's code before applying the -€10 discount. Writes stay auth-gated below.
     match /referralCodes/{code} {
-      allow read: if request.auth != null;
+      allow read: if true;
 
       // Owner claims their own code (at signup, or lazy backfill on first terminal load).
       allow create: if request.auth != null
